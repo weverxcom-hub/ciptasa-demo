@@ -5,15 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Demo sistem Swakarsa</title>
 <meta name="claude:search" content="Demo interaktif platform seminar nasional Swakarsa bergaya situs kampus: agenda akademik, halaman promosi subtema, pendaftaran, login OTP, pembayaran QRIS simulasi, membership, presensi, sertifikat ber-QR, Rapor JP, verifikasi sertifikat, artikel, dan panel admin dengan kampanye iklan serta alur artikel. Tampil di dalam bingkai browser dengan alamat yang berganti per halaman. Prototipe sistem webinar bersertifikat untuk guru dengan maskot gajah.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&family=Merriweather:wght@700;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap">
 <style>
 :root{color-scheme:light;--bg:light-dark(#FFFFFF,#0F1629);--soft:light-dark(#F3F7FF,#141D33);--card:light-dark(#FFFFFF,#18223B);--ink:light-dark(#0F1B3D,#EEF2FA);--mut:light-dark(#55607A,#A9B3C7);--line:light-dark(#E2E8F5,#283454);--dark:#0B2A6F;--blue:#1F5EFF;--yel:#FFC83D;--coral:#FF6B5B;--mint:#16B58A;--ytx:light-dark(#A84B00,#FFC83D);--ok:light-dark(#127A52,#6CD39C);--okbg:light-dark(#E2F6EC,#15352A);--wbg:light-dark(#FFF4D6,#3A3214);--bb:light-dark(#1F5EFF,#FFC83D);--bf:light-dark(#FFFFFF,#0F1B3D);--sh:0 2px 4px rgb(15 27 61/.05),0 14px 32px rgb(15 27 61/.08)}
 :root[data-theme]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
 body{background:var(--soft);color:var(--ink);font:16.5px/1.6 'Plus Jakarta Sans',system-ui,Arial,sans-serif;overflow-x:clip}
-h1,h2,h3{font-weight:800;line-height:1.12;letter-spacing:-.015em;margin:0 0 .45em}
-h1{font-size:clamp(32px,4.6vw,50px)}h2{font-size:clamp(24px,3vw,34px)}h3{font-size:19px}
+h1,h2,h3{font-weight:800;line-height:1.15;letter-spacing:-.01em;margin:0 0 .45em}
+h1,h2{font-family:Cinzel,'Trajan Pro',Georgia,serif;font-weight:700;letter-spacing:.01em}
+h1{font-size:clamp(28px,4vw,46px)}h2{font-size:clamp(22px,2.7vw,32px)}h3{font-size:19px}
 p{margin:0 0 .8em}a{color:var(--ytx)}
 mark{background:linear-gradient(transparent 58%,#FFC83D 58%);color:inherit;padding:0 .08em}
 button,input,select,textarea{font:inherit;font-size:16px}
@@ -70,7 +71,7 @@ button{cursor:pointer}
 .strip{height:5px;background:linear-gradient(90deg,#1F5EFF 0 20%,#D63B72 20% 40%,#FFC83D 40% 60%,#0B8A60 60% 80%,#0E7FA0 80%)}
 .logo{display:flex;gap:12px;align-items:center;background:none;border:0;padding:0;color:var(--ink);text-align:left}
 .logo svg{width:44px;height:50px;flex:none}
-.logo .w{display:block;font-weight:800;font-size:21px;letter-spacing:.16em;line-height:1}
+.logo .w{display:block;font-family:Cinzel,Georgia,serif;font-weight:800;font-size:22px;letter-spacing:.12em;line-height:1}
 .logo .s{display:block;font-size:13px;color:var(--mut);margin-top:5px}
 .menu{display:flex;gap:2px;flex-wrap:wrap;align-items:center}
 .menu button{background:none;border:0;color:var(--ink);padding:10px 12px;min-height:44px;font-weight:700;border-radius:10px}
@@ -175,7 +176,7 @@ textarea{min-height:90px}
 .pk label{margin:0;font-weight:400;border:1.5px solid var(--line);border-radius:6px;padding:16px;background:var(--card);cursor:pointer;display:flex;flex-direction:column;gap:6px}
 .pk label:has(input:checked){border-color:var(--yel);box-shadow:0 0 0 2px var(--yel) inset}
 .pk input{width:20px;height:20px;accent-color:#17191C}
-.pk b{font-size:17px}.pk .pr{font-family:Merriweather,serif;font-size:22px;font-weight:700}
+.pk b{font-size:17px}.pk .pr{font-family:Cinzel,Georgia,serif;font-size:22px;font-weight:700}
 .pk ul{margin:4px 0 0;padding-left:18px;font-size:15px;color:var(--mut)}
 .two{display:grid;gap:clamp(18px,3vw,36px);grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)}
 @media(max-width:860px){.two{grid-template-columns:1fr}}
@@ -214,12 +215,12 @@ textarea{min-height:90px}
 .cert .in{position:absolute;inset:3cqw;padding:3cqw 5cqw 2.4cqw;display:flex;flex-direction:column;align-items:center;text-align:center}
 .cert .top{display:flex;gap:1.4cqw;align-items:center}
 .cert .top svg{width:4.6cqw;height:auto}
-.cert .org{font-family:Merriweather,serif;font-weight:900;letter-spacing:.2em;font-size:2.3cqw;text-align:left;line-height:1}
+.cert .org{font-family:Cinzel,Georgia,serif;font-weight:900;letter-spacing:.2em;font-size:2.3cqw;text-align:left;line-height:1}
 .cert .org small{display:block;font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;letter-spacing:.04em;font-size:1.15cqw;color:#5B616B;margin-top:.5cqw}
-.cert .tt{font-family:Merriweather,serif;font-weight:900;font-size:4.2cqw;margin:1.8cqw 0 0;line-height:1}
+.cert .tt{font-family:Cinzel,Georgia,serif;font-weight:900;font-size:4.2cqw;margin:1.8cqw 0 0;line-height:1}
 .cert .no{font-size:1.3cqw;color:#5B616B;margin-top:.8cqw}
 .cert .to{font-size:1.5cqw;color:#5B616B;margin-top:1.6cqw}
-.cert .nm{font-family:Merriweather,serif;font-size:3.4cqw;font-weight:700;border-bottom:.2cqw solid #C9A400;padding:0 3cqw .5cqw;margin:.5cqw 0 1.2cqw;min-width:50%}
+.cert .nm{font-family:Cinzel,Georgia,serif;font-size:3.4cqw;font-weight:700;border-bottom:.2cqw solid #C9A400;padding:0 3cqw .5cqw;margin:.5cqw 0 1.2cqw;min-width:50%}
 .cert .nm.gen{font-style:italic;color:#5B616B}
 .cert .tx{font-size:1.45cqw;line-height:1.5;color:#2E3238;max-width:80%}
 .cert .sg{display:flex;justify-content:space-between;align-items:flex-end;width:100%;margin-top:auto}

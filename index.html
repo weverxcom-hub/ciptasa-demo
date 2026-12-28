@@ -329,39 +329,95 @@ td select,td input{min-height:36px;padding:6px 8px;font-size:14px;width:auto}
 .skyband svg{width:100%;height:auto;display:block}
 @media(max-width:700px){.skyband{grid-template-columns:1fr}.skyband svg{width:180px;margin:0 auto}}
 </style>
+<style>
+.saka-svg{overflow:visible}
+.saka-svg *{transform-box:view-box}
+.sk-ear-l{transform-origin:80px 90px;animation:skEarL 3.4s ease-in-out infinite}
+.sk-ear-r{transform-origin:160px 90px;animation:skEarR 3.4s ease-in-out infinite}
+@keyframes skEarL{0%,100%{transform:rotate(0)}50%{transform:rotate(-6deg)}}
+@keyframes skEarR{0%,100%{transform:rotate(0)}50%{transform:rotate(6deg)}}
+.sk-blink{transform-origin:120px 94px;animation:skBlink 4.8s infinite}
+@keyframes skBlink{0%,93%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}97%{transform:scaleY(1)}}
+.sk-sway{transform-origin:120px 108px;animation:skSway 3s ease-in-out infinite}
+@keyframes skSway{0%,100%{transform:rotate(0)}50%{transform:rotate(5deg)}}
+.sk-breath{transform-origin:120px 108px;animation:skSway 5s ease-in-out infinite}
+.sk-wave{transform-origin:120px 110px;animation:skWave 1.3s ease-in-out infinite alternate}
+.sk-wave.fast{animation-duration:.5s}
+@keyframes skWave{from{transform:rotate(-7deg)}to{transform:rotate(9deg)}}
+.sk-poke{transform-origin:120px 110px;animation:skPoke 1.6s ease-in-out infinite}
+@keyframes skPoke{0%,60%,100%{transform:translateX(0)}30%{transform:translateX(7px)}}
+.sk-head{transform-origin:120px 150px}
+.sk-idle .sk-head,.sk-hold .sk-head{animation:skTilt 6s ease-in-out infinite}
+.sk-read .sk-head{animation:skNod 2.6s ease-in-out infinite}
+@keyframes skTilt{0%,100%{transform:rotate(0)}30%{transform:rotate(-3deg)}70%{transform:rotate(3deg)}}
+@keyframes skNod{0%,100%{transform:rotate(0)}50%{transform:translateY(3px) rotate(1deg)}}
+.sk-sleep .sk-body{transform-origin:120px 240px;animation:skBreath 3.6s ease-in-out infinite}
+@keyframes skBreath{0%,100%{transform:scale(1)}50%{transform:scale(1.025,1.015)}}
+.sk-zz text{animation:skZ 2.4s ease-in-out infinite;opacity:0}
+.sk-zz text:nth-child(2){animation-delay:.4s}.sk-zz text:nth-child(3){animation-delay:.8s}
+@keyframes skZ{0%{opacity:0;transform:translateY(6px)}40%{opacity:1}100%{opacity:0;transform:translateY(-10px)}}
+.sk-happy .sk-body{transform-origin:120px 248px;animation:skHop .7s ease-in-out infinite}
+@keyframes skHop{0%,100%{transform:translateY(0) scale(1,1)}10%{transform:translateY(0) scale(1.05,.95)}45%{transform:translateY(-16px) scale(.98,1.03)}}
+.sk-conf{animation:skConf 1.4s ease-in-out infinite alternate}
+@keyframes skConf{from{transform:translateY(0)}to{transform:translateY(-6px)}}
+.sk-page{transform-origin:120px 170px;animation:skPage 2.6s ease-in-out infinite}
+@keyframes skPage{0%,100%{transform:rotate(-1deg)}50%{transform:rotate(1deg)}}
+.cast{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:14px}
+.cast button{background:#fff;border:1px solid var(--line);border-radius:22px;padding:14px 10px 12px;display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--head);font-weight:700;font-family:Outfit,sans-serif;font-size:16px;min-height:44px;transition:transform .15s}
+.cast button:hover{transform:translateY(-3px)}
+.cast button svg{width:100%;max-width:150px;height:auto}
+.cast small{font-family:'Plus Jakarta Sans',sans-serif;font-weight:500;font-size:13px;color:var(--mut)}
+.mini-saka{width:120px;flex:none}.mini-saka svg{width:100%;height:auto;display:block}
+</style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <script>
 {
 const logoSvg = (a='#172C3B', b='#D2B47C', e='#F4F1E8') => `<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M15 9 C7 8 2 13 3 20 C4 27 9 31 16 28 Z" fill="${a}"/><path d="M33 9 C41 8 46 13 45 20 C44 27 39 31 32 28 Z" fill="${a}"/><path d="M14 12.5 C9 12.5 6.5 16 7.2 20 C8 24 11 25.5 14.5 24.2 Z" fill="${b}"/><path d="M34 12.5 C39 12.5 41.5 16 40.8 20 C40 24 37 25.5 33.5 24.2 Z" fill="${b}"/><ellipse cx="24" cy="18" rx="11.5" ry="11.5" fill="${a}"/><path d="M24 26 C24 31.5 17.5 31.5 17.5 36.5 C17.5 41.5 25 42.5 28.5 38.5" fill="none" stroke="${a}" stroke-width="5.6" stroke-linecap="round"/><circle cx="19.8" cy="17" r="1.5" fill="${e}"/><circle cx="28.2" cy="17" r="1.5" fill="${e}"/></svg>`;
 const LOGO = logoSvg();
-function saka(pose, eyes){
-  const H='#BFCBDA', E='#A9B7C9', T='#9FAEC2', W='#D8E1EC', P='#F6B7BE', N='#1F2340';
-  const trunks = {
-    welcome:`<path d="M120 120 C120 144 150 150 172 138 C194 126 198 98 208 82" stroke="${T}" stroke-width="20" fill="none" stroke-linecap="round"/><path d="M138 136 l2 10 M156 136 l4 9 M176 126 l8 6 M190 108 l9 3" stroke="${W}" stroke-width="3" stroke-linecap="round"/><circle cx="210" cy="78" r="11" fill="${T}"/><ellipse cx="213" cy="75" rx="5" ry="4" fill="${P}"/>`,
-    presenter:`<path d="M124 128 C146 140 170 138 196 126" stroke="${T}" stroke-width="20" fill="none" stroke-linecap="round"/><path d="M150 128 l2 10 M166 128 l2 10 M180 124 l2 10" stroke="${W}" stroke-width="3" stroke-linecap="round"/><circle cx="198" cy="125" r="11" fill="${T}"/><path d="M204 120 L230 96" stroke="#FFC845" stroke-width="6" stroke-linecap="round"/><circle cx="231" cy="95" r="5" fill="#FFC845"/>`,
-    empty:`<path d="M120 130 C122 156 108 170 94 164 C82 158 86 142 100 146" stroke="${T}" stroke-width="20" fill="none" stroke-linecap="round"/><path d="M112 148 l10 2 M106 160 l8 6" stroke="${W}" stroke-width="3" stroke-linecap="round"/>`
+const SAKA_LABEL = {idle:'SAKA, maskot gajah Swakarsa, duduk dan berkedip',wave:'SAKA, maskot gajah Swakarsa, melambaikan belalai',point:'SAKA, maskot gajah Swakarsa, menunjuk dengan belalainya',hold:'SAKA, maskot gajah Swakarsa, memegang sertifikat',happy:'SAKA, maskot gajah Swakarsa, melompat kegirangan',sleep:'SAKA, maskot gajah Swakarsa, tertidur pulas',read:'SAKA, maskot gajah Swakarsa, sedang membaca buku'};
+function saka(pose){
+  pose = {welcome:'wave',peek:'wave',presenter:'hold',empty:'idle'}[pose] || pose;
+  const L='#6B7385', G='#B2B9C5', D='#9CA4B2', S='#8C94A3', P='#EBA7A4', Pd='#E08F8A', T='#F4CFC6', N='#1F2340', I='#6A4434';
+  const ring = (pts) => pts.map(([x,y,r]) => `<path d="M${x-7} ${y} q7 ${r} 14 0" stroke="#C9CFD9" stroke-width="2.4" fill="none" stroke-linecap="round" transform="rotate(${r*4} ${x} ${y})"/>`).join('');
+  const TR = {
+    idle:`<g class="sk-sway"><path d="M120 106 C122 128 116 144 98 146 C86 147 78 140 72 132" stroke="${L}" stroke-width="29" fill="none" stroke-linecap="round"/><path d="M120 106 C122 128 116 144 98 146 C86 147 78 140 72 132" stroke="${G}" stroke-width="22" fill="none" stroke-linecap="round"/><path d="M122 120 q-8 4 -14 0 M118 132 q-7 5 -13 2 M104 141 q-4 6 -10 5" stroke="#C9CFD9" stroke-width="2.4" fill="none" stroke-linecap="round"/><ellipse cx="70" cy="129" rx="9" ry="10" fill="${D}" stroke="${L}" stroke-width="3" stroke-linejoin="round"/><ellipse cx="68" cy="128" rx="4" ry="5" fill="${S}"/></g>`,
+    wave:`<g class="sk-wave"><path d="M120 106 C122 132 146 142 164 128 C180 116 180 92 194 78" stroke="${L}" stroke-width="29" fill="none" stroke-linecap="round"/><path d="M120 106 C122 132 146 142 164 128 C180 116 180 92 194 78" stroke="${G}" stroke-width="22" fill="none" stroke-linecap="round"/><path d="M126 128 q6 -6 12 -2 M146 136 q2 -8 9 -9 M168 118 q-2 -8 4 -12 M178 100 q-4 -6 0 -12" stroke="#C9CFD9" stroke-width="2.4" fill="none" stroke-linecap="round"/><ellipse cx="197" cy="75" rx="10" ry="9" fill="${D}" stroke="${L}" stroke-width="3" stroke-linejoin="round"/><ellipse cx="199" cy="73" rx="4.5" ry="4" fill="${S}"/></g>`,
+    point:`<g class="sk-poke"><path d="M120 106 C122 130 146 138 172 132 C184 129 194 126 206 124" stroke="${L}" stroke-width="29" fill="none" stroke-linecap="round"/><path d="M120 106 C122 130 146 138 172 132 C184 129 194 126 206 124" stroke="${G}" stroke-width="22" fill="none" stroke-linecap="round"/><path d="M130 128 q6 -6 12 -3 M152 134 q3 -8 10 -8 M176 130 q2 -8 8 -9" stroke="#C9CFD9" stroke-width="2.4" fill="none" stroke-linecap="round"/><ellipse cx="208" cy="123" rx="9" ry="10" fill="${D}" stroke="${L}" stroke-width="3" stroke-linejoin="round"/><ellipse cx="210" cy="122" rx="4" ry="4.5" fill="${S}"/></g>`,
+    hold:`<g class="sk-sway"><path d="M120 106 C122 132 148 140 166 124 C176 114 176 100 170 92" stroke="${L}" stroke-width="29" fill="none" stroke-linecap="round"/><path d="M120 106 C122 132 148 140 166 124 C176 114 176 100 170 92" stroke="${G}" stroke-width="22" fill="none" stroke-linecap="round"/><path d="M126 128 q6 -6 12 -2 M148 134 q2 -8 9 -9 M170 112 q-6 -4 -4 -11" stroke="#C9CFD9" stroke-width="2.4" fill="none" stroke-linecap="round"/><g transform="rotate(-10 184 74)"><rect x="152" y="52" width="66" height="46" rx="5" fill="#fff" stroke="#E1E6EE" stroke-width="2"/><rect x="152" y="52" width="66" height="10" rx="5" fill="${N}"/><path d="M162 72 h38 M162 80 h28" stroke="#C3C9D4" stroke-width="3" stroke-linecap="round"/><circle cx="204" cy="86" r="7" fill="#FFC845"/></g><ellipse cx="170" cy="90" rx="10" ry="9" fill="${D}" stroke="${L}" stroke-width="3" stroke-linejoin="round"/></g>`,
+    read:`<path d="M120 106 C120 128 118 140 116 150" stroke="${L}" stroke-width="29" fill="none" stroke-linecap="round"/><path d="M120 106 C120 128 118 140 116 150" stroke="${G}" stroke-width="22" fill="none" stroke-linecap="round"/><g class="sk-page"><path d="M72 150 Q96 140 120 150 Q144 140 168 150 L168 190 Q144 180 120 190 Q96 180 72 190 Z" fill="#fff" stroke="#E1E6EE" stroke-width="2"/><path d="M120 150 V190" stroke="#D3D9E2" stroke-width="2"/><path d="M82 160 q14 -5 28 0 M82 170 q14 -5 28 0 M130 160 q14 -5 28 0 M130 170 q14 -5 28 0" stroke="#C3C9D4" stroke-width="2.6" fill="none" stroke-linecap="round"/><rect x="72" y="146" width="96" height="6" rx="3" fill="#2FC1F2" opacity=".0"/></g>`
   };
-  const trunk = trunks[pose === 'peek' ? 'welcome' : pose];
-  const eye = x => eyes === 'star'
-    ? `<circle cx="${x}" cy="104" r="15" fill="#fff"/><path d="M${x} 92 L${x+3.5} 100.5 L${x+12} 104 L${x+3.5} 107.5 L${x} 116 L${x-3.5} 107.5 L${x-12} 104 L${x-3.5} 100.5 Z" fill="${N}"/>`
-    : `<ellipse cx="${x}" cy="104" rx="14" ry="16" fill="#fff"/><ellipse cx="${x+1}" cy="107" rx="10" ry="12" fill="${N}"/><circle cx="${x+5}" cy="101" r="4.2" fill="#fff"/><circle cx="${x-3}" cy="112" r="2" fill="#fff"/>`;
-  const label = {welcome:'SAKA, maskot gajah Swakarsa, melambaikan belalai',peek:'SAKA, maskot gajah Swakarsa, muncul dari balik bukit sambil melambaikan belalai',presenter:'SAKA, maskot gajah Swakarsa, menunjuk dengan belalainya',empty:'SAKA, maskot gajah Swakarsa, duduk ramah'}[pose];
-  return `<svg viewBox="0 0 240 240" role="img" aria-label="${label}">
-<ellipse cx="120" cy="230" rx="66" ry="7" fill="${N}" opacity=".08"/>
-<ellipse cx="120" cy="190" rx="50" ry="38" fill="${H}"/>
-<rect x="84" y="196" width="28" height="32" rx="13" fill="${E}"/><rect x="128" y="196" width="28" height="32" rx="13" fill="${E}"/>
-<ellipse cx="98" cy="226" rx="10" ry="3" fill="${W}"/><ellipse cx="142" cy="226" rx="10" ry="3" fill="${W}"/>
-<ellipse cx="56" cy="96" rx="40" ry="44" fill="${E}"/><ellipse cx="184" cy="96" rx="40" ry="44" fill="${E}"/>
-<ellipse cx="60" cy="98" rx="27" ry="31" fill="${P}"/><ellipse cx="180" cy="98" rx="27" ry="31" fill="${P}"/>
-<circle cx="120" cy="98" r="60" fill="${H}"/>
-<path d="M112 40 q-2 -12 6 -16 M120 38 q1 -13 10 -14 M127 41 q4 -9 12 -8" stroke="${E}" stroke-width="5" fill="none" stroke-linecap="round"/>
-<ellipse cx="104" cy="62" rx="16" ry="9" fill="#fff" opacity=".35" transform="rotate(-20 104 62)"/>
-${eye(98)}${eye(142)}
-<ellipse cx="80" cy="128" rx="10" ry="6.5" fill="${P}" opacity=".85"/><ellipse cx="160" cy="128" rx="10" ry="6.5" fill="${P}" opacity=".85"/>
-<path d="M98 132 q6 6 12 1" stroke="${N}" stroke-width="3" fill="none" stroke-linecap="round"/>
-${trunk}
-<path d="M80 150 Q120 168 160 150 L156 164 Q120 180 84 164 Z" fill="${N}"/><circle cx="120" cy="168" r="7.5" fill="#FFC845"/><circle cx="118" cy="166" r="2.5" fill="#FFE7A6"/>
-</svg>`;
+  TR.happy = TR.wave.replace('sk-wave','sk-wave fast'); TR.sleep = TR.idle.replace('sk-sway','sk-breath');
+  const eyes = {
+    open:`<g class="sk-blink"><ellipse cx="96" cy="92" rx="17" ry="20" fill="#fff" stroke="${L}" stroke-width="2"/><ellipse cx="144" cy="92" rx="17" ry="20" fill="#fff" stroke="${L}" stroke-width="2"/><circle cx="99" cy="96" r="12.5" fill="${I}"/><circle cx="141" cy="96" r="12.5" fill="${I}"/><circle cx="99" cy="97" r="7.5" fill="#1B1514"/><circle cx="141" cy="97" r="7.5" fill="#1B1514"/><circle cx="104" cy="90" r="4.5" fill="#fff"/><circle cx="146" cy="90" r="4.5" fill="#fff"/><circle cx="95" cy="102" r="2" fill="#fff"/><circle cx="137" cy="102" r="2" fill="#fff"/></g>`,
+    happy:`<path d="M82 98 q14 -16 28 0 M130 98 q14 -16 28 0" stroke="${N}" stroke-width="5" fill="none" stroke-linecap="round"/>`,
+    sleep:`<path d="M82 96 q14 12 28 0 M130 96 q14 12 28 0" stroke="${N}" stroke-width="4.5" fill="none" stroke-linecap="round"/>`,
+    down:`<g class="sk-blink"><ellipse cx="96" cy="94" rx="17" ry="18" fill="#fff" stroke="${L}" stroke-width="2"/><ellipse cx="144" cy="94" rx="17" ry="18" fill="#fff" stroke="${L}" stroke-width="2"/><circle cx="98" cy="102" r="11.5" fill="${I}"/><circle cx="142" cy="102" r="11.5" fill="${I}"/><circle cx="98" cy="103" r="7" fill="#1B1514"/><circle cx="142" cy="103" r="7" fill="#1B1514"/><circle cx="102" cy="98" r="3.6" fill="#fff"/><circle cx="146" cy="98" r="3.6" fill="#fff"/></g>`
+  }[pose==='happy'?'happy':pose==='sleep'?'sleep':pose==='read'?'down':'open'];
+  const extra = pose==='happy' ? `<g class="sk-conf"><rect x="30" y="40" width="8" height="12" rx="2" fill="#FFC845" transform="rotate(-20 34 46)"/><rect x="200" y="30" width="8" height="12" rx="2" fill="#2FC1F2" transform="rotate(25 204 36)"/><circle cx="214" cy="140" r="5" fill="#E0607E"/><circle cx="26" cy="120" r="5" fill="#A6D852"/><path d="M60 22 l4 8 8 1 -6 6 2 8 -8 -4 -7 4 1 -8 -6 -6 8 -1z" fill="#FFC845"/></g>`
+    : pose==='sleep' ? `<g class="sk-zz" font-family="Outfit,sans-serif" font-weight="800" fill="#6E7FA8"><text x="170" y="48" font-size="22">z</text><text x="186" y="30" font-size="16">z</text><text x="198" y="16" font-size="12">z</text></g>` : '';
+  const body = pose==='read' ? '' : `<rect x="88" y="186" width="28" height="52" rx="13" fill="${G}" stroke="${L}" stroke-width="3" stroke-linejoin="round"/><rect x="124" y="186" width="28" height="52" rx="13" fill="${G}" stroke="${L}" stroke-width="3" stroke-linejoin="round"/>
+<g fill="${T}"><ellipse cx="94" cy="235" rx="4.5" ry="3.5"/><ellipse cx="102" cy="236" rx="4.5" ry="3.5"/><ellipse cx="110" cy="235" rx="4.5" ry="3.5"/><ellipse cx="130" cy="235" rx="4.5" ry="3.5"/><ellipse cx="138" cy="236" rx="4.5" ry="3.5"/><ellipse cx="146" cy="235" rx="4.5" ry="3.5"/></g>`;
+  return `<svg viewBox="0 0 240 260" class="saka-svg sk-${pose}" role="img" aria-label="${SAKA_LABEL[pose]}">
+<ellipse cx="120" cy="248" rx="88" ry="8" fill="${N}" opacity=".08"/>
+<g class="sk-body">
+<ellipse cx="62" cy="226" rx="30" ry="24" fill="${D}" stroke="${L}" stroke-width="3" stroke-linejoin="round"/><ellipse cx="178" cy="226" rx="30" ry="24" fill="${D}" stroke="${L}" stroke-width="3" stroke-linejoin="round"/>
+<ellipse cx="54" cy="228" rx="18" ry="19" fill="${Pd}"/><ellipse cx="186" cy="228" rx="18" ry="19" fill="${Pd}"/>
+<path d="M78 236 C70 180 84 150 120 148 C156 150 170 180 162 236 Z" fill="${G}" stroke="${L}" stroke-width="3" stroke-linejoin="round"/>
+<path d="M92 160 C104 168 136 168 148 160 L146 176 C134 182 106 182 94 176 Z" fill="${S}" opacity=".35"/>
+${body}
+<g class="sk-head">
+<g class="sk-ear-l"><path d="M70 60 C40 40 10 56 12 96 C14 132 36 150 66 140 C78 136 84 120 84 100 Z" fill="${G}" stroke="${L}" stroke-width="3" stroke-linejoin="round"/><path d="M66 70 C44 58 24 70 25 98 C26 124 42 136 62 130 C72 126 74 112 74 98 Z" fill="${P}"/></g>
+<g class="sk-ear-r"><path d="M170 60 C200 40 230 56 228 96 C226 132 204 150 174 140 C162 136 156 120 156 100 Z" fill="${G}" stroke="${L}" stroke-width="3" stroke-linejoin="round"/><path d="M174 70 C196 58 216 70 215 98 C214 124 198 136 178 130 C168 126 166 112 166 98 Z" fill="${P}"/></g>
+<path d="M120 30 C164 30 184 62 182 98 C180 132 154 150 120 150 C86 150 60 132 58 98 C56 62 76 30 120 30 Z" fill="${G}" stroke="${L}" stroke-width="3" stroke-linejoin="round"/>
+<ellipse cx="104" cy="50" rx="24" ry="11" fill="#fff" opacity=".22" transform="rotate(-14 104 50)"/>
+<path class="sk-tuft" d="M116 32 q-4 -12 2 -18 M121 31 q2 -14 10 -16 M126 33 q6 -8 13 -6" stroke="${L}" stroke-width="4" fill="none" stroke-linecap="round"/>
+<path d="M80 70 q14 -9 28 -3 M132 67 q14 -6 28 3" stroke="${S}" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+<ellipse cx="76" cy="120" rx="18" ry="11" fill="${P}" opacity=".6"/><ellipse cx="164" cy="120" rx="18" ry="11" fill="${P}" opacity=".6"/>
+${eyes}
+${TR[pose]}
+${['idle','sleep'].includes(pose) ? '<path d="M130 132 q10 9 22 -1" stroke="#5B4A4E" stroke-width="3.2" fill="none" stroke-linecap="round"/>' : pose==='read' ? '' : '<path d="M88 130 q10 9 22 -1" stroke="#5B4A4E" stroke-width="3.2" fill="none" stroke-linecap="round"/>'}
+<path d="M86 146 Q120 164 154 146 L152 158 Q120 176 88 158 Z" fill="${N}"/><circle cx="120" cy="164" r="7.5" fill="#FFC845"/><circle cx="118" cy="162" r="2.5" fill="#FFE7A6"/>
+</g></g>${extra}</svg>`;
 }
 const SCENE = `<svg class="scene" viewBox="0 0 1200 640" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><rect width="1200" height="640" fill="#B5E6FB"/><circle cx="600" cy="600" r="600" fill="#C4ECFD"/><circle cx="600" cy="600" r="460" fill="#D3F1FE"/><circle cx="600" cy="600" r="320" fill="#E2F7FF"/><g fill="#fff" opacity=".92"><ellipse cx="80" cy="170" rx="70" ry="30"/><ellipse cx="120" cy="150" rx="42" ry="32"/><ellipse cx="1110" cy="120" rx="64" ry="26"/><ellipse cx="1080" cy="104" rx="34" ry="24"/><ellipse cx="960" cy="250" rx="40" ry="16"/></g><path d="M0 470 C180 410 360 430 560 452 C780 476 980 396 1200 430 V640 H0 Z" fill="#A6D852"/><g fill="#7CB342"><ellipse cx="110" cy="420" rx="26" ry="36"/><ellipse cx="330" cy="430" rx="22" ry="30"/><ellipse cx="900" cy="402" rx="28" ry="38"/><ellipse cx="960" cy="418" rx="18" ry="24"/></g><g fill="#6A9B37"><rect x="107" y="448" width="6" height="26"/><rect x="327" y="452" width="6" height="22"/><rect x="897" y="432" width="6" height="28"/><rect x="957" y="436" width="5" height="18"/></g></svg>`;
 const FRONT = `<svg class="front" viewBox="0 0 1200 260" preserveAspectRatio="none" aria-hidden="true"><path d="M0 90 C220 40 420 70 600 86 C800 104 990 40 1200 70 V260 H0 Z" fill="#BCE468"/><path d="M0 150 C260 110 470 140 640 150 C840 162 1010 118 1200 138 V260 H0 Z" fill="#D4F07A"/></svg>`;
@@ -426,9 +482,10 @@ const foot = () => `<footer class="ft"><div class="cols"><div><button class="log
 function agRow(e){
   return `<article class="evc" style="--p:${TEMA[e.tema][3]}"><div class="top"><div class="dt"><b>${esc(e.d)}</b><span>${e.m}</span></div><div><span class="se">${evName(e)}</span><span class="tm"><i class="dot" style="--c:${tc(e.tema)}"></i>Swakarsa ${TEMA[e.tema][0]} · ${e.fmt}</span></div></div><div class="bd"><h3>${esc(e.judul)}</h3><div class="meta">${e.tgl} · ${e.jam}<br>${esc(e.ns)} · ${e.media}</div><div class="row sp"><span class="row" style="gap:8px"><span class="jp">${e.jp} JP</span>${e.stat!=='Dibuka'?`<span class="chip w">${e.stat}</span>`:''}</span><button class="btn ghost" data-go="acara" data-ev="${e.id}">Lihat &amp; daftar</button></div></div></article>`;
 }
-const evGrid = list => list.length ? `<div class="evgrid">${list.map(agRow).join('')}</div>` : `<div class="empty">${saka('empty')}<h3>Belum ada event yang cocok</h3><p class="mut">Coba ubah kata kunci atau filter.</p></div>`;
+const evGrid = list => list.length ? `<div class="evgrid">${list.map(agRow).join('')}</div>` : `<div class="empty">${saka('sleep')}<h3>Belum ada event yang cocok</h3><p class="mut">Coba ubah kata kunci atau filter.</p></div>`;
 
 const V = {};
+const CAST = [['wave', 'Halo!', 'Menyambut peserta'], ['point', 'Lihat ini', 'Menunjukkan langkah'], ['read', 'Belajar', 'Saat acara berlangsung'], ['hold', 'Sertifikat siap', 'Saat sertifikat terbit'], ['happy', 'Hore!', 'Pendaftaran berhasil'], ['sleep', 'Istirahat', 'Belum ada event']];
 const STEPS = [['Daftar & bayar','Pilih event, bayar QRIS — atau gratis untuk Reguler.'],['Hadir & presensi','Masukkan kode yang diumumkan di tengah acara.'],['Sertifikat masuk dompet','VIP terbit maks. 1 jam, lengkap dengan nomor dan QR.']];
 function stage(i){
   const e = S.events[0];
@@ -438,13 +495,14 @@ function stage(i){
     `<div class="pop"><div class="h"><span>Sertifikat</span><span class="chip ok">Terbit</span></div><b>Siti Rahmawati, S.Pd.</b><div class="li"><span>Nomor</span><span>SWK/EDU/2027/01/0129</span></div><div class="li"><span>Bobot</span><b style="font-size:15px">3 JP</b></div></div>`
   ][i];
   const chips = i===2 ? `<div class="side-chips">${[['#DFF4FD','#1E9BD7','JP','Rapor JP','+3 JP'],['#FFF0DE','#E57F1E','QR','Verifikasi','swakarsa.id/cek'],['#E8F6DD','#4E9E2F','✓','Dompet','12 sertifikat']].map(([bg,c,t,a,b]) => `<div><i style="background:${bg};color:${c}">${t}</i><p style="margin:0"><span>${a}</span><b>${b}</b></p></div>`).join('')}</div>` : '';
-  const sk = `<div class="saka">${saka(i===2?'welcome':'empty', i===2?'star':'')}</div>`;
+  const sk = `<div class="saka">${saka(['point','read','happy'][i])}</div>`;
   return pop + (chips ? `<div class="pair">${sk}${chips}</div>` : sk);
 }
 V.home = () => hdr(false,'') + `<section class="sky">${SCENE}<div class="skytxt"><h1>Ikut seminar tenang.<br>SAKA yang urus sertifikatnya.</h1><p>Seminar, webinar, dan workshop untuk guru, dosen, ASN, dan mahasiswa — dengan sertifikat bernomor yang bisa dicek siapa saja.</p><div class="row" style="justify-content:center"><button class="btn" data-go="agenda">Jelajahi event</button><button class="btn light" data-go="org">Untuk penyelenggara</button></div></div><div class="peek" id="peek">${saka('peek')}</div>${FRONT}</section>
 <section class="ybl"><svg class="fl1" style="left:4%;bottom:12%;width:90px;transform:rotate(-8deg)" viewBox="0 0 90 120" aria-hidden="true"><path d="M4 0 H86 V112 L76 104 L66 112 L56 104 L46 112 L36 104 L26 112 L16 104 L4 112 Z" fill="#FFF4DA"/><path d="M16 22 h58 M16 38 h50 M16 54 h56 M16 70 h40" stroke="#E5B33C" stroke-width="6" stroke-linecap="round"/></svg><svg class="fl2" style="right:5%;top:14%;width:70px" viewBox="0 0 70 70" aria-hidden="true"><circle cx="35" cy="35" r="33" fill="#FFE7A6"/><circle cx="35" cy="35" r="20" fill="#FFF4D6"/></svg><svg class="fl3" style="right:3%;bottom:8%;width:110px;transform:rotate(12deg)" viewBox="0 0 110 110" aria-hidden="true"><rect width="110" height="110" rx="14" fill="#2FC1F2"/><rect x="18" y="18" width="30" height="30" rx="4" fill="#B9ECFC"/><rect x="62" y="18" width="30" height="30" rx="4" fill="#B9ECFC"/><rect x="18" y="62" width="30" height="30" rx="4" fill="#B9ECFC"/><rect x="66" y="66" width="12" height="12" fill="#B9ECFC"/><rect x="82" y="80" width="10" height="12" fill="#B9ECFC"/></svg><svg class="fl4" style="left:38%;bottom:6%;width:46px" viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="22" fill="#FFE7A6"/><circle cx="23" cy="23" r="12" fill="#FFF4D6"/></svg><p class="say">Link Zoom tenggelam di grup, sertifikat dikirim lewat Drive, nomornya tidak jelas dan susah dicek. <span>Swakarsa merapikan semuanya.</span></p></section>
 <section class="wrap"><div class="in steps2"><div><h2 class="mega">Mau ikut seminar?<br>Serahkan ke SAKA.</h2><ol class="st3">${STEPS.map(([a,b],i) => `<li><button data-step="${i}" class="${(S.step||0)===i?'on':''}">${i+1}. ${a}<small>${b}</small></button></li>`).join('')}</ol></div><div class="stage" id="stage">${stage(S.step||0)}</div></div></section>
 <section class="wrap soft center"><h2 class="mid">Sertifikat sebanyak ini,<br>akhirnya tercatat rapi.</h2><div class="giant"><span id="jpn" data-to="38">38</span><small>JP</small></div><div class="jprows"><span>Akademi Swakarsa #1</span><b>+32 JP</b><span>Kelas Swakarsa #1</span><b>+3 JP</b><span>Literasi Digital untuk Guru SD</span><b>+3 JP</b></div><p class="small mut" style="margin-top:18px">Contoh Rapor JP di akun peserta</p></section>
+<section class="wrap"><div class="in"><div class="sech"><div><span class="eyb">Maskot</span><h2 style="margin:0">Kenalan dengan SAKA</h2></div><p class="mut">Gajah kecil penjaga sertifikatmu. Nama SAKA dari <i>saka guru</i>, tiang utama rumah Jawa. Ketuk SAKA untuk menyapa.</p></div><div class="cast">${CAST.map(([k,a,b]) => `<button data-saka="${k}">${saka(k)}<span>${a}</span><small>${b}</small></button>`).join('')}</div></div></section>
 <section class="wrap"><div class="in"><div class="sech"><div><h2 style="margin:0">Event terdekat</h2></div><button class="btn ghost" data-go="agenda">Semua event</button></div>${evGrid(S.events.slice(0,3))}<p class="small mut" style="margin-top:16px">Judul, jadwal, narasumber, dan JP adalah contoh.</p></div></section>
 <section class="wrap" style="padding-top:0"><div class="in"><div class="sech"><div><h2 style="margin:0">Pilih bidangmu</h2></div><p class="mut">Setiap bidang punya halaman sendiri, misalnya edu.swakarsa.id.</p></div><div class="cats2">${Object.entries(TEMA).map(([k,[a,b,c,pp]]) => `<button data-tema="${k}" style="--c:${c};--p:${pp}"><i>${a[0]}</i><b>${b}</b><span>Swakarsa ${a} · ${k}.swakarsa.id</span></button>`).join('')}</div></div></section>
 <section class="wrap" style="padding-top:0"><div class="in"><div class="skyband"><div class="txt"><h2>Rutin ikut seminar?</h2><p>Swakarsa Plus: semua sertifikat VIP ber-JP, rekaman, dan dokumen administrasi — mulai Rp35 ribu per bulan.</p><div class="row"><button class="btn" data-go="member">Lihat Swakarsa Plus</button><button class="btn light" data-go="cek">Cek sertifikat</button></div></div>${saka('welcome')}</div></div></section>` + foot();
@@ -497,7 +555,7 @@ V.artikel = () => `<header class="nav"><button class="logo" data-go="artikel">${
 <div class="wbox"><b>Ingin ikut sesi berikutnya?</b><br>${esc(ev('ai').judul)} — ${ev('ai').tgl}.<div class="row" style="margin-top:12px"><button class="btn" data-go="acara" data-ev="ai">Daftar di swakarsa.id</button></div></div></article>
 <aside><div class="card"><h3>Artikel lain</h3>${ARTS.slice(1).map(a => `<p style="margin:0 0 14px"><span class="small" style="color:var(--gtx);font-weight:600">${a.cat}</span><br>${esc(a.t)}</p>`).join('')}</div></aside></div></section>` + foot();
 
-V.masuk = () => hdr(false,'') + `<section class="wrap"><div class="in" style="max-width:480px"><h1>Masuk ke Swakarsa</h1><p class="mut">Tanpa password. Satu akun untuk semua event dan sertifikat.</p>
+V.masuk = () => hdr(false,'') + `<section class="wrap"><div class="in" style="max-width:480px"><div class="mini-saka" style="margin:0 auto 8px">${saka('wave')}</div><h1 style="text-align:center">Masuk ke Swakarsa</h1><p class="mut">Tanpa password. Satu akun untuk semua event dan sertifikat.</p>
 <button class="btn ghost" style="width:100%" data-act="google"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#4285F4" d="M45 24.5c0-1.6-.1-3.1-.4-4.5H24v8.5h11.8c-.5 2.7-2 5-4.4 6.6v5.5h7.1C42.6 36.7 45 31.1 45 24.5z"/><path fill="#34A853" d="M24 46c5.9 0 10.9-2 14.5-5.3l-7.1-5.5c-2 1.3-4.5 2.1-7.4 2.1-5.7 0-10.5-3.8-12.2-9H4.5v5.7C8.1 41.1 15.5 46 24 46z"/><path fill="#FBBC05" d="M11.8 28.3c-.4-1.3-.7-2.8-.7-4.3s.3-3 .7-4.3V14H4.5C3 17 2 20.4 2 24s1 7 2.5 10l7.3-5.7z"/><path fill="#EA4335" d="M24 10.7c3.2 0 6.1 1.1 8.4 3.3l6.3-6.3C34.9 4.2 29.9 2 24 2 15.5 2 8.1 6.9 4.5 14l7.3 5.7c1.7-5.2 6.5-9 12.2-9z"/></svg>Masuk dengan Google</button>
 <div class="row" style="margin:20px 0 0"><hr style="flex:1;border:0;border-top:1px solid var(--line)"><span class="small mut">atau kode OTP</span><hr style="flex:1;border:0;border-top:1px solid var(--line)"></div>
 <form data-form="otp"><label for="wa">Nomor WhatsApp</label><input type="tel" id="wa" placeholder="08xx xxxx xxxx" value="${esc(S.wa||'')}">
@@ -526,7 +584,7 @@ V.bayar = () => {
 
 V.sukses = () => {
   const r = S.reg, e = ev(r.ev);
-  return hdr(false,'') + `<section class="wrap"><div class="in" style="max-width:780px"><div class="steps"><span class="done">1 Masuk</span><span class="done">2 Data peserta</span><span class="done">3 Pembayaran</span><span class="on">4 Selesai</span></div><div class="okbox"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M7 12.5l3.2 3L17 8.8" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg><div><b style="font-size:17px">Pendaftaran berhasil, ${esc(r.nm.split(',')[0])}.</b><br>Paket ${PK[r.pk].n} · ${esc(e.judul)}</div></div>
+  return hdr(false,'') + `<section class="wrap"><div class="in" style="max-width:780px"><div class="steps"><span class="done">1 Masuk</span><span class="done">2 Data peserta</span><span class="done">3 Pembayaran</span><span class="on">4 Selesai</span></div><div class="okbox" style="align-items:center"><div class="mini-saka">${saka('happy')}</div><div><b style="font-size:17px">Pendaftaran berhasil, ${esc(r.nm.split(',')[0])}.</b><br>Paket ${PK[r.pk].n} · ${esc(e.judul)}</div></div>
 <div class="card" style="margin-top:20px"><h3>Langkah berikutnya</h3><ol style="padding-left:20px;margin:0"><li><b>Gabung grup WhatsApp acara</b> — jadwal, link ${e.media}, dan pengingat ada di sana.<br><span class="small mut">Link grup (contoh): chat.whatsapp.com/Swakarsa-${e.id.toUpperCase()}</span></li><li style="margin-top:8px">Simpan tanggalnya: <b>${e.tgl}, ${e.jam}</b>.</li><li style="margin-top:8px">Saat acara, isi presensi dengan kode dari narasumber.</li></ol></div>
 ${!S.member?`<div class="cta" style="margin-top:20px"><div><h2 style="font-size:22px">Rutin ikut seminar?</h2><p>Swakarsa Plus: semua sertifikat VIP mulai Rp35 ribu per bulan.</p></div><button class="btn gold" data-go="member">Lihat membership</button></div>`:''}
 <div class="row" style="margin-top:20px"><button class="btn" data-go="dompet">Buka akun saya</button><button class="btn ghost" data-go="agenda">Event lain</button></div></div></section>` + foot();
@@ -558,7 +616,7 @@ V.dompet = () => {
   const next = LEVELS.find(([,v]) => jp < v) || LEVELS[2];
   const certs = (issued ? [[ev(r.ev).judul,'Januari 2027',r.pk==='reg'?'Kehadiran · tanpa nomor':r.no,curJp,true]] : []).concat(PAST);
   return hdr(false,'') + `<section class="wrap"><div class="in"><div class="row sp"><div><span class="eyb">Akun peserta</span><h1 style="margin:0">Halo, ${esc((r?.nm || S.user?.nm || 'Peserta').split(',')[0])}</h1><p class="mut" style="margin:6px 0 0">${S.member?`<span class="chip g">Member ${S.member}</span>`:'Akun gratis'}</p></div><button class="btn ghost" data-go="agenda">Cari event lain</button></div>
-<div class="two" style="margin-top:32px"><div><h2>Event saya</h2>${r ? `<div class="card"><div class="row sp"><div><span class="chip">${evName(ev(r.ev))} · ${PK[r.pk].n}</span><h3 style="margin:10px 0 4px">${esc(ev(r.ev).judul)}</h3><p class="small mut" style="margin:0">${ev(r.ev).tgl} · ${ev(r.ev).jam} · ${ev(r.ev).media}</p></div>${regStatus()}</div><div class="row" style="margin-top:16px">${regAction()}</div>${r.pk!=='reg'?`<div class="doc"><button data-act="docnote">Surat undangan</button><button data-act="docnote">Daftar hadir</button><button data-act="docnote">Materi PDF</button>${S.st==='done'?'<button data-act="docnote">Rekaman</button>':''}</div><p class="small mut" id="docmsg" aria-live="polite" style="margin:8px 0 0"></p>`:''}${r.pk==='fis' && S.st==='done' && r.pres ? `<div class="wbox small" style="margin-top:14px"><b>Sertifikat fisik:</b> masuk antrean cetak di Weverx. Nomor resi dikirim lewat WhatsApp.</div>`:''}</div>` : `<div class="empty">${saka('empty')}<h3>Belum ada event</h3><p class="mut">Event yang Anda ikuti akan muncul di sini.</p><button class="btn" data-go="agenda">Jelajahi event</button></div>`}
+<div class="two" style="margin-top:32px"><div><h2>Event saya</h2>${r ? `<div class="card"><div class="row sp"><div><span class="chip">${evName(ev(r.ev))} · ${PK[r.pk].n}</span><h3 style="margin:10px 0 4px">${esc(ev(r.ev).judul)}</h3><p class="small mut" style="margin:0">${ev(r.ev).tgl} · ${ev(r.ev).jam} · ${ev(r.ev).media}</p></div>${regStatus()}</div><div class="row" style="margin-top:16px">${regAction()}</div>${r.pk!=='reg'?`<div class="doc"><button data-act="docnote">Surat undangan</button><button data-act="docnote">Daftar hadir</button><button data-act="docnote">Materi PDF</button>${S.st==='done'?'<button data-act="docnote">Rekaman</button>':''}</div><p class="small mut" id="docmsg" aria-live="polite" style="margin:8px 0 0"></p>`:''}${r.pk==='fis' && S.st==='done' && r.pres ? `<div class="wbox small" style="margin-top:14px"><b>Sertifikat fisik:</b> masuk antrean cetak di Weverx. Nomor resi dikirim lewat WhatsApp.</div>`:''}</div>` : `<div class="empty">${saka('sleep')}<h3>Belum ada event</h3><p class="mut">Event yang Anda ikuti akan muncul di sini.</p><button class="btn" data-go="agenda">Jelajahi event</button></div>`}
 <h2 style="margin-top:36px">Dompet Sertifikat</h2><div class="grid">${certs.map(([t,b,n,j,cur]) => `<div class="card"><span class="chip ${cur?'ok':''}">${cur?'Baru':'Tersimpan'}</span><h3 style="margin:10px 0 4px">${esc(t)}</h3><p class="small mut">${b} · ${esc(n)}${j?` · ${j} JP`:''}</p>${cur?`<button class="btn" data-go="sertifikat">Buka</button>`:`<span class="small mut">Contoh riwayat</span>`}</div>`).join('')}</div></div>
 <aside><div class="card"><h3>Rapor JP 2027</h3><p style="font-family:'Plus Jakarta Sans',sans-serif;font-size:36px;font-weight:800;margin:0;color:var(--head)">${jp} <span style="font-size:18px;color:var(--mut)">JP</span></p><p class="small mut">Menuju level <b>${next[0]}</b> (${next[1]} JP)</p><div class="prog-bar"><i style="width:${Math.min(100,Math.round(jp/next[1]*100))}%"></i></div><div class="lv">${LEVELS.map(([n,v]) => `<span class="${jp>=v?'on':''}">${n} · ${v} JP</span>`).join('')}</div><p class="small mut" style="margin:14px 0 0">Rekap JP untuk laporan pengembangan diri${S.member?'':' (unduh resmi untuk member Plus)'}.</p></div>
 ${!S.member?`<div class="card" style="margin-top:20px;border-top:2px solid var(--gold)"><h3>Swakarsa Plus</h3><p class="small mut">VIP gratis di semua event + Akademi 32 JP.</p><button class="btn" data-go="member">Lihat paket</button></div>`:''}</aside></div></div></section>` + foot();
@@ -569,7 +627,7 @@ V.presensi = () => {
   if (!S.reg) return hdr(false,'') + `<section class="wrap"><div class="in"><p>Daftar event dulu untuk mengisi presensi.</p><button class="btn" data-go="agenda">Jelajahi event</button></div></section>`;
   if (S.st !== 'live') return hdr(false,'') + `<section class="wrap"><div class="in" style="max-width:640px"><h1>Presensi</h1><div class="wbox">Presensi ${S.st==='before'?'dibuka saat acara berlangsung':'sudah ditutup (1 jam setelah acara)'}. Ubah “Status acara” di bar demo menjadi <b>Berlangsung</b>.</div><button class="btn ghost" data-go="dompet" style="margin-top:16px">Kembali ke akun</button></div></section>`;
   if (S.reg.pres) return hdr(false,'') + `<section class="wrap"><div class="in" style="max-width:640px"><div class="okbox"><div><b>Presensi tercatat.</b> Terima kasih sudah mengisi kuesioner.</div></div><p class="mut" style="margin-top:14px">Ubah “Status acara” menjadi <b>Selesai</b> untuk melihat sertifikat terbit.</p><button class="btn" data-go="dompet">Ke akun saya</button></div></section>`;
-  return hdr(false,'') + `<section class="wrap"><div class="in" style="max-width:680px"><span class="chip w">Acara sedang berlangsung</span><h1 style="margin-top:12px">Presensi &amp; kuesioner</h1><p class="mut">${esc(e.judul)}</p><form data-form="pres"><label for="kode">Kode presensi dari narasumber</label><input type="text" id="kode" placeholder="Contoh: SWK-0000" style="text-transform:uppercase"><p class="small mut" style="margin-top:6px">Untuk demo, kodenya <b>${S.presCode}</b> (diumumkan di tengah acara).</p>
+  return hdr(false,'') + `<section class="wrap"><div class="in" style="max-width:680px"><div class="row"><div class="mini-saka" style="width:96px">${saka('read')}</div><div><span class="chip w">Acara sedang berlangsung</span><h1 style="margin:12px 0 0">Presensi &amp; kuesioner</h1></div></div><p class="mut">${esc(e.judul)}</p><form data-form="pres"><label for="kode">Kode presensi dari narasumber</label><input type="text" id="kode" placeholder="Contoh: SWK-0000" style="text-transform:uppercase"><p class="small mut" style="margin-top:6px">Untuk demo, kodenya <b>${S.presCode}</b> (diumumkan di tengah acara).</p>
 <label>Seberapa bermanfaat materi hari ini?</label><div class="rate">${[1,2,3,4,5].map(n => `<label><input type="radio" name="r1" value="${n}" ${n===5?'checked':''}>${n}</label>`).join('')}</div>
 <label for="q2b">Topik apa yang ingin Anda ikuti berikutnya?</label><select id="q2b"><option>Asesmen &amp; evaluasi</option><option>Pemanfaatan AI di kelas</option><option>Kepemimpinan sekolah</option><option>Kesehatan mental guru</option></select>
 <label for="q3">Saran untuk narasumber atau panitia</label><textarea id="q3" placeholder="Opsional"></textarea>
@@ -588,7 +646,7 @@ function certHTML(r, e){
 V.sertifikat = () => {
   const r = S.reg; if (!r) return hdr(false,'') + `<section class="wrap"><div class="in"><p>Belum ada sertifikat.</p></div></section>`;
   const e = ev(r.ev);
-  return hdr(false,'') + `<section class="wrap"><div class="in"><div class="row sp" style="margin-bottom:20px"><div><h1 style="margin:0">Sertifikat Anda</h1><p class="mut" style="margin:6px 0 0">${r.pk==='reg'?'Paket Reguler — sertifikat kehadiran, terbit dalam 7 hari kerja':'Paket '+PK[r.pk].n+' — terbit otomatis setelah acara selesai'}</p></div><div class="row"><button class="btn ghost" data-act="copy">Salin link verifikasi</button><button class="btn" data-act="cekme">Cek keaslian</button></div></div>${certHTML(r,e)}
+  return hdr(false,'') + `<section class="wrap"><div class="in"><div class="row sp" style="margin-bottom:20px"><div class="row"><div class="mini-saka" style="width:96px">${saka('hold')}</div><div><h1 style="margin:0">Sertifikat Anda</h1><p class="mut" style="margin:6px 0 0">${r.pk==='reg'?'Paket Reguler — sertifikat kehadiran, terbit dalam 7 hari kerja':'Paket '+PK[r.pk].n+' — terbit otomatis setelah acara selesai'}</p></div></div><div class="row"><button class="btn ghost" data-act="copy">Salin link verifikasi</button><button class="btn" data-act="cekme">Cek keaslian</button></div></div>${certHTML(r,e)}
 <p class="small mut" style="margin-top:14px">Di sistem asli tersedia tombol “Unduh PDF”. ${r.pk==='reg'?'Upgrade ke VIP atau Swakarsa Plus untuk sertifikat bernama, bernomor, dan ber-JP.':''}</p><p class="small" id="copied" aria-live="polite"></p></div></section>` + foot();
 };
 
@@ -674,6 +732,7 @@ document.addEventListener('click', e => {
     if (S.st === 'done' && S.reg && S.reg.pres && S.reg.paid !== false) S.reg.issued = S.reg.pk !== 'reg' || S.regIssued;
     return render();
   }
+  if (t.dataset.saka) { const k = t.dataset.saka; t.querySelector('svg').outerHTML = saka('happy'); clearTimeout(t._t); t._t = setTimeout(() => { const v = t.querySelector('svg'); if (v) v.outerHTML = saka(k); }, 1600); return; }
   if (t.dataset.step) { S.step = +t.dataset.step; const st = document.getElementById('stage'); if (st) st.innerHTML = stage(S.step); document.querySelectorAll('[data-step]').forEach(b => b.classList.toggle('on', +b.dataset.step === S.step)); return; }
   if (t.dataset.adm) { S.adm = t.dataset.adm; return render(); }
   if (t.dataset.pub) { const a = S.arts[+t.dataset.pub]; a.s = a.s === 'Draf AI' ? 'Disunting' : 'Terbit'; return render(); }

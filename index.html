@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo sistem Swakarsa</title>
+<meta name="claude:search" content="Demo interaktif platform seminar nasional Swakarsa bergaya situs kampus: agenda akademik, halaman promosi subtema, pendaftaran, login OTP, pembayaran QRIS simulasi, membership, presensi, sertifikat ber-QR, Rapor JP, verifikasi sertifikat, artikel, dan panel admin dengan kampanye iklan serta alur artikel. Tampil di dalam bingkai browser dengan alamat yang berganti per halaman. Prototipe sistem webinar bersertifikat untuk guru dengan maskot gajah.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&family=Merriweather:wght@700;900&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#FFFFFF,#0F1629);--soft:light-dark(#F3F7FF,#141D33);--card:light-dark(#FFFFFF,#18223B);--ink:light-dark(#0F1B3D,#EEF2FA);--mut:light-dark(#55607A,#A9B3C7);--line:light-dark(#E2E8F5,#283454);--dark:#0B2A6F;--blue:#1F5EFF;--yel:#FFC83D;--coral:#FF6B5B;--mint:#16B58A;--ytx:light-dark(#A84B00,#FFC83D);--ok:light-dark(#127A52,#6CD39C);--okbg:light-dark(#E2F6EC,#15352A);--wbg:light-dark(#FFF4D6,#3A3214);--bb:light-dark(#1F5EFF,#FFC83D);--bf:light-dark(#FFFFFF,#0F1B3D);--sh:0 2px 4px rgb(15 27 61/.05),0 14px 32px rgb(15 27 61/.08)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--soft);color:var(--ink);font:16.5px/1.6 'Plus Jakarta Sans',system-ui,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;line-height:1.12;letter-spacing:-.015em;margin:0 0 .45em}
+h1{font-size:clamp(32px,4.6vw,50px)}h2{font-size:clamp(24px,3vw,34px)}h3{font-size:19px}
+p{margin:0 0 .8em}a{color:var(--ytx)}
+mark{background:linear-gradient(transparent 58%,#FFC83D 58%);color:inherit;padding:0 .08em}
+button,input,select,textarea{font:inherit;font-size:16px}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.demo{background:#0B0C0E;color:#E8E9EB;padding:10px max(16px,3vw);display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;position:sticky;top:0;z-index:20}
+.demo b{font-size:14px;color:#F2C200;margin-right:4px}
+.demo .grp{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.demo .lbl{font-size:13px;color:#9EA3AA}
+.demo button{background:#1F2226;color:#E8E9EB;border:1px solid #363A40;border-radius:999px;padding:7px 14px;font-size:14px;min-height:36px}
+.demo button.on{background:#F2C200;color:#17191C;border-color:#F2C200;font-weight:700}
+.frame{max-width:1240px;margin:20px auto 40px;padding:0 16px}
+.win{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--soft);box-shadow:var(--sh)}
+.bar{display:flex;gap:10px;align-items:center;padding:10px 14px;background:light-dark(#ECEBE6,#0E0F11);border-bottom:1px solid var(--line)}
+.dots{display:flex;gap:6px}.dots i{width:11px;height:11px;border-radius:50%;background:#C7C4BB;display:block}
+.url{flex:1;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;color:var(--mut);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.url strong{color:var(--ink);font-weight:700}
+.note{font-size:14px;color:var(--mut);text-align:center;margin:12px 0 0}
+</style>
+<div class="demo" role="toolbar" aria-label="Kontrol demo">
+  <b>Mode demo</b>
+  <div class="grp" id="nav">
+    <button data-go="edu">Promosi · edu.swakarsa.id</button>
+    <button data-go="home">Situs utama</button>
+    <button data-go="dompet">Akun peserta</button>
+    <button data-go="artikel">Artikel</button>
+    <button data-go="admin">Panel admin</button>
+  </div>
+  <div class="grp"><span class="lbl">Status acara:</span>
+    <button data-st="before">Belum mulai</button><button data-st="live">Berlangsung</button><button data-st="done">Selesai</button>
+  </div>
+  <div class="grp"><button data-act="reset">Ulang demo</button></div>
+</div>
+
+<div class="frame">
+  <div class="win">
+    <div class="bar"><div class="dots"><i></i><i></i><i></i></div><div class="url" id="url">🔒 <strong>swakarsa.id</strong></div></div>
+    <div id="app"></div>
+  </div>
+  <p class="note">Demo dengan data contoh — tidak ada pembayaran, akun, unggahan, atau pesan yang benar-benar dibuat.</p>
+</div>
+
+<style>
+.util{background:var(--dark);color:#D6E0F5;font-size:14px;display:flex;gap:6px 18px;flex-wrap:wrap;justify-content:space-between;padding:7px clamp(16px,4vw,48px)}
+.util span{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+.util button{background:none;border:0;color:#D6E0F5;padding:2px 0;font-size:14px}
+.hdr{display:flex;gap:16px;align-items:center;justify-content:space-between;padding:14px clamp(16px,4vw,48px);background:var(--bg);flex-wrap:wrap}
+.strip{height:5px;background:linear-gradient(90deg,#1F5EFF 0 20%,#D63B72 20% 40%,#FFC83D 40% 60%,#0B8A60 60% 80%,#0E7FA0 80%)}
+.logo{display:flex;gap:12px;align-items:center;background:none;border:0;padding:0;color:var(--ink);text-align:left}
+.logo svg{width:44px;height:50px;flex:none}
+.logo .w{display:block;font-weight:800;font-size:21px;letter-spacing:.16em;line-height:1}
+.logo .s{display:block;font-size:13px;color:var(--mut);margin-top:5px}
+.menu{display:flex;gap:2px;flex-wrap:wrap;align-items:center}
+.menu button{background:none;border:0;color:var(--ink);padding:10px 12px;min-height:44px;font-weight:700;border-radius:10px}
+.menu button:hover{background:var(--soft)}
+.menu button.cur{color:var(--blue);background:light-dark(#EAF1FF,#1B2A4F)}
+.menu .btn{margin-left:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--bb);color:var(--bf);border:0;border-radius:12px;padding:12px 20px;min-height:44px;font-weight:800;text-decoration:none;box-shadow:0 4px 12px rgb(31 94 255/.18)}
+.menu button.btn{background:var(--yel);color:#0F1B3D;box-shadow:none}
+.btn.y{background:var(--yel);color:#0F1B3D;box-shadow:0 4px 12px rgb(255 200 61/.35)}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line);box-shadow:none}
+.btn.ghostd{background:rgb(255 255 255/.7);color:#0F1B3D;border:1.5px solid #C9D6F2;box-shadow:none}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.wrap{padding:clamp(26px,4.5vw,56px) clamp(16px,4vw,48px);background:var(--bg)}
+.wrap.soft{background:var(--soft)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr))}
+.chip{display:inline-block;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--soft);border:1px solid var(--line);color:var(--mut)}
+.chip.ok{background:var(--okbg);color:var(--ok);border-color:transparent}
+.chip.w{background:var(--wbg);color:var(--ytx);border-color:transparent}
+.chip.y{background:var(--yel);color:#0F1B3D;border-color:transparent}
+.chip.n{background:var(--dark);color:#fff;border-color:transparent}
+.mut{color:var(--mut)}.small{font-size:15px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.sp{justify-content:space-between}
+.sech{display:flex;gap:12px;align-items:end;justify-content:space-between;flex-wrap:wrap;margin-bottom:22px}
+.sech h2{margin:0}
+.sech p{margin:0}
+.kick{display:inline-block;font-size:14px;font-weight:800;color:var(--blue);margin-bottom:6px}
+label{display:block;font-weight:700;font-size:15px;margin:14px 0 6px}
+input[type=text],input[type=email],input[type=tel],select,textarea{width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:44px}
+textarea{min-height:90px}
+.err{color:#B4232A;font-size:15px;margin-top:6px}
+:root[data-theme=dark] .err{color:#FF8A8F}
+.steps{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px}
+.steps span{font-size:14px;padding:3px 12px;border-radius:999px;border:1px solid var(--line);color:var(--mut)}
+.steps span.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.steps span.done{color:var(--ok);border-color:var(--ok)}
+.crumb{font-size:14px;color:var(--mut);margin-bottom:14px}
+.crumb button{background:none;border:0;padding:0;color:var(--blue);font-weight:700}
+</style>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center;background:light-dark(linear-gradient(160deg,#D9E8FF 0%,#F2F7FF 55%,#FFF1CC 100%),linear-gradient(160deg,#0F1F47,#14264F 60%,#2B2512));padding:clamp(30px,5vw,64px) clamp(16px,4vw,48px) 0;overflow:hidden}
+.hero .txt{padding-bottom:clamp(28px,5vw,64px)}
+.hero p{color:var(--mut);max-width:54ch;font-size:17.5px}
+.eyb{display:inline-flex;gap:8px;align-items:center;background:var(--c,#1F5EFF);color:#fff;font-weight:800;font-size:13.5px;padding:5px 12px;border-radius:999px;margin-bottom:16px}
+.hero .art{position:relative;align-self:end;max-width:560px;width:100%;justify-self:center}
+.hero .art>svg{width:100%;height:auto;display:block}
+.hero .art .m{position:absolute;right:-2%;bottom:2%;width:44%}
+.hero .art .m svg{width:100%;height:auto}
+.facts{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.facts div{background:var(--card);border-radius:14px;padding:10px 14px;box-shadow:var(--sh)}
+.facts b{display:block;font-size:22px;line-height:1.1}
+.facts span{font-size:13px;color:var(--mut)}
+@media(max-width:780px){.hero{grid-template-columns:1fr}.hero .art{max-width:420px}}
+.tiles{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr))}
+.tile{background:var(--c);color:#fff;border:0;border-radius:18px;padding:18px;min-height:150px;text-align:left;display:flex;flex-direction:column;gap:6px;position:relative;overflow:hidden;box-shadow:var(--sh)}
+.tile::after{content:"";position:absolute;right:-30px;bottom:-30px;width:110px;height:110px;border-radius:50%;background:rgb(255 255 255/.14)}
+.tile .ic{width:40px;height:40px;border-radius:12px;background:rgb(255 255 255/.2);display:grid;place-items:center;font-weight:800}
+.tile b{font-size:19px}.tile span{font-size:14px;opacity:.92}.tile small{margin-top:auto;font-size:13px;font-weight:700;background:rgb(0 0 0/.18);align-self:flex-start;padding:2px 8px;border-radius:999px}
+.evgrid{display:grid;gap:20px;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr))}
+.evc{background:var(--card);border-radius:18px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--sh);display:flex;flex-direction:column}
+.evtop{background:var(--c);color:#fff;padding:16px 18px;display:flex;gap:14px;align-items:center;position:relative;overflow:hidden}
+.evtop::after{content:"";position:absolute;right:-24px;top:-24px;width:96px;height:96px;border-radius:50%;background:rgb(255 255 255/.15)}
+.dt{background:#fff;color:#0F1B3D;border-radius:12px;text-align:center;padding:6px 10px;line-height:1.05;flex:none}
+.dt b{display:block;font-size:24px}.dt span{font-size:12px;font-weight:800}
+.evtop .se{font-weight:800;font-size:15px;display:block}.evtop .tm{font-size:13.5px;opacity:.92}
+.evb{padding:18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.evb h3{margin:0}
+.evb .meta{font-size:14.5px;color:var(--mut)}
+.evb .row{margin-top:auto;padding-top:8px}
+.jp{font-weight:800;color:var(--ytx)}
+.stats{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr))}
+.navy{background:var(--dark);color:#fff}
+.navy h2{color:#fff}
+.navy .st b{display:block;font-size:clamp(28px,3.4vw,40px);color:var(--yel);line-height:1.1}
+.navy .st span{color:#C9D6F2;font-size:15px}
+.how{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));counter-reset:h}
+.how div{background:var(--card);border-radius:16px;padding:18px;border:1px solid var(--line)}
+.how i{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:#fff;font-style:normal;font-weight:800;margin-bottom:10px;background:var(--c)}
+.how b{display:block;margin-bottom:4px}
+.prog{border-top:5px solid var(--c,#1F5EFF)}
+.prog h3{margin-top:6px}
+.band{background:linear-gradient(120deg,#FFC83D,#FFB020);color:#0F1B3D;padding:clamp(24px,4vw,40px) clamp(16px,4vw,48px);display:flex;gap:18px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.band h2{margin:0 0 6px}.band p{margin:0;max-width:60ch}
+.band .btn{background:#0F1B3D;color:#fff;box-shadow:none}
+.art-c{border-top:5px solid var(--c)}
+.art-c .cat{font-size:13px;font-weight:800;color:#fff;background:var(--c);padding:2px 10px;border-radius:999px}
+.art-c h3{font-size:18px;margin:10px 0 6px}
+.cekb{background:var(--blue);color:#fff;border-radius:20px;padding:clamp(20px,3vw,32px);display:grid;gap:16px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}
+.cekb h2{color:#fff;margin:0 0 4px}.cekb p{color:#DCE6FF;margin:0}
+.cekb .btn{background:var(--yel);color:#0F1B3D}
+@media(max-width:760px){.cekb{grid-template-columns:1fr}}
+.ft{background:var(--dark);color:#C9D6F2;padding:32px clamp(16px,4vw,48px) 20px;display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));font-size:15px}
+.ft b{color:#fff;display:block;margin-bottom:8px}
+.ft p{margin:0 0 4px}
+.ft .cp{grid-column:1/-1;border-top:1px solid #23408A;padding-top:14px;font-size:14px;color:#9FB2DA}
+</style>
+
+<style>
+.pk{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr))}
+.pk label{margin:0;font-weight:400;border:1.5px solid var(--line);border-radius:6px;padding:16px;background:var(--card);cursor:pointer;display:flex;flex-direction:column;gap:6px}
+.pk label:has(input:checked){border-color:var(--yel);box-shadow:0 0 0 2px var(--yel) inset}
+.pk input{width:20px;height:20px;accent-color:#17191C}
+.pk b{font-size:17px}.pk .pr{font-family:Merriweather,serif;font-size:22px;font-weight:700}
+.pk ul{margin:4px 0 0;padding-left:18px;font-size:15px;color:var(--mut)}
+.two{display:grid;gap:clamp(18px,3vw,36px);grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)}
+@media(max-width:860px){.two{grid-template-columns:1fr}}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;font-size:16px;margin:0}
+.kv dt{color:var(--mut)}.kv dd{margin:0;font-weight:600}
+.qris{width:220px;max-width:100%;aspect-ratio:1;background:#fff;border-radius:6px;padding:12px;border:1px solid var(--line);margin:8px auto}
+.qris svg,.qr svg{width:100%;height:100%;display:block}
+.otp{font-size:22px;letter-spacing:6px;text-align:center}
+.okbox{background:var(--okbg);color:var(--ok);border-radius:12px;padding:18px;display:flex;gap:12px;align-items:flex-start}
+.wbox{background:var(--wbg);border-radius:12px;padding:16px;color:var(--ink);border-left:4px solid var(--yel)}
+.rate{display:flex;gap:8px;flex-wrap:wrap}
+.rate label{margin:0;font-weight:600;border:1.5px solid var(--line);border-radius:4px;min-width:48px;min-height:44px;display:grid;place-items:center;cursor:pointer;background:var(--card)}
+.rate label:has(input:checked){background:var(--blue);color:#fff;border-color:var(--blue)}
+.rate input{position:absolute;opacity:0;pointer-events:none}
+.spk{display:flex;gap:14px;align-items:center}
+.ava{width:56px;height:56px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:800;font-size:20px;flex:none}
+.plan{display:flex;flex-direction:column;gap:8px}
+.plan.best{border:2px solid var(--yel);box-shadow:var(--sh)}
+.plan .pr{font-size:30px;font-weight:800}
+.plan ul{padding-left:18px;margin:4px 0 12px;color:var(--mut);font-size:15px}
+.plan .btn{margin-top:auto}
+.prog-bar{height:14px;border-radius:7px;background:var(--soft);border:1px solid var(--line);overflow:hidden}
+.prog-bar i{display:block;height:100%;background:var(--yel)}
+.lv{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.lv span{font-size:14px;padding:4px 10px;border-radius:3px;border:1px solid var(--line);color:var(--mut)}
+.lv span.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.doc{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.doc button{background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:8px 12px;min-height:44px;color:var(--ink);font-weight:600;font-size:15px}
+</style>
+
+<style>
+.certwrap{container-type:inline-size;max-width:900px}
+.cert{aspect-ratio:297/210;background:#FFFEF9;color:#17191C;border-radius:4px;box-shadow:var(--sh);position:relative;font-family:'Plus Jakarta Sans',sans-serif}
+.cert .bd{position:absolute;inset:2cqw;border:.35cqw solid #17191C;pointer-events:none}
+.cert .bd2{position:absolute;inset:3cqw;border:.15cqw solid #C9A400;pointer-events:none}
+.cert .in{position:absolute;inset:3cqw;padding:3cqw 5cqw 2.4cqw;display:flex;flex-direction:column;align-items:center;text-align:center}
+.cert .top{display:flex;gap:1.4cqw;align-items:center}
+.cert .top svg{width:4.6cqw;height:auto}
+.cert .org{font-family:Merriweather,serif;font-weight:900;letter-spacing:.2em;font-size:2.3cqw;text-align:left;line-height:1}
+.cert .org small{display:block;font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;letter-spacing:.04em;font-size:1.15cqw;color:#5B616B;margin-top:.5cqw}
+.cert .tt{font-family:Merriweather,serif;font-weight:900;font-size:4.2cqw;margin:1.8cqw 0 0;line-height:1}
+.cert .no{font-size:1.3cqw;color:#5B616B;margin-top:.8cqw}
+.cert .to{font-size:1.5cqw;color:#5B616B;margin-top:1.6cqw}
+.cert .nm{font-family:Merriweather,serif;font-size:3.4cqw;font-weight:700;border-bottom:.2cqw solid #C9A400;padding:0 3cqw .5cqw;margin:.5cqw 0 1.2cqw;min-width:50%}
+.cert .nm.gen{font-style:italic;color:#5B616B}
+.cert .tx{font-size:1.45cqw;line-height:1.5;color:#2E3238;max-width:80%}
+.cert .sg{display:flex;justify-content:space-between;align-items:flex-end;width:100%;margin-top:auto}
+.cert .sg>div{display:flex;gap:1.1cqw;align-items:center;text-align:left}
+.cert .qr{width:7.2cqw;height:7.2cqw;background:#fff;flex:none}
+.cert .sg p{font-size:1.1cqw;line-height:1.35;margin:0;color:#2E3238}
+.cert .sg p b{display:block;font-size:1.3cqw;color:#17191C}
+.cert .seal{width:9.5cqw;height:9.5cqw;border-radius:50%;background:#F2C200;display:grid;place-items:center;box-shadow:0 0 0 .5cqw #FFFEF9,0 0 0 .75cqw #C9A400;flex:none}
+.cert .seal svg{width:80%;height:auto}
+.cert .vf{font-size:1.1cqw;color:#5B616B;margin-top:1cqw}
+</style>
+
+<style>
+.dash{display:grid;grid-template-columns:230px minmax(0,1fr);min-height:580px;background:var(--bg)}
+.side2{border-right:1px solid var(--line);padding:18px 12px;background:var(--soft);display:flex;flex-direction:column;gap:4px}
+.side2 button{text-align:left;background:none;border:0;color:var(--ink);padding:10px 12px;border-radius:4px;min-height:44px;font-weight:600}
+.side2 button.on{background:var(--blue);color:#fff}
+@media(max-width:760px){.dash{grid-template-columns:1fr}.side2{flex-direction:row;flex-wrap:wrap;border-right:0;border-bottom:1px solid var(--line)}}
+.stat{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--c,#1F5EFF);border-radius:16px;padding:16px}
+.stat b{display:block;font-size:28px;line-height:1.15}
+.stat span{font-size:15px;color:var(--mut)}
+.hbar{display:grid;grid-template-columns:130px minmax(0,1fr) 48px;gap:10px;align-items:center;font-size:15px;margin:8px 0}
+.hbar i{display:block;height:12px;border-radius:6px;background:var(--c,#1F5EFF)}
+.hbar .tr{background:var(--soft);border-radius:2px;border:1px solid var(--line)}
+.flow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0 18px}
+.flow span{background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:6px 10px;font-size:15px;font-weight:600}
+.flow i{color:var(--ytx);font-style:normal;font-weight:700}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-size:14px;color:var(--mut);font-weight:700;background:var(--soft)}
+td.num,th.num{text-align:right}
+tr.me td{background:var(--wbg)}
+td select,td input{min-height:36px;padding:6px 8px;font-size:15px;width:auto}
+</style>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script>
+{
+const MAS = `<svg viewBox="0 0 240 220" role="img" aria-label="Maskot gajah Swakarsa bertoga membawa lempeng sertifikat"><ellipse cx="120" cy="206" rx="78" ry="9" fill="#000" opacity=".16"/><ellipse cx="62" cy="88" rx="44" ry="50" fill="#7D8A99"/><ellipse cx="66" cy="90" rx="30" ry="36" fill="#B9C3CE"/><ellipse cx="178" cy="88" rx="44" ry="50" fill="#7D8A99"/><ellipse cx="174" cy="90" rx="30" ry="36" fill="#B9C3CE"/><rect x="74" y="128" width="92" height="66" rx="30" fill="#7D8A99"/><rect x="82" y="168" width="24" height="32" rx="10" fill="#6C7887"/><rect x="134" y="168" width="24" height="32" rx="10" fill="#6C7887"/><ellipse cx="120" cy="96" rx="52" ry="50" fill="#94A1B0"/><path d="M84 54 L120 40 L156 54 L120 66 Z" fill="#17191C"/><rect x="104" y="58" width="32" height="10" rx="2" fill="#17191C"/><path d="M152 56 V74" stroke="#17191C" stroke-width="3"/><circle cx="152" cy="76" r="4.5" fill="#F2C200"/><circle cx="100" cy="94" r="6.5" fill="#17191C"/><circle cx="140" cy="94" r="6.5" fill="#17191C"/><circle cx="102" cy="92" r="2" fill="#fff"/><circle cx="142" cy="92" r="2" fill="#fff"/><ellipse cx="88" cy="114" rx="8" ry="5" fill="#E7B7A6" opacity=".8"/><ellipse cx="152" cy="114" rx="8" ry="5" fill="#E7B7A6" opacity=".8"/><path d="M120 108 C118 132 124 150 146 152 C160 153 168 144 170 134" stroke="#94A1B0" stroke-width="20" fill="none" stroke-linecap="round"/><g transform="rotate(-12 186 118)"><path d="M168 96 Q168 84 186 84 Q204 84 204 96 L204 142 L168 142 Z" fill="#FFFEF9"/><path d="M168 96 Q168 84 186 84 Q204 84 204 96 L204 142 L168 142 Z" fill="none" stroke="#17191C" stroke-width="3"/><path d="M175 104h22M175 114h22M175 124h14" stroke="#17191C" stroke-width="3" stroke-linecap="round"/><path d="M180 134l5 4 9-9" stroke="#C9A400" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g><circle cx="168" cy="134" r="11" fill="#94A1B0"/></svg>`;
+const LOGO = `<svg viewBox="0 0 44 50" aria-hidden="true"><path d="M3 4 H41 V26 C41 38 32 45 22 48 C12 45 3 38 3 26 Z" fill="#17191C" stroke="#F2C200" stroke-width="2.4"/><path d="M13 19 Q13 12 22 12 Q31 12 31 19 V36 H13 Z" fill="#F2C200"/><path d="M17 21h10M17 26h10M17 31h6" stroke="#17191C" stroke-width="2.2" stroke-linecap="round"/></svg>`;
+const TEMA = {edu:['Edu','Pendidikan','#1F5EFF'],mind:['Mind','Psikologi','#D63B72'],lead:['Lead','Leadership','#C75A00'],biz:['Biz','Manajemen','#0B8A60'],tech:['Tech','Teknologi','#0E7FA0']};
+const SERI = {kelas:['Kelas Swakarsa','Kelas 1 sesi, gratis untuk umum'],akademi:['Akademi Swakarsa','Workshop 2 hari + tugas mandiri'],bincang:['Bincang Swakarsa','Talkshow bersama praktisi']};
+const PK = {reg:{n:'Reguler',p:0},vip:{n:'VIP',p:20000},fis:{n:'VIP + Fisik',p:60000}};
+const PLAN = [{n:'Plus Bulanan',p:35000,d:'1 bulan'},{n:'Plus Semester',p:179000,d:'6 bulan'},{n:'Plus Tahun Ajaran',p:299000,d:'12 bulan'}];
+const rp = n => n ? 'Rp' + n.toLocaleString('id-ID') : 'Gratis';
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const code6 = () => Array.from({length:6}, () => 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[Math.floor(Math.random()*32)]).join('');
+const NAMES = ['Siti Rahmawati','Dewi Lestari','Agus Prasetyo','Nur Aini','Bambang Sutrisno','Rina Wulandari','Fajar Hidayat','Lilis Suryani','Yusuf Maulana','Wahyuni','Hendra Gunawan','Ratna Sari','Imam Santoso','Putri Ayu','Joko Susilo'];
+const PROV = ['Jawa Timur','NTT','Jawa Tengah','Sulawesi Selatan','Kalimantan Barat','Jawa Barat','Sumatera Utara','Bali','Papua','DIY','Lampung','Maluku','Jawa Timur','Banten','Aceh'];
+const ARTS = [
+  {cat:'Rekap acara',t:'5 langkah merancang pembelajaran mendalam di kelas awal'},
+  {cat:'Tips guru',t:'Cara menyusun bahan ajar dengan AI tanpa kehilangan sentuhan guru'},
+  {cat:'Kepemimpinan',t:'Kepala sekolah yang melayani: belajar dari praktik di TK'}
+];
+
+function fresh(){
+  return {
+    view:'home', tema:'edu', ev:'pm', back:null, user:null, otpSent:false, err:'', cekQ:'',
+    st:'before', reg:null, member:null, pendingPlan:null, adm:'ring', regIssued:false, presCode:'SWK-7314',
+    events:[
+      {id:'pm',seri:'kelas',no:1,tema:'edu',judul:'Merancang Pembelajaran Mendalam di Kelas Awal',ns:'Bu Ana',peran:'Kepala Sekolah TK',tgl:'Sabtu, 30 Januari 2027',d:'30',m:'JAN',bln:'01',jam:'09.00–11.30 WIB',media:'Google Meet',jp:3,n:128,rt:'4,8'},
+      {id:'ai',seri:'akademi',no:1,tema:'tech',judul:'AI untuk Guru: Bahan Ajar dalam 30 Menit',ns:'R. Hari Setiawan, S.Kom., M.Kom.',peran:'Praktisi IT & Dosen',tgl:'Jumat–Sabtu, 12–13 Februari 2027',d:'12',m:'FEB',bln:'02',jam:'19.00–21.00 WIB',media:'Zoom',jp:32,n:76,rt:'4,9'},
+      {id:'ks',seri:'bincang',no:1,tema:'lead',judul:'Kepala Sekolah yang Melayani',ns:'Bu Ana',peran:'Kepala Sekolah TK',tgl:'Sabtu, 27 Februari 2027',d:'27',m:'FEB',bln:'02',jam:'09.00–11.00 WIB',media:'Google Meet',jp:2,n:41,rt:'4,8'},
+      {id:'st',seri:'kelas',no:2,tema:'mind',judul:'Mengelola Stres Guru di Kelas',ns:'Psikolog mitra',peran:'Narasumber tamu',tgl:'Sabtu, 13 Maret 2027',d:'13',m:'MAR',bln:'03',jam:'09.00–11.30 WIB',media:'Google Meet',jp:3,n:23,rt:'—'}
+    ],
+    ship:[{nm:'Dewi Lestari',prov:'NTT',s:'Dicetak',resi:''},{nm:'Agus Prasetyo',prov:'Jawa Tengah',s:'Dikemas',resi:''},{nm:'Ratna Sari',prov:'Papua',s:'Dikirim',resi:'JX4471920315'}],
+    arts:[
+      {t:'5 langkah merancang pembelajaran mendalam di kelas awal',tipe:'Berita',src:'Lapor acara · Kelas #1',s:'Draf AI'},
+      {t:'Cara menyusun bahan ajar dengan AI tanpa kehilangan sentuhan guru',tipe:'Feature',src:'Kreator guru · Dewi Lestari',s:'Disunting'},
+      {t:'Kepala sekolah yang melayani: belajar dari praktik di TK',tipe:'Feature',src:'Lapor acara · Bincang #1',s:'Terbit'}
+    ]
+  };
+}
+let S = fresh();
+const app = document.getElementById('app');
+const ev = id => S.events.find(e => e.id === (id || S.ev));
+const evName = e => `${SERI[e.seri][0]} #${e.no}`;
+const URLS = {edu:()=>S.tema+'.swakarsa.id',home:()=>'swakarsa.id',agenda:()=>'swakarsa.id/agenda',acara:()=>'swakarsa.id/agenda/'+S.ev,masuk:()=>'swakarsa.id/masuk',daftar:()=>'swakarsa.id/daftar/'+S.ev,bayar:()=>'swakarsa.id/bayar',sukses:()=>'swakarsa.id/daftar/berhasil',dompet:()=>'swakarsa.id/akun',presensi:()=>'swakarsa.id/presensi/'+S.ev,sertifikat:()=>'swakarsa.id/akun/sertifikat/'+(S.reg?.code||''),cek:()=>'swakarsa.id/cek'+(S.cekQ?'/'+S.cekQ:''),member:()=>'swakarsa.id/membership',legal:()=>'swakarsa.id/legalitas',artikel:()=>'artikel.swakarsa.id',admin:()=>'swakarsa.id/admin'};
+
+const qr = (t, cls='qr') => { try { const q = qrcode(0,'M'); q.addData(t); q.make(); return `<div class="${cls}">${q.createSvgTag({cellSize:4,margin:2,scalable:true})}</div>`; } catch(e) { return `<div class="${cls}" style="display:grid;place-items:center;font-size:12px;color:#5B616B;border:1px dashed #999">QR</div>`; } };
+const price = pk => S.member ? (pk==='fis'?40000:0) : PK[pk].p;
+
+const HERO = `<svg viewBox="0 0 560 440" role="img" aria-label="Ilustrasi gedung kampus dengan matahari, awan, tumpukan buku, sertifikat, dan pesawat kertas"><circle cx="452" cy="86" r="70" fill="#FFC83D" opacity=".25"/><circle cx="452" cy="86" r="48" fill="#FFC83D"/><g fill="#fff" opacity=".95"><ellipse cx="300" cy="70" rx="46" ry="18"/><ellipse cx="332" cy="58" rx="30" ry="20"/><ellipse cx="270" cy="62" rx="24" ry="15"/><ellipse cx="90" cy="120" rx="36" ry="13"/><ellipse cx="114" cy="110" rx="22" ry="14"/></g><ellipse cx="290" cy="430" rx="290" ry="30" fill="#9DBEFF" opacity=".45"/><path d="M110 218 L300 150 L490 218 Z" fill="#1F5EFF"/><circle cx="300" cy="196" r="15" fill="#FFC83D"/><path d="M300 150 V104" stroke="#0B2A6F" stroke-width="4"/><path d="M302 104 h34 l-8 10 l8 10 h-34 Z" fill="#FF6B5B"/><rect x="120" y="218" width="360" height="20" fill="#0B2A6F"/><g fill="#F3F7FF" stroke="#C9D8F5" stroke-width="2"><rect x="138" y="238" width="24" height="150"/><rect x="196" y="238" width="24" height="150"/><rect x="254" y="238" width="24" height="150"/><rect x="322" y="238" width="24" height="150"/><rect x="380" y="238" width="24" height="150"/><rect x="438" y="238" width="24" height="150"/></g><rect x="284" y="300" width="32" height="88" rx="14" fill="#0B2A6F"/><rect x="100" y="388" width="400" height="16" fill="#0B2A6F"/><rect x="80" y="404" width="440" height="16" fill="#2B4C9B"/><g><rect x="18" y="380" width="112" height="20" rx="4" fill="#FF6B5B"/><rect x="26" y="360" width="96" height="20" rx="4" fill="#16B58A"/><rect x="14" y="340" width="104" height="20" rx="4" fill="#1F5EFF"/><rect x="30" y="320" width="84" height="20" rx="4" fill="#FFC83D"/><path d="M30 400 h100 M26 380 h96 M14 360 h104" stroke="#0F1B3D" stroke-opacity=".15" stroke-width="2"/></g><g transform="rotate(-9 110 150)"><rect x="30" y="96" width="166" height="118" rx="12" fill="#fff" stroke="#DCE6FA" stroke-width="2"/><rect x="30" y="96" width="166" height="24" rx="12" fill="#1F5EFF"/><rect x="30" y="108" width="166" height="12" fill="#1F5EFF"/><path d="M48 138 h96 M48 152 h80 M48 166 h88" stroke="#9AA8C7" stroke-width="5" stroke-linecap="round"/><g fill="#0F1B3D"><rect x="48" y="178" width="8" height="8"/><rect x="60" y="178" width="8" height="8"/><rect x="48" y="190" width="8" height="8"/><rect x="66" y="190" width="6" height="6"/><rect x="56" y="198" width="8" height="6"/></g><circle cx="168" cy="186" r="15" fill="#FFC83D"/><path d="M161 186 l5 5 l9 -10" stroke="#0F1B3D" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M372 150 q50 -40 98 -10" stroke="#FF6B5B" stroke-width="2.5" stroke-dasharray="6 7" fill="none"/><path d="M470 140 l40 -14 l-18 34 l-6 -14 Z" fill="#FF6B5B"/><path d="M486 146 l24 -20" stroke="#C94A3C" stroke-width="2"/></svg>`;
+const tc = k => TEMA[k][2];
+
+function hdr(sub, cur){
+  const t = sub ? `SWAKARSA ${TEMA[S.tema][0].toUpperCase()}` : 'SWAKARSA';
+  const s = sub ? `Seminar ${TEMA[S.tema][1]} · bagian dari swakarsa.id` : 'Lembaga Seminar & Pelatihan Pendidik';
+  const nav = sub ? [['home','Situs utama'],['agenda','Agenda'],['cek','Cek sertifikat']] : [['home','Beranda'],['agenda','Agenda'],['member','Membership'],['artikel','Artikel'],['cek','Cek sertifikat']];
+  return `<div class="util"><span><button data-go="legal">Legalitas sertifikat</button><button data-go="member">Membership</button><button data-go="artikel">Artikel</button></span><span>Bantuan: WhatsApp admin · ID | EN</span></div>
+  <header class="hdr"><button class="logo" data-go="${sub?'edu':'home'}">${LOGO}<span><span class="w">${t}</span><span class="s">${s}</span></span></button>
+  <nav class="menu">${nav.map(([g,l]) => `<button data-go="${g}" class="${cur===g?'cur':''}">${l}</button>`).join('')}<button class="btn" data-go="${S.user?'dompet':'masuk'}">${S.user?'Akun saya':'Masuk'}</button></nav></header><div class="strip"></div>`;
+}
+const foot = () => `<div class="strip"></div><footer class="ft"><div><b>SWAKARSA</b><p>Lembaga seminar &amp; pelatihan pendidik.</p><p>Belajar karena mau, diakui karena mampu.</p></div><div><b>Program</b><p>Kelas Swakarsa</p><p>Akademi Swakarsa</p><p>Bincang Swakarsa</p></div><div><b>Layanan</b><p>Cek sertifikat</p><p>Legalitas sertifikat</p><p>Membership Swakarsa Plus</p></div><div><b>Ikuti kami</b><p>Instagram · YouTube · Facebook</p><p>artikel.swakarsa.id</p></div><div class="cp">© 2027 Swakarsa · swakarsa.id</div></footer>`;
+
+function agRow(e){
+  return `<article class="evc" style="--c:${tc(e.tema)}"><div class="evtop"><div class="dt"><b>${esc(e.d)}</b><span>${e.m}</span></div><div><span class="se">${evName(e)}</span><span class="tm">Swakarsa ${TEMA[e.tema][0]} · ${TEMA[e.tema][1]}</span></div></div><div class="evb"><h3>${esc(e.judul)}</h3><div class="meta">${e.tgl}<br>${e.jam} · ${e.media}<br>${esc(e.ns)}</div><div class="row sp"><span class="jp">${e.jp} JP</span><button class="btn" data-go="acara" data-ev="${e.id}">Daftar</button></div></div></article>`;
+}
+const evGrid = list => `<div class="evgrid">${list.map(agRow).join('')}</div>`;
+const ARTC = ['#1F5EFF','#0B8A60','#C75A00'];
+const artCards = () => `<div class="grid">${ARTS.map((a,i) => `<article class="card art-c" style="--c:${ARTC[i]}"><span class="cat">${a.cat}</span><h3>${esc(a.t)}</h3><p class="small mut">artikel.swakarsa.id</p><button class="btn ghost" data-go="artikel">Baca artikel</button></article>`).join('')}</div>`;
+const heroArt = () => `<div class="art">${HERO}<div class="m">${MAS}</div></div>`;
+const HOW = [['#1F5EFF','Daftar','Pilih acara dan paket, masuk dengan Google atau OTP WhatsApp.'],['#D63B72','Ikut acara','Bergabung ke grup WA, hadir di Google Meet atau Zoom.'],['#C75A00','Isi presensi','Masukkan kode yang diumumkan di tengah acara + kuesioner.'],['#0B8A60','Terima sertifikat','VIP terbit ≤ 1 jam, bernomor dan ber-QR.']];
+
+const V = {};
+V.home = () => hdr(false,'home') + `<section class="hero"><div class="txt"><span class="eyb">● Seminar nasional daring bersertifikat</span><h1>Belajar karena mau, <mark>diakui</mark> karena mampu</h1><p>Kelas, workshop, dan talkshow untuk guru, dosen, ASN, dan mahasiswa di seluruh Indonesia — dengan sertifikat bernomor dan ber-QR yang bisa diverifikasi siapa saja.</p><div class="row"><button class="btn" data-go="agenda">Lihat agenda</button><button class="btn y" data-go="member">Swakarsa Plus</button></div><div class="facts"><div><b style="color:#1F5EFF">5</b><span>Bidang tema</span></div><div><b style="color:#D63B72">3</b><span>Seri program</span></div><div><b style="color:#0B8A60">≤ 1 jam</b><span>Sertifikat VIP</span></div></div></div>${heroArt()}</section>
+<section class="wrap"><div class="sech"><div><span class="kick">Agenda akademik</span><h2>Acara terdekat</h2></div><button class="btn ghost" data-go="agenda">Semua agenda</button></div>${evGrid(S.events.slice(0,3))}<p class="small mut" style="margin-top:12px">Judul, jadwal, narasumber, dan JP adalah contoh.</p></section>
+<section class="wrap soft"><div class="sech"><div><span class="kick">Lima bidang</span><h2>Pilih tema belajarmu</h2></div><p class="mut">Setiap tema punya halaman promosi sendiri.</p></div><div class="tiles">${Object.entries(TEMA).map(([k,[a,b,c]]) => `<button class="tile" style="--c:${c}" data-tema="${k}"><span class="ic">${a[0]}</span><b>Swakarsa ${a}</b><span>${b}</span><small>${k}.swakarsa.id</small></button>`).join('')}</div></section>
+<section class="wrap navy"><div class="stats">${[['5','bidang tema'],['3','seri program'],['≤ 1 jam','sertifikat VIP terbit'],['24/7','cek keaslian online']].map(([a,b]) => `<div class="st"><b>${a}</b><span>${b}</span></div>`).join('')}</div></section>
+<section class="wrap"><div class="sech"><div><span class="kick">Cara kerja</span><h2>Empat langkah sampai sertifikat</h2></div></div><div class="how">${HOW.map(([c,a,b],i) => `<div style="--c:${c}"><i>${i+1}</i><b>${a}</b><span class="small mut">${b}</span></div>`).join('')}</div></section>
+<section class="wrap soft"><div class="sech"><div><span class="kick">Program</span><h2>Tiga seri, satu sistem sertifikat</h2></div></div><div class="grid">${Object.entries(SERI).map(([k,[a,b]],i) => `<div class="card prog" style="--c:${['#1F5EFF','#D63B72','#0B8A60'][i]}"><h3>${a}</h3><p class="mut">${b}.</p><p class="small" style="margin:0">${k==='kelas'?'Sertifikat kehadiran gratis; VIP ber-JP.':k==='akademi'?'Sertifikat 32 JP untuk member Plus.':'Untuk kepala sekolah, pengawas, dan umum.'}</p></div>`).join('')}</div></section>
+<section class="band"><div><h2>Swakarsa Plus</h2><p>Semua sertifikat VIP ber-JP, rekaman, materi, dan dokumen administrasi (undangan &amp; daftar hadir) — mulai Rp35 ribu per bulan.</p></div><button class="btn" data-go="member">Lihat paket</button></section>
+<section class="wrap"><div class="sech"><div><span class="kick">artikel.swakarsa.id</span><h2>Artikel terbaru</h2></div><button class="btn ghost" data-go="artikel">Semua artikel</button></div>${artCards()}</section>
+<section class="wrap soft"><div class="cekb"><div><h2>Cek keaslian sertifikat</h2><p>Masukkan kode di bawah QR sertifikat Swakarsa.</p></div><form class="row" data-form="cekhome"><input type="text" id="cekhome" placeholder="Contoh: K7Q2MX" aria-label="Kode sertifikat" style="flex:1;background:#fff;color:#0F1B3D;border-color:#fff"><button class="btn">Cek</button></form></div></section>` + foot();
+
+V.edu = () => {
+  const list = S.events.filter(e => e.tema === S.tema), c = tc(S.tema);
+  return hdr(true,'') + `<section class="hero" style="--c:${c}"><div class="txt"><span class="eyb">● Swakarsa ${TEMA[S.tema][0]} · ${TEMA[S.tema][1]}</span><h1>Seminar ${TEMA[S.tema][1].toLowerCase()} untuk <mark>pendidik se-Indonesia</mark></h1><p>Ikut gratis dengan sertifikat kehadiran, atau ambil VIP: sertifikat bernama, bernomor, ber-JP, terbit maksimal 1 jam setelah acara.</p><div class="row"><button class="btn" data-go="acara" data-ev="${list[0]?.id||'pm'}">Daftar acara terdekat</button><button class="btn ghostd" data-go="home">Kenali Swakarsa</button></div></div>${heroArt()}</section>
+  <section class="wrap"><div class="sech"><div><span class="kick" style="color:${c}">Agenda</span><h2>Acara Swakarsa ${TEMA[S.tema][0]}</h2></div><p class="mut">Pendaftaran, akun, dan sertifikat diproses di <b>swakarsa.id</b>.</p></div>${list.length ? evGrid(list) : '<p class="mut">Belum ada agenda untuk tema ini.</p>'}</section>
+  <section class="wrap soft"><div class="how">${[['Sertifikat terverifikasi','Nomor + QR, bisa dicek di swakarsa.id/cek.'],['Satu akun, semua tema','Semua sertifikat tersimpan di Dompet Sertifikat.'],['Lengkap untuk administrasi','Undangan, daftar hadir, dan Rapor JP untuk laporan.']].map(([a,b],i) => `<div style="--c:${[c,'#0E7FA0','#0B8A60'][i]}"><i>${['✓','1','JP'][i]}</i><b>${a}</b><span class="small mut">${b}</span></div>`).join('')}</div></section>` + foot();
+};
+V.agenda = () => hdr(false,'agenda') + `<section class="wrap"><div class="crumb"><button data-go="home">Beranda</button> / Agenda</div><div class="sech"><div><span class="kick">2027</span><h1 style="margin:0">Agenda akademik</h1></div><p class="mut">Data contoh</p></div>${evGrid(S.events)}</section>` + foot();
+
+function pkCards(name, sel){
+  sel = sel || S.draft?.pk || 'vip';
+  return Object.entries(PK).map(([k,v]) => `<label><span class="row sp"><b>${v.n}</b><input type="radio" name="${name}" value="${k}" ${k===sel?'checked':''}></span><span class="pr">${S.member && k==='vip' ? 'Rp0 · member' : rp(price(k))}</span><ul>${k==='reg'?'<li>Sertifikat kehadiran, tanpa nama</li><li>Terbit maks. 7 hari kerja</li>':k==='vip'?'<li>Nama + nomor + QR + JP</li><li>Terbit maks. 1 jam</li><li>Materi, rekaman, undangan</li>':'<li>Semua isi VIP</li><li>Sertifikat cetak dikirim</li><li>Gratis ongkir</li>'}</ul></label>`).join('');
+}
+V.acara = () => {
+  const e = ev();
+  const ini = e.ns.replace(/^R\. /,'').split(' ').map(w => w[0]).slice(0,2).join('');
+  return hdr(false,'agenda') + `<section class="wrap"><div class="crumb"><button data-go="home">Beranda</button> / <button data-go="agenda">Agenda</button> / ${evName(e)}</div><div class="two"><div><div class="row"><span class="chip">${evName(e)}</span><span class="chip">Swakarsa ${TEMA[e.tema][0]}</span><span class="chip y">${e.jp} JP</span></div><h1 style="margin-top:12px">${esc(e.judul)}</h1><dl class="kv"><dt>Tanggal</dt><dd>${e.tgl}</dd><dt>Waktu</dt><dd>${e.jam}</dd><dt>Media</dt><dd>${e.media}</dd><dt>Sertifikat</dt><dd>${e.jp} JP${e.seri==='akademi'?' (2 sesi + tugas mandiri)':''} untuk VIP / member</dd></dl>
+  <h3 style="margin-top:26px">Fasilitas</h3><ul class="mut" style="margin-top:0"><li>Sertifikat kehadiran (gratis) atau sertifikat VIP ber-JP</li><li>Grup WhatsApp acara, materi PDF, dan rekaman (VIP/member)</li><li>Surat undangan &amp; daftar hadir untuk laporan (VIP/member)</li></ul>
+  <h3 style="margin-top:22px">Pilih paket</h3>${S.member?`<div class="okbox" style="margin-bottom:10px"><div><b>Anda member ${S.member}.</b> Paket VIP untuk acara ini sudah termasuk.</div></div>`:''}<div class="pk">${pkCards('pkA')}</div><p class="small mut" style="margin-top:8px">Harga contoh. Member Swakarsa Plus mendapat VIP di semua acara.</p><button class="btn" style="margin-top:12px" data-act="toDaftar">Daftar sekarang</button></div>
+  <aside><div class="card"><h3>Narasumber</h3><div class="spk"><div class="ava">${esc(ini)}</div><div><b>${esc(e.ns)}</b><br><span class="small mut">${esc(e.peran)}</span></div></div><p class="small mut" style="margin:12px 0 0">Nilai dari kuesioner peserta: <b>${e.rt}</b> / 5 (contoh)</p></div>
+  <div class="card" style="margin-top:16px"><h3>Legalitas sertifikat</h3><p class="small mut">Sertifikat diterbitkan secara mandiri oleh lembaga pengelola Swakarsa dan dapat diverifikasi publik. Pengakuan JP mengikuti kebijakan instansi masing-masing.</p><button class="btn ghost" data-go="legal">Baca selengkapnya</button></div></aside></div></section>` + foot();
+};
+
+V.member = () => hdr(false,'member') + `<section class="wrap"><div class="crumb"><button data-go="home">Beranda</button> / Membership</div><h1>Swakarsa Plus</h1><p class="mut" style="max-width:62ch">Untuk pendidik yang rutin mengembangkan diri. Satu langganan untuk semua sertifikat VIP ber-JP, rekaman, materi, dan dokumen administrasi.</p>
+<div class="grid" style="margin-top:20px"><div class="card plan"><b>Gratis</b><span class="pr">Rp0</span><ul><li>Ikut semua Kelas &amp; Bincang</li><li>Sertifikat kehadiran (tanpa nama)</li><li>Dompet Sertifikat</li></ul><button class="btn ghost" data-go="masuk">Buat akun</button></div>${PLAN.map((p,i) => `<div class="card plan ${i===2?'best':''}">${i===2?'<span class="chip y" style="align-self:flex-start">Paling hemat</span>':''}<b>${p.n}</b><span class="pr">${rp(p.p)}</span><span class="small mut">${p.d}</span><ul><li>Sertifikat VIP ber-JP di semua acara</li><li>Akademi Swakarsa (32 JP) tanpa biaya tambahan</li><li>Rekaman, materi, undangan &amp; daftar hadir</li><li>Rapor JP resmi</li>${i===2?'<li>1 Rapor JP cetak per tahun, dikirim</li>':''}</ul><button class="btn ${i===2?'y':''}" data-act="join" data-plan="${p.n}">${S.member===p.n?'Paket aktif':'Pilih paket'}</button></div>`).join('')}</div>
+<p class="small mut" style="margin-top:12px">Harga usulan untuk demo. Pembanding pasar: membership GuruInovatif.id mulai Rp50 ribu per bulan.</p>
+${S.member?`<div class="okbox" style="margin-top:14px"><div><b>Membership aktif: ${S.member}.</b> Daftar acara mana pun — paket VIP otomatis Rp0. Di sistem asli, aktivasi terjadi setelah pembayaran.</div></div>`:''}</section>` + foot();
+
+V.legal = () => hdr(false,'') + `<section class="wrap" style="max-width:860px;margin:0 auto"><div class="crumb"><button data-go="home">Beranda</button> / Legalitas sertifikat</div><h1>Informasi legalitas sertifikat</h1>
+<p>Sertifikat Swakarsa diterbitkan <b>secara mandiri</b> oleh badan hukum pengelola Swakarsa (PT, terdaftar di AHU) dan ditandatangani elektronik oleh penyelenggara serta narasumber.</p>
+<p>Setiap sertifikat VIP memiliki nomor unik dan QR yang mengarah ke <b>swakarsa.id/cek</b>, sehingga keasliannya dapat diperiksa oleh sekolah, kampus, atau instansi kapan saja.</p>
+<p>Jumlah JP dihitung dari durasi sesi sinkron dan tugas mandiri yang benar-benar diikuti. Penerimaan sertifikat dan JP untuk keperluan administrasi (misalnya pengembangan keprofesian atau jabatan fungsional) <b>mengikuti kebijakan instansi masing-masing</b>.</p>
+<div class="wbox small">Contoh teks — redaksi final disusun bersama tim hukum Swakarsa.</div></section>` + foot();
+
+V.artikel = () => `<div class="util"><span>artikel.swakarsa.id · dikelola dengan Blogger</span><span><button data-go="home">← swakarsa.id</button></span></div><header class="hdr"><button class="logo" data-go="artikel">${LOGO}<span><span class="w">SWAKARSA</span><span class="s">Artikel &amp; rekap acara</span></span></button><nav class="menu"><button class="cur">Terbaru</button><button>Tips guru</button><button>Rekap acara</button><button class="btn" data-go="agenda">Ikut acara</button></nav></header><div class="strip"></div>
+<section class="wrap"><div class="two"><article><span class="chip">Rekap acara · ${evName(ev('pm'))}</span><h1 style="margin-top:12px">${esc(ARTS[0].t)}</h1><p class="small mut">Tim redaksi Swakarsa · ditulis dari laporan acara</p><p>Pembelajaran mendalam di kelas awal dimulai dari pertanyaan sederhana: apa yang benar-benar ingin dipahami anak? Dalam ${evName(ev('pm'))}, Bu Ana membagikan lima langkah yang bisa langsung dicoba di kelas TK dan SD kelas awal.</p><p class="mut">Isi artikel contoh. Di sistem asli, draf disusun AI dari form “Lapor acara”, lalu disunting tim sebelum terbit.</p>
+<div class="wbox"><b>Ingin ikut sesi berikutnya?</b><br>${esc(ev('ai').judul)} — ${ev('ai').tgl}.<div class="row" style="margin-top:10px"><button class="btn" data-go="acara" data-ev="ai">Daftar di swakarsa.id</button></div></div></article>
+<aside><div class="card"><h3>Artikel lain</h3>${ARTS.slice(1).map(a => `<p style="margin:0 0 10px"><span class="small" style="color:var(--ytx);font-weight:700">${a.cat}</span><br>${esc(a.t)}</p>`).join('')}</div><div class="card" style="margin-top:16px"><h3>Kenapa ada blog?</h3><p class="small mut" style="margin:0">Setiap acara menghasilkan artikel. Artikel mendatangkan pembaca dari Google, dan pembaca diarahkan ke agenda berikutnya.</p></div></aside></div></section>` + foot();
+
+V.masuk = () => hdr(false,'') + `<section class="wrap" style="max-width:520px;margin:0 auto"><h1>Masuk ke Swakarsa</h1><p class="mut">Tanpa password. Satu akun untuk semua acara dan sertifikat.</p>
+<button class="btn ghost" style="width:100%" data-act="google"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#4285F4" d="M45 24.5c0-1.6-.1-3.1-.4-4.5H24v8.5h11.8c-.5 2.7-2 5-4.4 6.6v5.5h7.1C42.6 36.7 45 31.1 45 24.5z"/><path fill="#34A853" d="M24 46c5.9 0 10.9-2 14.5-5.3l-7.1-5.5c-2 1.3-4.5 2.1-7.4 2.1-5.7 0-10.5-3.8-12.2-9H4.5v5.7C8.1 41.1 15.5 46 24 46z"/><path fill="#FBBC05" d="M11.8 28.3c-.4-1.3-.7-2.8-.7-4.3s.3-3 .7-4.3V14H4.5C3 17 2 20.4 2 24s1 7 2.5 10l7.3-5.7z"/><path fill="#EA4335" d="M24 10.7c3.2 0 6.1 1.1 8.4 3.3l6.3-6.3C34.9 4.2 29.9 2 24 2 15.5 2 8.1 6.9 4.5 14l7.3 5.7c1.7-5.2 6.5-9 12.2-9z"/></svg>Masuk dengan Google</button>
+<div class="row" style="margin:18px 0 0"><hr style="flex:1;border:0;border-top:1px solid var(--line)"><span class="small mut">atau kode OTP</span><hr style="flex:1;border:0;border-top:1px solid var(--line)"></div>
+<form data-form="otp"><label for="wa">Nomor WhatsApp</label><input type="tel" id="wa" placeholder="08xx xxxx xxxx" value="${esc(S.wa||'')}">
+${S.otpSent ? `<div class="wbox small" style="margin-top:12px">Kode dikirim ke WhatsApp. <b>Untuk demo, kodenya 482913.</b></div><label for="otp">Kode OTP</label><input type="text" id="otp" class="otp" inputmode="numeric" maxlength="6" placeholder="••••••">` : ''}
+${S.err ? `<div class="err">${esc(S.err)}</div>` : ''}<button class="btn" style="width:100%;margin-top:14px">${S.otpSent ? 'Verifikasi &amp; masuk' : 'Kirim kode OTP'}</button></form></section>` + foot();
+
+V.daftar = () => {
+  const e = ev(), r = S.draft || {};
+  return hdr(false,'') + `<section class="wrap"><div class="steps"><span class="done">1 Masuk</span><span class="on">2 Data peserta</span><span>3 Pembayaran</span><span>4 Selesai</span></div><div class="two"><form data-form="daftar"><h1>Data peserta</h1><p class="mut">Nama ditulis persis seperti yang akan tercetak di sertifikat.</p>
+<label for="nm">Nama lengkap + gelar</label><input type="text" id="nm" value="${esc(r.nm ?? S.user?.nm ?? '')}" placeholder="Contoh: Siti Rahmawati, S.Pd.">
+<label for="em">Email</label><input type="email" id="em" value="${esc(r.em ?? S.user?.em ?? '')}" placeholder="nama@email.com">
+<label for="wa2">WhatsApp</label><input type="tel" id="wa2" value="${esc(r.wa ?? S.wa ?? '')}" placeholder="08xx">
+<label for="ins">Instansi</label><input type="text" id="ins" value="${esc(r.ins ?? '')}" placeholder="Contoh: SDN 3 Sawojajar">
+<label for="pro">Profesi</label><select id="pro">${['Guru','Dosen','ASN','Mahasiswa','Umum'].map(x => `<option ${x===(r.pro||'Guru')?'selected':''}>${x}</option>`).join('')}</select>
+<h3 style="margin-top:22px">Paket</h3><div class="pk">${pkCards('pk', r.pk)}</div>
+<div id="alamat" ${(r.pk||'vip')==='fis' ? '' : 'hidden'}><label for="al">Alamat pengiriman sertifikat fisik</label><textarea id="al" placeholder="Jalan, RT/RW, kelurahan, kecamatan, kota, provinsi, kode pos">${esc(r.al||'')}</textarea></div>
+${S.err ? `<div class="err">${esc(S.err)}</div>` : ''}<button class="btn" style="margin-top:18px">Lanjut</button></form>
+<aside class="card"><span class="chip">${evName(e)}</span><h3 style="margin-top:10px">${esc(e.judul)}</h3><p class="small mut">${e.tgl} · ${e.jam} · ${e.media}</p><div class="wbox small">Data dipakai untuk penerbitan sertifikat dan info acara, sesuai kebijakan privasi Swakarsa.</div></aside></div></section>` + foot();
+};
+
+V.bayar = () => {
+  const r = S.reg, p = PK[r.pk];
+  return hdr(false,'') + `<section class="wrap"><div class="steps"><span class="done">1 Masuk</span><span class="done">2 Data peserta</span><span class="on">3 Pembayaran</span><span>4 Selesai</span></div><div class="two"><div class="card" style="text-align:center"><h2>Bayar dengan QRIS</h2><p class="mut">Pindai dengan aplikasi bank atau e-wallet apa pun.</p>${qr('DEMO-QRIS-SWAKARSA-'+r.code,'qris')}<p style="font-size:32px;font-weight:800;margin:6px 0">${rp(price(r.pk))}</p><p class="small mut">Penerima: rekening atas nama PT pengelola Swakarsa · berlaku 15 menit</p><button class="btn y" data-act="paid">Saya sudah bayar (simulasi)</button><p class="small mut" style="margin-top:10px">Di sistem asli, status lunas masuk otomatis dari payment gateway.</p></div>
+<aside class="card"><h3>Ringkasan</h3><dl class="kv"><dt>Acara</dt><dd>${esc(ev(r.ev).judul)}</dd><dt>Nama</dt><dd>${esc(r.nm)}</dd><dt>Paket</dt><dd>${p.n}</dd>${r.pk==='fis'?`<dt>Kirim ke</dt><dd>${esc(r.al)}</dd>`:''}<dt>Total</dt><dd>${rp(price(r.pk))}</dd></dl></aside></div></section>` + foot();
+};
+
+V.sukses = () => {
+  const r = S.reg, e = ev(r.ev);
+  return hdr(false,'') + `<section class="wrap" style="max-width:780px;margin:0 auto"><div class="steps"><span class="done">1 Masuk</span><span class="done">2 Data peserta</span><span class="done">3 Pembayaran</span><span class="on">4 Selesai</span></div><div class="okbox"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M7 12.5l3.2 3L17 8.8" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg><div><b style="font-size:18px">Pendaftaran berhasil, ${esc(r.nm.split(',')[0])}!</b><br>Paket ${PK[r.pk].n} · ${esc(e.judul)}</div></div>
+<div class="card" style="margin-top:16px"><h3>Langkah berikutnya</h3><ol style="padding-left:20px;margin:0"><li><b>Gabung grup WhatsApp acara</b> — jadwal, link ${e.media}, dan pengingat ada di sana.<br><span class="small mut">Link grup (contoh): chat.whatsapp.com/Swakarsa-${e.id.toUpperCase()}</span></li><li style="margin-top:8px">Simpan tanggalnya: <b>${e.tgl}, ${e.jam}</b>.</li><li style="margin-top:8px">Saat acara, isi presensi dengan kode dari narasumber.</li></ol></div>
+${!S.member?`<div class="band" style="margin-top:16px;border-radius:6px"><div><h3 style="margin:0 0 4px">Rutin ikut seminar?</h3><p>Swakarsa Plus: semua sertifikat VIP mulai Rp35 ribu per bulan.</p></div><button class="btn" data-go="member">Lihat membership</button></div>`:''}
+<div class="row" style="margin-top:16px"><button class="btn" data-go="dompet">Buka akun saya</button><button class="btn ghost" data-go="agenda">Agenda lain</button></div></section>` + foot();
+};
+
+function regStatus(){
+  const r = S.reg; if (!r) return '';
+  if (S.st === 'before') return `<span class="chip">Menunggu acara</span>`;
+  if (S.st === 'live') return r.pres ? `<span class="chip ok">Presensi tercatat</span>` : `<span class="chip w">Acara berlangsung — isi presensi</span>`;
+  if (!r.pres) return `<span class="chip">Tidak mengisi presensi</span>`;
+  if (r.pk === 'reg' && !S.regIssued) return `<span class="chip w">Sertifikat terbit maks. 7 hari kerja</span>`;
+  return `<span class="chip ok">Sertifikat terbit</span>`;
+}
+function regAction(){
+  const r = S.reg;
+  if (S.st === 'live' && !r.pres) return `<button class="btn y" data-go="presensi">Isi presensi</button>`;
+  if (S.st === 'done' && r.pres && (r.pk !== 'reg' || S.regIssued)) return `<button class="btn" data-go="sertifikat">Lihat sertifikat</button>`;
+  if (S.st === 'before') return `<span class="small mut">Ubah “Status acara” di bar demo untuk mensimulasikan hari H.</span>`;
+  if (S.st === 'done' && r.pres && r.pk === 'reg') return `<span class="small mut">Admin dapat menerbitkan batch Reguler di panel admin.</span>`;
+  return '';
+}
+const PAST = [['Literasi Digital untuk Guru SD','Desember 2026','SWK/EDU/2026/12/0088',3],['Asesmen yang Menyenangkan','November 2026','SWK/EDU/2026/11/0142',3]];
+const LEVELS = [['Perintis',24],['Penggerak',64],['Teladan',128]];
+V.dompet = () => {
+  const r = S.reg;
+  const issued = r && S.st==='done' && r.pres && (r.pk!=='reg' || S.regIssued);
+  const curJp = issued && r.pk!=='reg' ? ev(r.ev).jp : 0;
+  const jp = PAST.reduce((a,x) => a + x[3], 0) + curJp;
+  const next = LEVELS.find(([,v]) => jp < v) || LEVELS[2];
+  const certs = (issued ? [[ev(r.ev).judul,'Januari 2027',r.pk==='reg'?'Kehadiran · tanpa nomor':r.no,curJp,true]] : []).concat(PAST);
+  return hdr(false,'') + `<section class="wrap"><div class="row sp"><div><h1 style="margin:0">Halo, ${esc((r?.nm || S.user?.nm || 'Peserta').split(',')[0])}</h1><p class="mut" style="margin:4px 0 0">Akun peserta · ${S.member?`<span class="chip y">Member ${S.member}</span>`:'Akun gratis'}</p></div><button class="btn ghost" data-go="agenda">Cari acara lain</button></div>
+<div class="two" style="margin-top:24px"><div><h2>Acara saya</h2>${r ? `<div class="card"><div class="row sp"><div><span class="chip">${evName(ev(r.ev))} · ${PK[r.pk].n}</span><h3 style="margin:8px 0 4px">${esc(ev(r.ev).judul)}</h3><p class="small mut" style="margin:0">${ev(r.ev).tgl} · ${ev(r.ev).jam} · ${ev(r.ev).media}</p></div>${regStatus()}</div><div class="row" style="margin-top:14px">${regAction()}</div>${r.pk!=='reg'?`<div class="doc"><button data-act="docnote">Surat undangan</button><button data-act="docnote">Daftar hadir</button><button data-act="docnote">Materi PDF</button>${S.st==='done'?'<button data-act="docnote">Rekaman</button>':''}</div><p class="small mut" id="docmsg" aria-live="polite" style="margin:8px 0 0"></p>`:''}${r.pk==='fis' && S.st==='done' && r.pres ? `<div class="wbox small" style="margin-top:14px"><b>Sertifikat fisik:</b> masuk antrean cetak di Weverx. Nomor resi dikirim lewat WhatsApp.</div>`:''}</div>` : `<div class="card"><p class="mut" style="margin:0">Belum ada acara. <button class="btn" data-go="agenda" style="margin-left:8px">Lihat agenda</button></p></div>`}
+<h2 style="margin-top:28px">Dompet Sertifikat</h2><div class="grid">${certs.map(([t,b,n,j,cur]) => `<div class="card"><span class="chip ${cur?'ok':''}">${cur?'Baru':'Tersimpan'}</span><h3 style="margin:8px 0 4px">${esc(t)}</h3><p class="small mut">${b} · ${esc(n)}${j?` · ${j} JP`:''}</p>${cur?`<button class="btn" data-go="sertifikat">Buka</button>`:`<span class="small mut">Contoh riwayat</span>`}</div>`).join('')}</div></div>
+<aside><div class="card"><h3>Rapor JP 2027</h3><p style="font-size:36px;font-weight:800;margin:0">${jp} <span style="font-size:18px">JP</span></p><p class="small mut">Menuju level <b>${next[0]}</b> (${next[1]} JP)</p><div class="prog-bar"><i style="width:${Math.min(100,Math.round(jp/next[1]*100))}%"></i></div><div class="lv">${LEVELS.map(([n,v]) => `<span class="${jp>=v?'on':''}">${n} · ${v} JP</span>`).join('')}</div><p class="small mut" style="margin:12px 0 0">Rekap JP untuk laporan pengembangan diri${S.member?'':' (unduh resmi untuk member Plus)'}.</p></div>
+${!S.member?`<div class="card prog" style="margin-top:16px"><h3>Swakarsa Plus</h3><p class="small mut">VIP gratis di semua acara + Akademi 32 JP.</p><button class="btn y" data-go="member">Lihat paket</button></div>`:''}</aside></div></section>` + foot();
+};
+
+V.presensi = () => {
+  const e = ev(S.reg?.ev);
+  if (!S.reg) return hdr(false,'') + `<section class="wrap"><p>Daftar acara dulu untuk mengisi presensi.</p><button class="btn" data-go="agenda">Lihat agenda</button></section>`;
+  if (S.st !== 'live') return hdr(false,'') + `<section class="wrap" style="max-width:640px;margin:0 auto"><h1>Presensi</h1><div class="wbox">Presensi ${S.st==='before'?'dibuka saat acara berlangsung':'sudah ditutup (1 jam setelah acara)'}. Ubah “Status acara” di bar demo menjadi <b>Berlangsung</b>.</div><button class="btn ghost" data-go="dompet" style="margin-top:14px">Kembali ke akun</button></section>`;
+  if (S.reg.pres) return hdr(false,'') + `<section class="wrap" style="max-width:640px;margin:0 auto"><div class="okbox"><b>Presensi tercatat.</b> Terima kasih sudah mengisi kuesioner.</div><p class="mut" style="margin-top:12px">Ubah “Status acara” menjadi <b>Selesai</b> untuk melihat sertifikat terbit.</p><button class="btn" data-go="dompet">Ke akun saya</button></section>`;
+  return hdr(false,'') + `<section class="wrap" style="max-width:680px;margin:0 auto"><span class="chip w">Acara sedang berlangsung</span><h1 style="margin-top:10px">Presensi &amp; kuesioner</h1><p class="mut">${esc(e.judul)}</p><form data-form="pres"><label for="kode">Kode presensi dari narasumber</label><input type="text" id="kode" placeholder="Contoh: SWK-0000" style="text-transform:uppercase"><p class="small mut" style="margin-top:6px">Untuk demo, kodenya <b>${S.presCode}</b> (diumumkan di tengah acara).</p>
+<label>Seberapa bermanfaat materi hari ini?</label><div class="rate">${[1,2,3,4,5].map(n => `<label><input type="radio" name="r1" value="${n}" ${n===5?'checked':''}>${n}</label>`).join('')}</div>
+<label for="q2">Topik apa yang ingin Anda ikuti berikutnya?</label><select id="q2"><option>Asesmen &amp; evaluasi</option><option>Pemanfaatan AI di kelas</option><option>Kepemimpinan sekolah</option><option>Kesehatan mental guru</option></select>
+<label for="q3">Saran untuk narasumber atau panitia</label><textarea id="q3" placeholder="Opsional"></textarea>
+${S.err ? `<div class="err">${esc(S.err)}</div>` : ''}<button class="btn" style="margin-top:16px">Kirim presensi</button></form></section>`;
+};
+
+function certHTML(r, e){
+  const vip = r.pk !== 'reg';
+  const link = 'swakarsa.id/cek/' + (vip ? r.code : 'A-' + e.id.toUpperCase() + '2027');
+  return `<div class="certwrap"><div class="cert" role="img" aria-label="Sertifikat ${vip?'atas nama '+esc(r.nm):'kehadiran umum'} untuk acara ${esc(e.judul)}"><div class="bd"></div><div class="bd2"></div><div class="in"><div class="top">${LOGO}<div class="org">SWAKARSA<small>LEMBAGA SEMINAR &amp; PELATIHAN PENDIDIK</small></div></div>
+<p class="tt">${vip?'SERTIFIKAT':'SERTIFIKAT KEHADIRAN'}</p>${vip?`<div class="no">Nomor: ${r.no}</div>`:''}<div class="to">diberikan kepada</div><div class="nm ${vip?'':'gen'}">${vip?esc(r.nm):'Peserta'}</div>
+<div class="tx">atas partisipasinya sebagai <b>Peserta</b> dalam <b>${evName(e)}</b> bertema <b>“${esc(e.judul)}”</b> yang diselenggarakan secara daring melalui ${e.media} pada ${e.tgl}${vip?`, dengan bobot <b>${e.jp} JP</b>`:''}.</div>
+<div class="sg"><div>${qr('https://swakarsa.id/ttd/'+r.code+'-P')}<p>Ditandatangani elektronik<b>Ketua Penyelenggara</b>Swakarsa</p></div><div class="seal">${MAS}</div><div>${qr('https://swakarsa.id/ttd/'+r.code+'-N')}<p>Ditandatangani elektronik<b>${esc(e.ns)}</b>Narasumber</p></div></div>
+<div class="vf">Verifikasi: pindai QR atau buka <b>${link}</b></div></div></div></div>`;
+}
+V.sertifikat = () => {
+  const r = S.reg; if (!r) return hdr(false,'') + `<section class="wrap"><p>Belum ada sertifikat.</p></section>`;
+  const e = ev(r.ev);
+  return hdr(false,'') + `<section class="wrap"><div class="row sp" style="margin-bottom:16px"><div><h1 style="margin:0">Sertifikat Anda</h1><p class="mut" style="margin:4px 0 0">${r.pk==='reg'?'Paket Reguler — sertifikat kehadiran, terbit dalam 7 hari kerja':'Paket '+PK[r.pk].n+' — terbit otomatis setelah acara selesai'}</p></div><div class="row"><button class="btn ghost" data-act="copy">Salin link verifikasi</button><button class="btn" data-act="cekme">Cek keaslian</button></div></div>${certHTML(r,e)}
+<p class="small mut" style="margin-top:12px">Di sistem asli tersedia tombol “Unduh PDF”. ${r.pk==='reg'?'Upgrade ke VIP atau Swakarsa Plus untuk sertifikat bernama, bernomor, dan ber-JP.':''}</p><p class="small" id="copied" aria-live="polite"></p></section>` + foot();
+};
+
+function lookup(q){
+  q = (q||'').trim().toUpperCase().replace(/^.*\/CEK\//,'');
+  if (!q) return null;
+  if (S.reg && S.reg.code === q && S.reg.issued) return {ok:true,vip:true,nm:S.reg.nm,no:S.reg.no,e:ev(S.reg.ev)};
+  if (q === 'K7Q2MX') return {ok:true,vip:true,nm:'Siti Rahmawati, S.Pd.',no:'SWK/EDU/2026/12/0088',e:{judul:'Literasi Digital untuk Guru SD',tgl:'Sabtu, 12 Desember 2026',tema:'edu',jp:3},sample:true};
+  const m = q.match(/^A-([A-Z]+)2027$/); if (m) { const e = S.events.find(x => x.id.toUpperCase() === m[1]); if (e) return {ok:true,vip:false,e}; }
+  return {ok:false,q};
+}
+V.cek = () => {
+  const res = lookup(S.cekQ);
+  return hdr(false,'cek') + `<section class="wrap" style="max-width:780px;margin:0 auto"><div class="crumb"><button data-go="home">Beranda</button> / Cek sertifikat</div><h1>Cek keaslian sertifikat</h1><p class="mut">Masukkan kode yang tertera di bawah QR sertifikat, atau pindai QR-nya.</p><form class="row" data-form="cek"><input type="text" id="cekq" value="${esc(S.cekQ||'')}" placeholder="Contoh: K7Q2MX" aria-label="Kode sertifikat" style="flex:1"><button class="btn">Cek</button></form>
+<p class="small mut" style="margin-top:8px">Kode contoh untuk demo: <b>K7Q2MX</b>${S.reg?.issued && S.reg.pk!=='reg' ? ` · kode Anda: <b>${S.reg.code}</b>`:''}</p>
+${res ? (res.ok ? `<div class="okbox" style="margin-top:18px"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M7 12.5l3.2 3L17 8.8" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg><div><b style="font-size:18px">Sertifikat asli — diterbitkan oleh Swakarsa</b></div></div><div class="card" style="margin-top:12px"><dl class="kv">${res.vip?`<dt>Nama</dt><dd>${esc(res.nm)}</dd><dt>Nomor</dt><dd>${esc(res.no)}</dd>`:`<dt>Jenis</dt><dd>Sertifikat kehadiran (Reguler) — nama tidak dicantumkan</dd>`}<dt>Acara</dt><dd>${esc(res.e.judul)}</dd><dt>Tanggal</dt><dd>${res.e.tgl}</dd><dt>Tema</dt><dd>Swakarsa ${TEMA[res.e.tema][0]}</dd>${res.vip?`<dt>Bobot</dt><dd>${res.e.jp} JP</dd>`:''}</dl>${res.sample?'<p class="small mut" style="margin:10px 0 0">Data contoh.</p>':''}</div>` : `<div class="wbox" style="margin-top:18px"><b>Kode “${esc(res.q)}” tidak ditemukan.</b> Periksa kembali penulisan kode, atau hubungi admin Swakarsa.</div>`) : ''}</section>` + foot();
+};
+
+const ADM = {ring:'Ringkasan',acara:'Agenda',peserta:'Peserta',sert:'Presensi & sertifikat',kirim:'Pengiriman fisik',iklan:'Kampanye (MentahanPOV)',artikel:'Artikel (alur GDCC)'};
+function rows(){
+  const pks = ['vip','reg','reg','vip','fis','reg','vip','reg','reg','vip','reg','fis','reg','vip','reg'];
+  const list = NAMES.map((n,i) => ({nm:n,prov:PROV[i],pk:pks[i],pres:i%5!==3,paid:pks[i]==='reg'||i!==9}));
+  if (S.reg && S.reg.ev==='pm') list.unshift({nm:S.reg.nm,prov:'(Anda)',pk:S.reg.pk,pres:S.reg.pres,paid:S.reg.paid,me:true});
+  return list;
+}
+const ADS = [['Teaser narasumber (15 dtk)','IG Reels · YT Shorts · FB',18400,412,96,21],['POV guru menyiapkan kelas','IG Reels · YT Shorts',9700,188,41,7],['Cuplikan sesi minggu lalu','FB · IG Stories',5200,96,18,4],['Hitung mundur H-1','IG Stories · Threads',3100,140,22,6]];
+V.admin = () => {
+  const e = ev('pm'), n = e.n + (S.reg?.ev==='pm'?1:0);
+  const body = {
+    ring: () => `<h2>Ringkasan · ${evName(e)}</h2><p class="small mut">${e.tgl} · status: <b>${{before:'belum mulai',live:'berlangsung',done:'selesai'}[S.st]}</b> · angka contoh</p><div class="stats"><div class="stat" style="--c:#1F5EFF"><b>${n}</b><span>Pendaftar</span></div><div class="stat" style="--c:#D63B72"><b>41</b><span>VIP</span></div><div class="stat" style="--c:#C75A00"><b>9</b><span>VIP + Fisik</span></div><div class="stat" style="--c:#0B8A60"><b>${12 + (S.member?1:0)}</b><span>Member Plus aktif</span></div><div class="stat" style="--c:#0E7FA0"><b>${rp(41*20000+9*60000+12*35000)}</b><span>Pendapatan bulan ini</span></div></div>
+<div class="grid" style="margin-top:18px"><div class="card"><h3>Asal peserta</h3>${[['Jawa Timur',46],['Jawa Tengah',22],['NTT',14],['Jawa Barat',12],['Lainnya',34]].map(([p,v]) => `<div class="hbar"><span>${p}</span><div class="tr"><i style="width:${Math.round(v/46*100)}%"></i></div><span>${v}</span></div>`).join('')}</div>
+<div class="card"><h3>Sumber pendaftar</h3>${[['Konten iklan',72],['Jaringan sekolah',31],['Artikel blog',14],['Langsung',11]].map(([p,v]) => `<div class="hbar"><span>${p}</span><div class="tr"><i style="width:${Math.round(v/72*100)}%"></i></div><span>${v}</span></div>`).join('')}</div></div>`,
+    acara: () => `<h2>Agenda</h2><div class="scroll card" style="padding:0"><table><thead><tr><th>Seri</th><th>Judul</th><th>Tema</th><th>Tanggal</th><th class="num">Pendaftar</th></tr></thead><tbody>${S.events.map(x => `<tr><td>${evName(x)}</td><td>${esc(x.judul)}</td><td>${TEMA[x.tema][0]}</td><td>${esc(x.d)} ${x.m}</td><td class="num">${x.n}</td></tr>`).join('')}</tbody></table></div>
+<form class="card" data-form="newev" style="margin-top:18px"><h3>Buat agenda baru</h3><div class="grid"><div><label for="nj">Judul</label><input type="text" id="nj" placeholder="Judul seminar"></div><div><label for="ns">Seri</label><select id="ns">${Object.entries(SERI).map(([k,[a]]) => `<option value="${k}">${a}</option>`).join('')}</select></div><div><label for="nt">Tema</label><select id="nt">${Object.entries(TEMA).map(([k,[a,b]]) => `<option value="${k}">${a} — ${b}</option>`).join('')}</select></div><div><label for="nd">Tanggal</label><input type="text" id="nd" placeholder="Sabtu, 27 Maret 2027"></div><div><label for="nn">Narasumber</label><input type="text" id="nn" placeholder="Nama narasumber"></div></div>${S.err?`<div class="err">${esc(S.err)}</div>`:''}<p class="small mut" style="margin-top:12px">Di sistem asli, menyimpan agenda juga menyiapkan landing di subdomain tema, grup WA, dan draf konten promosi.</p><button class="btn">Simpan agenda</button></form>`,
+    peserta: () => `<h2>Peserta · ${evName(e)}</h2><p class="small mut">Data contoh · baris kuning = pendaftaran Anda di demo ini</p><div class="scroll card" style="padding:0"><table><thead><tr><th>Nama</th><th>Asal</th><th>Paket</th><th>Bayar</th><th>Presensi</th></tr></thead><tbody>${rows().map(x => `<tr class="${x.me?'me':''}"><td>${esc(x.nm)}</td><td>${esc(x.prov)}</td><td>${PK[x.pk].n}</td><td>${x.pk==='reg'?'—':x.paid?'<span class="chip ok">Lunas</span>':'<span class="chip w">Menunggu</span>'}</td><td>${S.st==='before'?'—':x.pres?'<span class="chip ok">Hadir</span>':'<span class="chip">Belum</span>'}</td></tr>`).join('')}</tbody></table></div>`,
+    sert: () => `<h2>Presensi &amp; sertifikat</h2><div class="grid"><div class="card"><h3>Kode presensi</h3><p style="font-size:30px;font-weight:700;letter-spacing:2px;margin:6px 0">${S.presCode}</p><p class="small mut">Umumkan di tengah acara. Form ditutup otomatis 1 jam setelah acara.</p><button class="btn ghost" data-act="newcode">Buat kode baru</button></div>
+<div class="card"><h3>VIP, VIP + Fisik, member</h3><p class="mut">Terbit <b>otomatis</b> maks. 1 jam setelah acara bagi peserta yang hadir dan sudah lunas.</p><span class="chip ${S.st==='done'?'ok':''}">${S.st==='done'?'Sudah terbit: 62 sertifikat':'Menunggu acara selesai'}</span></div>
+<div class="card"><h3>Reguler</h3><p class="mut">Diterbitkan per batch, maks. 7 hari kerja.</p>${S.regIssued?'<span class="chip ok">Batch sudah terbit</span>':`<button class="btn" data-act="issueReg" ${S.st!=='done'?'disabled':''}>Terbitkan batch Reguler</button>${S.st!=='done'?'<p class="small mut" style="margin-top:8px">Aktif setelah acara selesai.</p>':''}`}</div></div>`,
+    kirim: () => { const mine = S.reg?.pk==='fis' && S.reg.pres && S.st==='done'; return `<h2>Pengiriman sertifikat fisik</h2><p class="small mut">Dicetak di Weverx · data contoh</p><div class="scroll card" style="padding:0"><table><thead><tr><th>Nama</th><th>Provinsi</th><th>Status</th><th>No. resi</th></tr></thead><tbody>${mine?`<tr class="me"><td>${esc(S.reg.nm)}</td><td>(Anda)</td><td><span class="chip w">Antre cetak</span></td><td>—</td></tr>`:''}${S.ship.map((x,k) => `<tr><td>${esc(x.nm)}</td><td>${esc(x.prov)}</td><td><select data-ship="${k}" aria-label="Status ${esc(x.nm)}">${['Antre cetak','Dicetak','Dikemas','Dikirim','Diterima'].map(s => `<option ${s===x.s?'selected':''}>${s}</option>`).join('')}</select></td><td><input type="text" data-resi="${k}" value="${esc(x.resi)}" placeholder="Isi resi" aria-label="Resi ${esc(x.nm)}"></td></tr>`).join('')}</tbody></table></div><p class="small mut" style="margin-top:10px">Saat resi diisi, peserta menerima notifikasi WhatsApp otomatis (di sistem asli).</p>`; },
+    iklan: () => `<h2>Kampanye konten · MentahanPOV</h2><div class="flow"><span>Video dikirim ke bot Telegram</span><i>→</i><span>Caption + link acara (Gemini)</span><i>→</i><span>Watermark Swakarsa</span><i>→</i><span>IG Reels, YT Shorts, FB, Threads</span><i>→</i><span>Insight 24/72 jam</span><i>→</i><span>Tabel ini</span></div>
+<div class="scroll card" style="padding:0"><table><thead><tr><th>Konten</th><th>Platform</th><th class="num">Tayangan</th><th class="num">Klik link</th><th class="num">Daftar</th><th class="num">VIP</th></tr></thead><tbody>${ADS.map(a => `<tr><td>${a[0]}</td><td>${a[1]}</td><td class="num">${a[2].toLocaleString('id-ID')}</td><td class="num">${a[3]}</td><td class="num">${a[4]}</td><td class="num">${a[5]}</td></tr>`).join('')}</tbody></table></div><p class="small mut" style="margin-top:10px">Data contoh. Setiap konten memakai link unik (UTM) ke subdomain tema, jadi terlihat konten mana yang menghasilkan pendaftar dan VIP.</p>`,
+    artikel: () => `<h2>Artikel · alur GDCC → Blogger</h2><div class="flow"><span>Form “Lapor acara” / kiriman kreator guru</span><i>→</i><span>Draf AI (berita / feature)</span><i>→</i><span>Sunting tim</span><i>→</i><span>Terbit di artikel.swakarsa.id</span><i>→</i><span>CTA ke agenda berikutnya</span></div>
+<div class="scroll card" style="padding:0"><table><thead><tr><th>Judul</th><th>Gaya</th><th>Sumber</th><th>Status</th><th>Aksi</th></tr></thead><tbody>${S.arts.map((a,i) => `<tr><td>${esc(a.t)}</td><td>${a.tipe}</td><td>${esc(a.src)}</td><td><span class="chip ${a.s==='Terbit'?'ok':a.s==='Disunting'?'w':''}">${a.s}</span></td><td>${a.s==='Terbit'?`<button class="btn ghost" data-go="artikel">Lihat</button>`:`<button class="btn" data-pub="${i}">${a.s==='Draf AI'?'Tandai disunting':'Terbitkan ke Blogger'}</button>`}</td></tr>`).join('')}</tbody></table></div><p class="small mut" style="margin-top:10px">Data contoh. Kreator guru yang artikelnya terbit mendapat poin level — seperti program kreator di platform sejenis.</p>`
+  };
+  return `<header class="hdr"><button class="logo" data-go="home">${LOGO}<span><span class="w">SWAKARSA</span><span class="s">Panel admin</span></span></button><span class="chip n">Admin · demo</span></header><div class="dash"><nav class="side2">${Object.entries(ADM).map(([k,v]) => `<button class="${S.adm===k?'on':''}" data-adm="${k}">${v}</button>`).join('')}</nav><div class="wrap">${body[S.adm]()}</div></div>`;
+};
+
+function render(){
+  const v = S.view;
+  app.innerHTML = (V[v] || V.home)();
+  const u = (URLS[v] || URLS.home)();
+  const [host, ...rest] = u.split('/');
+  document.getElementById('url').innerHTML = '🔒 <strong>' + esc(host) + '</strong>' + (rest.length ? '/' + esc(rest.join('/')) : '');
+  document.querySelectorAll('#nav button').forEach(b => b.classList.toggle('on', b.dataset.go === v));
+  document.querySelectorAll('[data-st]').forEach(b => b.classList.toggle('on', b.dataset.st === S.st));
+  S.err = '';
+}
+function go(v){
+  if ((v === 'dompet' || v === 'daftar') && !S.user) { S.back = v; v = 'masuk'; }
+  S.view = v; render(); scrollTo({top:0});
+}
+
+document.addEventListener('click', e => {
+  const t = e.target.closest('button'); if (!t) return;
+  if (t.dataset.tema) { S.tema = t.dataset.tema; return go('edu'); }
+  if (t.dataset.ev) S.ev = t.dataset.ev;
+  if (t.dataset.go) { if (t.dataset.go === 'edu' && t.closest('#nav')) S.tema = 'edu'; return go(t.dataset.go); }
+  if (t.dataset.st) {
+    S.st = t.dataset.st;
+    if (S.st === 'done' && S.reg && S.reg.pres && S.reg.paid !== false) S.reg.issued = S.reg.pk !== 'reg' || S.regIssued;
+    return render();
+  }
+  if (t.dataset.adm) { S.adm = t.dataset.adm; return render(); }
+  if (t.dataset.pub) { const a = S.arts[+t.dataset.pub]; a.s = a.s === 'Draf AI' ? 'Disunting' : 'Terbit'; return render(); }
+  const a = t.dataset.act;
+  if (a === 'reset') { S = fresh(); return render(); }
+  if (a === 'google') { S.user = {nm:'', em:'peserta.demo@gmail.com'}; return afterLogin(); }
+  if (a === 'join') { if (!S.user) { S.back = 'member'; S.pendingPlan = t.dataset.plan; return go('masuk'); } S.member = t.dataset.plan; return render(); }
+  if (a === 'toDaftar') { const c = document.querySelector('input[name=pkA]:checked'); S.draft = {...(S.draft||{}), pk:c?c.value:'vip'}; return go('daftar'); }
+  if (a === 'paid') { S.reg.paid = true; return go('sukses'); }
+  if (a === 'newcode') { S.presCode = 'SWK-' + (1000 + Math.floor(Math.random()*9000)); return render(); }
+  if (a === 'issueReg') { S.regIssued = true; if (S.reg && S.reg.pk === 'reg' && S.reg.pres) S.reg.issued = true; return render(); }
+  if (a === 'docnote') { const o = document.getElementById('docmsg'); if (o) o.textContent = 'Di sistem asli, dokumen ini terunduh sebagai PDF berkop Swakarsa.'; return; }
+  if (a === 'cekme') { S.cekQ = S.reg.pk === 'reg' ? 'A-' + S.reg.ev.toUpperCase() + '2027' : S.reg.code; return go('cek'); }
+  if (a === 'copy') {
+    const l = 'https://swakarsa.id/cek/' + (S.reg.pk === 'reg' ? 'A-' + S.reg.ev.toUpperCase() + '2027' : S.reg.code);
+    const o = document.getElementById('copied');
+    if (!navigator.clipboard) { o.textContent = l; return; }
+    navigator.clipboard.writeText(l).then(() => o.textContent = 'Link disalin: ' + l, () => o.textContent = l);
+  }
+});
+function afterLogin(){ if (S.pendingPlan) { S.member = S.pendingPlan; S.pendingPlan = null; } return go(S.back || 'daftar'); }
+
+document.addEventListener('change', e => {
+  const t = e.target;
+  if (t.name === 'pk') { const al = document.getElementById('alamat'); if (al) al.hidden = t.value !== 'fis'; }
+  if (t.dataset.ship) S.ship[+t.dataset.ship].s = t.value;
+  if (t.dataset.resi) { S.ship[+t.dataset.resi].resi = t.value; if (t.value) S.ship[+t.dataset.resi].s = 'Dikirim'; render(); }
+});
+
+document.addEventListener('submit', e => {
+  const f = e.target.dataset.form; if (!f) return;
+  e.preventDefault();
+  const val = id => (document.getElementById(id)?.value || '').trim();
+  if (f === 'otp') {
+    S.wa = val('wa');
+    if (!/^0\d{8,13}$/.test(S.wa.replace(/[\s-]/g,''))) { S.err = 'Masukkan nomor WhatsApp yang valid, contoh 081234567890.'; return render(); }
+    if (!S.otpSent) { S.otpSent = true; return render(); }
+    if (val('otp') !== '482913') { S.err = 'Kode OTP salah. Untuk demo, gunakan 482913.'; return render(); }
+    S.user = {nm:'', em:''}; S.otpSent = false; return afterLogin();
+  }
+  if (f === 'daftar') {
+    const pk = document.querySelector('input[name=pk]:checked')?.value || 'vip';
+    const d = {nm:val('nm'), em:val('em'), wa:val('wa2'), ins:val('ins'), pro:val('pro'), pk, al:val('al')};
+    S.draft = d;
+    if (d.nm.length < 3) { S.err = 'Nama lengkap wajib diisi — nama ini yang tercetak di sertifikat.'; return render(); }
+    if (!/^\S+@\S+\.\S+$/.test(d.em)) { S.err = 'Email belum valid.'; return render(); }
+    if (pk === 'fis' && d.al.length < 15) { S.err = 'Alamat pengiriman perlu diisi lengkap untuk paket fisik.'; return render(); }
+    const e2 = ev(), urut = String(e2.n + 1).padStart(4,'0');
+    const free = price(pk) === 0;
+    S.reg = {...d, ev:e2.id, code:code6(), no:`SWK/${TEMA[e2.tema][0].toUpperCase()}/2027/${e2.bln}/${urut}`, paid: free, pres:false, issued:false};
+    S.user = {...S.user, nm:d.nm, em:d.em};
+    return go(free ? 'sukses' : 'bayar');
+  }
+  if (f === 'pres') {
+    if (val('kode').toUpperCase() !== S.presCode) { S.err = 'Kode presensi tidak cocok. Kode diumumkan narasumber di tengah acara.'; return render(); }
+    S.reg.pres = true; return render();
+  }
+  if (f === 'cek' || f === 'cekhome') { S.cekQ = val(f === 'cek' ? 'cekq' : 'cekhome'); return go('cek'); }
+  if (f === 'newev') {
+    const j = val('nj'), d = val('nd');
+    if (!j || !d) { S.err = 'Judul dan tanggal wajib diisi.'; return render(); }
+    const seri = val('ns'), no = S.events.filter(x => x.seri === seri).length + 1;
+    S.events.push({id:'x'+S.events.length, seri, no, tema:val('nt'), judul:j, ns:val('nn')||'Narasumber', peran:'Narasumber', tgl:d, d:'—', m:'', bln:'03', jam:'09.00–11.30 WIB', media:'Google Meet', jp:3, n:0, rt:'—'});
+    return render();
+  }
+});
+
+const start = d => { if (d && d.view) S = Object.assign(fresh(), d); render(); };
+window.claude?.hot?.snapshot?.(() => S);
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+}
+</script>
+</body>
+</html>

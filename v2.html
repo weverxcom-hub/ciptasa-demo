@@ -573,6 +573,11 @@ h2.big{font-size:clamp(30px,3.6vw,44px);line-height:1.1;margin:0 0 8px}
 .chip.red{background:#A31F34;color:#fff;border:0}
 .eyb{color:#A31F34}
 .upnext .uh{background:#F8E4E7;color:#8A1A2C}
+.brand{gap:9px}.brand .lg1{font-family:Jost,system-ui,sans-serif;font-weight:400;font-size:21px;color:#2E2B29;border-left:1.5px solid #2E2B29;padding-left:9px;line-height:1.05;white-space:nowrap}
+.brand.dark .lg1{color:#fff;border-color:#fff}
+.cert .top .brand{gap:.7cqw}.cert .top .brand .lg1{font-size:2.2cqw;padding-left:.7cqw}
+.cert .tt,.cert .nm{color:#2E2B29!important}
+.ft .brand .lgw{font-size:30px}.ft .brand .lg1{font-size:23px}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <script>
@@ -580,7 +585,7 @@ h2.big{font-size:clamp(30px,3.6vw,44px);line-height:1.1;margin:0 0 8px}
 const logoSvg = (a='#172C3B', b='#D2B47C', e='#F4F1E8') => `<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M15 9 C7 8 2 13 3 20 C4 27 9 31 16 28 Z" fill="${a}"/><path d="M33 9 C41 8 46 13 45 20 C44 27 39 31 32 28 Z" fill="${a}"/><path d="M14 12.5 C9 12.5 6.5 16 7.2 20 C8 24 11 25.5 14.5 24.2 Z" fill="${b}"/><path d="M34 12.5 C39 12.5 41.5 16 40.8 20 C40 24 37 25.5 33.5 24.2 Z" fill="${b}"/><ellipse cx="24" cy="18" rx="11.5" ry="11.5" fill="${a}"/><path d="M24 26 C24 31.5 17.5 31.5 17.5 36.5 C17.5 41.5 25 42.5 28.5 38.5" fill="none" stroke="${a}" stroke-width="5.6" stroke-linecap="round"/><circle cx="19.8" cy="17" r="1.5" fill="${e}"/><circle cx="28.2" cy="17" r="1.5" fill="${e}"/></svg>`;
 const LOGO = logoSvg();
 const EMBLEM = (bg='#13294B', fg='#C9A34E') => `<svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="10" fill="${bg}"/><g transform="translate(5.97 4.9) scale(0.82)"><path d="M29.49 24.15 A9.5 9.5 0 1 0 22.00 39.50 L31 39.50 L31 35.00 L22.00 35.00 A5 5 0 1 1 25.94 26.92 Z" fill="none" stroke="${fg}" stroke-width="2.5" stroke-linejoin="round"/><path d="M6.94 26.80 A15.4 15.4 0 0 1 22.00 14.60 L22.00 18.20 A11.8 11.8 0 0 0 10.46 27.55 Z" fill="none" stroke="${fg}" stroke-width="2.5" stroke-linejoin="round"/><path d="M22.00 7.00 A23 23 0 0 1 45.00 30.00 L39.40 30.00 A17.4 17.4 0 0 0 22.00 12.60 Z" fill="none" stroke="${fg}" stroke-width="2.5" stroke-linejoin="round"/><path d="M22.00 9.80 A20.2 20.2 0 0 1 42.20 30.00" fill="none" stroke="${fg}" stroke-width="2.5"/></g></svg>`;
-const brand = (dark, sub) => `<span class="brand${dark?' dark':''}"><span class="lgw">CIPTASA</span><span class="lg2"><b>Pelatihan Nasional</b><i>${sub||'Seminar &amp; Workshop'}</i></span></span>`;
+const brand = (dark, sub) => `<span class="brand${dark?' dark':''}"><span class="lgw">CIPTASA</span><span class="lg1">${sub||'Indonesia'}</span></span>`;
 const ILL = {
   wave:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>`,
   point:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>`,
@@ -670,7 +675,7 @@ const ICO = {
 };
 function hdr(sub, cur){
   const nav = sub ? [['home','Ciptasa'],['agenda','Jadwal'],['cek','Verifikasi']] : [['agenda','Untuk Peserta'],['org','Untuk Lembaga'],['artikel','Artikel'],['legal','Tentang Ciptasa']];
-  return `<div class="mbar">Pendaftaran <b>Kelas Ciptasa #1</b> dibuka — gratis untuk umum. <button class="lnk2" data-go="agenda">Lihat jadwal</button></div><header class="nav"><button class="logo" data-go="${sub?'edu':'home'}" aria-label="${sub?'Ciptasa '+TEMA[S.tema][1]:'Ciptasa, beranda'}">${brand(false, sub ? 'Bidang '+TEMA[S.tema][1] : '')}</button>
+  return `<div class="mbar">Pendaftaran <b>Kelas Ciptasa #1</b> dibuka — gratis untuk umum. <button class="lnk2" data-go="agenda">Lihat jadwal</button></div><header class="nav"><button class="logo" data-go="${sub?'edu':'home'}" aria-label="${sub?'Ciptasa '+TEMA[S.tema][1]:'Ciptasa, beranda'}">${brand(false, sub ? TEMA[S.tema][1] : '')}</button>
   <nav class="menu">${nav.map(([g,l]) => `<button data-go="${g}" class="${cur===g?'cur':''}">${l}${sub?'':ICO.chev}</button>`).join('')}</nav>
   <div class="ntools"><form class="nsearch" data-form="search" role="search"><label class="vh" for="hq">Cari pelatihan</label><input id="hq" type="search" placeholder="Cari pelatihan, bidang, atau narasumber"><button aria-label="Cari">${ICO.search}</button></form><button class="ib" data-go="cek" aria-label="Verifikasi sertifikat">${ICO.cert}</button><button class="ib" data-go="${S.user?'dompet':'masuk'}" aria-label="${S.user?'Akun saya':'Masuk'}">${ICO.user}</button></div></header>`;
 }
@@ -752,7 +757,7 @@ V.legal = () => hdr(false,'') + `<section class="wrap"><div class="in" style="ma
 <p>Jumlah JP dihitung dari durasi sesi sinkron dan tugas mandiri yang benar-benar diikuti. Penerimaan sertifikat dan JP untuk keperluan administrasi (misalnya pengembangan keprofesian atau jabatan fungsional) <b>mengikuti kebijakan instansi masing-masing</b>.</p>
 <div class="wbox small">Contoh teks — redaksi final disusun bersama tim hukum Ciptasa.</div></div></section>` + foot();
 
-V.artikel = () => `<header class="nav"><button class="logo" data-go="artikel" aria-label="Ciptasa Artikel">${brand(false,'Artikel &amp; Rekap')}</button><nav class="menu"><button class="cur">Terbaru</button><button>Tips guru</button><button>Rekap acara</button><button class="btn" data-go="agenda">Ikut pelatihan</button></nav></header>
+V.artikel = () => `<header class="nav"><button class="logo" data-go="artikel" aria-label="Ciptasa Artikel">${brand(false,'Artikel')}</button><nav class="menu"><button class="cur">Terbaru</button><button>Tips guru</button><button>Rekap acara</button><button class="btn" data-go="agenda">Ikut pelatihan</button></nav></header>
 <section class="wrap"><div class="in two"><article><span class="chip">Rekap acara · ${evName(ev('pm'))}</span><h1 style="margin-top:16px">${esc(ARTS[0].t)}</h1><p class="small mut">Tim redaksi Ciptasa · ditulis dari laporan acara</p><p>Pembelajaran mendalam di kelas awal dimulai dari pertanyaan sederhana: apa yang benar-benar ingin dipahami anak? Dalam ${evName(ev('pm'))}, Bu Ana membagikan lima langkah yang bisa langsung dicoba di kelas TK dan SD kelas awal.</p><p class="mut">Isi artikel contoh. Di sistem asli, draf disusun AI dari form “Lapor acara”, lalu disunting tim sebelum terbit.</p>
 <div class="wbox"><b>Ingin ikut sesi berikutnya?</b><br>${esc(ev('ai').judul)} — ${ev('ai').tgl}.<div class="row" style="margin-top:12px"><button class="btn" data-go="acara" data-ev="ai">Daftar di ciptasa.id</button></div></div></article>
 <aside><div class="card"><h3>Artikel lain</h3>${ARTS.slice(1).map(a => `<p style="margin:0 0 14px"><span class="small" style="color:var(--gtx);font-weight:600">${a.cat}</span><br>${esc(a.t)}</p>`).join('')}</div></aside></div></section>` + foot();
@@ -893,7 +898,7 @@ V.admin = () => {
     artikel: () => `<span class="eyb">Pemasaran</span><h2>Artikel · alur GDCC → Blogger</h2><div class="flow"><span>Lapor acara / kreator guru</span><i>→</i><span>Draf AI</span><i>→</i><span>Sunting tim</span><i>→</i><span>artikel.ciptasa.id</span><i>→</i><span>CTA ke event berikutnya</span></div>
 <div class="scroll card" style="padding:0"><table><thead><tr><th>Judul</th><th>Gaya</th><th>Sumber</th><th>Status</th><th>Aksi</th></tr></thead><tbody>${S.arts.map((a,i) => `<tr><td>${esc(a.t)}</td><td>${a.tipe}</td><td>${esc(a.src)}</td><td><span class="chip ${a.s==='Terbit'?'ok':a.s==='Disunting'?'w':''}">${a.s}</span></td><td>${a.s==='Terbit'?`<button class="btn ghost" data-go="artikel">Lihat</button>`:`<button class="btn" data-pub="${i}">${a.s==='Draf AI'?'Tandai disunting':'Terbitkan ke Blogger'}</button>`}</td></tr>`).join('')}</tbody></table></div><p class="small mut" style="margin-top:12px">Data contoh.</p>`
   };
-  return `<header class="nav"><button class="logo" data-go="home" aria-label="Ciptasa, beranda">${brand(false,'Administrasi')}</button><span class="chip n">Admin · demo</span></header><div class="dash"><nav class="side2">${ADM.map(([g,items]) => `<small>${g}</small>${Object.entries(items).map(([k,v]) => `<button class="${S.adm===k?'on':''}" data-adm="${k}">${v}</button>`).join('')}`).join('')}</nav><div class="wrap">${body[S.adm]()}</div></div>`;
+  return `<header class="nav"><button class="logo" data-go="home" aria-label="Ciptasa, beranda">${brand(false,'Admin')}</button><span class="chip n">Admin · demo</span></header><div class="dash"><nav class="side2">${ADM.map(([g,items]) => `<small>${g}</small>${Object.entries(items).map(([k,v]) => `<button class="${S.adm===k?'on':''}" data-adm="${k}">${v}</button>`).join('')}`).join('')}</nav><div class="wrap">${body[S.adm]()}</div></div>`;
 };
 
 function render(){

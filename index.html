@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Demo sistem Ciptasa</title>
-<meta name="claude:search" content="Demo interaktif platform pelatihan dan seminar nasional Ciptasa dengan gaya resmi dan profesional: navy institusional, aksen emas, judul serif. Berisi jadwal pelatihan, bidang pelatihan, prosedur keikutsertaan, contoh sertifikat ber-QR, keanggotaan, pelatihan untuk lembaga, FAQ, pendaftaran, login OTP, pembayaran QRIS simulasi, presensi, Rapor JP, verifikasi sertifikat, artikel, dan panel admin untuk guru, dosen, dan umum.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,500&family=Inter:wght@400;500;600;700&display=swap">
+<meta name="claude:search" content="Demo interaktif platform pelatihan dan seminar nasional Ciptasa bergaya merah-putih seperti TED-Ed dan Talenta: logo wordmark CIPTASA tebal, kolase program, baris gambar-teks, kartu fitur, langkah cara mendaftar, angka komitmen, jadwal pelatihan, FAQ, pendaftaran, QRIS simulasi, presensi, sertifikat ber-QR, Rapor JP, verifikasi sertifikat, dan panel admin untuk guru, dosen, dan umum.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap">
 <style>
 :root{color-scheme:light;--navy:#0B1F4F;--sky:#BDEBFD;--grass:#A9DA57;--sun:#FDBC0A;--cyan:#2FC1F2;--gold:#D2B47C;--gtx:#8A6D35;--ivory:#F4F1E8;--sage:#52675B;--char:#263238;--bg:#FFFFFF;--soft:#F3FAFE;--card:#FFFFFF;--ink:#263238;--head:#0B1F4F;--mut:#5E676D;--line:#E1ECF2;--ok:#3F6B53;--okbg:#E6EEE8;--wbg:#F8F1E2;--sh:0 1px 2px rgb(23 44 59/.06)}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
 body{background:#EAF6FC;color:var(--ink);font:16px/1.6 Inter,system-ui,Arial,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:'Source Serif 4',Georgia,serif;color:var(--head);font-weight:800;line-height:1.05;letter-spacing:-.025em;margin:0 0 .5em}
+h1,h2,h3{font-family:Inter,system-ui,sans-serif;color:var(--head);font-weight:800;line-height:1.05;letter-spacing:-.025em;margin:0 0 .5em}
 h1{font-size:clamp(34px,5vw,60px)}h2{font-size:clamp(28px,3.6vw,44px)}h3{font-size:19px;letter-spacing:-.01em}
 p{margin:0 0 .8em}a{color:var(--navy)}
 button,input,select,textarea{font:inherit;font-size:16px}
@@ -66,9 +66,9 @@ button{cursor:pointer}
 .logo svg{width:40px;height:40px;flex:none}
 .logo .lg{height:46px;width:auto;display:block}
 .ft .logo .lg{height:40px}
-.logo .sub{font-family:'Source Serif 4',Georgia,serif;font-weight:800;font-size:14px;color:#fff;background:var(--c,#FDBC0A);border-radius:999px;padding:3px 10px;letter-spacing:.02em}
+.logo .sub{font-family:Inter,system-ui,sans-serif;font-weight:800;font-size:14px;color:#fff;background:var(--c,#FDBC0A);border-radius:999px;padding:3px 10px;letter-spacing:.02em}
 @media(max-width:600px){.logo .lg{height:34px}}
-.logo .w{display:block;font-family:'Source Serif 4',Georgia,serif;font-weight:900;font-size:22px;letter-spacing:.06em;line-height:1}
+.logo .w{display:block;font-family:Inter,system-ui,sans-serif;font-weight:900;font-size:22px;letter-spacing:.06em;line-height:1}
 .logo .s{display:block;font-size:12.5px;color:var(--mut);margin-top:5px;letter-spacing:.01em}
 .menu{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
 .menu button{background:none;border:0;color:var(--ink);padding:10px 12px;min-height:44px;font-weight:500;border-radius:8px}
@@ -144,7 +144,7 @@ textarea{min-height:90px}
 .evc{background:var(--card);border:1px solid var(--line);border-radius:22px;display:flex;flex-direction:column;overflow:hidden}
 .evc .top{display:flex;gap:14px;align-items:center;padding:18px 20px;background:var(--p,#F3FAFE)}
 .dt{background:#fff;border-radius:14px;text-align:center;padding:6px 10px;line-height:1.05;flex:none;min-width:56px}
-.dt b{display:block;font-family:'Source Serif 4',Georgia,serif;font-size:22px;color:var(--head)}.dt span{font-size:11.5px;font-weight:700;letter-spacing:.06em;color:var(--gtx)}
+.dt b{display:block;font-family:Inter,system-ui,sans-serif;font-size:22px;color:var(--head)}.dt span{font-size:11.5px;font-weight:700;letter-spacing:.06em;color:var(--gtx)}
 .evc .se{display:block;font-weight:600;font-size:14px;color:var(--head)}.evc .tm{font-size:13px;color:var(--mut);display:flex;gap:6px;align-items:center}
 .evc .bd{padding:18px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
 .evc h3{margin:0}
@@ -239,10 +239,10 @@ textarea{min-height:90px}
 .cert .top small{font-size:1cqw;font-weight:600;letter-spacing:.18em;color:#5E676D}
 .cert .org{font-family:Inter,sans-serif;font-weight:800;letter-spacing:.22em;font-size:2.1cqw;text-align:left;line-height:1}
 .cert .org small{display:block;font-family:Inter,sans-serif;font-weight:500;letter-spacing:.04em;font-size:1.1cqw;color:#5E676D;margin-top:.5cqw}
-.cert .tt{font-family:'Source Serif 4',Georgia,serif;font-weight:700;font-size:4.4cqw;margin:1.8cqw 0 0;line-height:1;letter-spacing:.06em}
+.cert .tt{font-family:Inter,system-ui,sans-serif;font-weight:700;font-size:4.4cqw;margin:1.8cqw 0 0;line-height:1;letter-spacing:.06em}
 .cert .no{font-size:1.25cqw;color:#5E676D;margin-top:.8cqw}
 .cert .to{font-size:1.45cqw;color:#5E676D;margin-top:1.6cqw}
-.cert .nm{font-family:'Source Serif 4',Georgia,serif;font-size:3.2cqw;font-weight:700;border-bottom:.15cqw solid #D2B47C;padding:0 3cqw .5cqw;margin:.5cqw 0 1.2cqw;min-width:50%}
+.cert .nm{font-family:Inter,system-ui,sans-serif;font-size:3.2cqw;font-weight:700;border-bottom:.15cqw solid #D2B47C;padding:0 3cqw .5cqw;margin:.5cqw 0 1.2cqw;min-width:50%}
 .cert .nm.gen{color:#5E676D}
 .cert .tx{font-size:1.42cqw;line-height:1.55;color:#263238;max-width:80%}
 .cert .sg{display:flex;justify-content:space-between;align-items:flex-end;width:100%;margin-top:auto}
@@ -250,7 +250,7 @@ textarea{min-height:90px}
 .cert .qr{width:7.2cqw;height:7.2cqw;background:#fff;flex:none}
 .cert .sg p{font-size:1.05cqw;line-height:1.35;margin:0;color:#263238}
 .cert .sg p b{display:block;font-size:1.25cqw;color:#172C3B}
-.cert .seal{width:9cqw;height:9cqw;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 0 0 .45cqw #FBF9F3,0 0 0 .65cqw #D2B47C;flex:none}
+.cert .seal{width:9cqw;height:9cqw;border-radius:50%;background:#13294B;display:grid;place-items:center;box-shadow:0 0 0 .45cqw #FBF9F3,0 0 0 .65cqw #D2B47C;flex:none}
 .cert .seal img{width:74%;height:auto}
 .cert .vf{font-size:1.05cqw;color:#5E676D;margin-top:1cqw}
 </style>
@@ -285,7 +285,7 @@ td select,td input{min-height:36px;padding:6px 8px;font-size:14px;width:auto}
 <style>
 :root{--navy:#13294B;--head:#13294B;--gold:#C9A34E;--gold2:#C9A34E;--gtx:#8A6A1F;--sun:#C9A34E;--soft:#F4F6F9;--line:#E2E6EC;--ink:#1F2937;--mut:#5B6472;--wbg:#FBF6EA;--sage:#8A6A1F}
 body{background:#EEF1F5;font-family:Inter,system-ui,Arial,sans-serif}
-h1,h2,h3{font-family:'Source Serif 4',Georgia,serif;font-weight:600;letter-spacing:-.01em;line-height:1.18}
+h1,h2,h3{font-family:Inter,system-ui,sans-serif;font-weight:600;letter-spacing:-.01em;line-height:1.18}
 h1{font-size:clamp(32px,4.2vw,50px)}h2{font-size:clamp(26px,3vw,36px)}h3{font-size:19px}
 .demo b{color:#E3C67C}
 .demo button.on{background:#C9A34E;color:#13294B;border-color:#C9A34E}
@@ -296,7 +296,8 @@ h1{font-size:clamp(32px,4.2vw,50px)}h2{font-size:clamp(26px,3vw,36px)}h3{font-si
 .nav{border-bottom:1px solid var(--line);padding:16px clamp(16px,4vw,56px)}
 .brand{display:inline-flex;gap:12px;align-items:center}
 .brand svg{width:44px;height:44px;flex:none}
-.brand .bw b{display:block;font-family:'Source Serif 4',Georgia,serif;font-weight:700;font-size:22px;letter-spacing:.16em;color:#13294B;line-height:1}
+.brand .bw{border-left:3px solid #C9A34E;padding-left:12px}
+.brand .bw b{display:block;font-family:Inter,system-ui,sans-serif;font-weight:700;font-size:24px;letter-spacing:.18em;color:#13294B;line-height:1}
 .brand .bw small{display:block;font-size:10.5px;font-weight:600;letter-spacing:.16em;color:#8A6A1F;margin-top:6px;text-transform:uppercase}
 .brand.dark .bw b{color:#fff}.brand.dark .bw small{color:#E3C67C}
 .menu button{font-weight:500;color:#334155}
@@ -319,9 +320,9 @@ h1{font-size:clamp(32px,4.2vw,50px)}h2{font-size:clamp(26px,3vw,36px)}h3{font-si
 .evc{border-radius:10px}
 .evc .top{background:#F4F6F9;border-bottom:1px solid var(--line)}
 .dt{border:1px solid var(--line);border-radius:8px}
-.dt b{font-family:'Source Serif 4',Georgia,serif}
+.dt b{font-family:Inter,system-ui,sans-serif}
 .ft{border-top:4px solid #C9A34E;background:#13294B}
-.ft .tag{color:#E3C67C;font-family:'Source Serif 4',Georgia,serif;font-style:italic;letter-spacing:0;font-size:16px}
+.ft .tag{color:#E3C67C;font-family:Inter,system-ui,sans-serif;font-style:italic;letter-spacing:0;font-size:16px}
 .cta{border-radius:12px;background:#13294B}
 .cta h2{color:#fff}
 .hero2{background-color:#13294B;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:48px 48px;color:#D5DCE6;padding:clamp(48px,7vw,96px) clamp(16px,4vw,56px)}
@@ -331,10 +332,10 @@ h1{font-size:clamp(32px,4.2vw,50px)}h2{font-size:clamp(26px,3vw,36px)}h3{font-si
 .hero2 .eyb{color:#E3C67C}
 .hero2 h1{color:#fff;margin-bottom:14px}
 .hero2 .lead{font-size:17.5px;max-width:58ch;color:#C8D0DC;margin:0}
-.hero2 .tagl{font-family:'Source Serif 4',Georgia,serif;font-style:italic;color:#E3C67C;font-size:19px;margin:0 0 14px}
+.hero2 .tagl{font-family:Inter,system-ui,sans-serif;font-style:italic;color:#E3C67C;font-size:19px;margin:0 0 14px}
 .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:36px;border-top:1px solid rgba(255,255,255,.16)}
 .facts div{padding:16px 16px 0 0}
-.facts b{display:block;color:#fff;font-family:'Source Serif 4',Georgia,serif;font-size:22px;font-weight:600}
+.facts b{display:block;color:#fff;font-family:Inter,system-ui,sans-serif;font-size:22px;font-weight:600}
 .facts span{font-size:13.5px;color:#AEB8C6}
 @media(max-width:600px){.facts{grid-template-columns:1fr}}
 .upnext{background:#fff;color:var(--ink);border-radius:12px;overflow:hidden;box-shadow:0 24px 60px rgb(0 0 0/.28)}
@@ -354,7 +355,7 @@ h1{font-size:clamp(32px,4.2vw,50px)}h2{font-size:clamp(26px,3vw,36px)}h3{font-si
 .srow{display:grid;grid-template-columns:72px minmax(0,1fr) 140px 64px 170px;gap:20px;align-items:center;padding:18px 22px;border-top:1px solid var(--line)}
 .srow:first-child{border-top:0}
 .dt2{text-align:center;border:1px solid var(--line);border-radius:8px;padding:6px 0;line-height:1.1;background:#F8F9FB}
-.dt2 b{display:block;font-family:'Source Serif 4',Georgia,serif;font-size:24px;color:#13294B}
+.dt2 b{display:block;font-family:Inter,system-ui,sans-serif;font-size:24px;color:#13294B}
 .dt2 span{font-size:11.5px;font-weight:700;letter-spacing:.08em;color:#8A6A1F}
 .srow h3{font-size:18px;margin:3px 0 4px}
 .srow .meta{font-size:13.5px;color:var(--mut)}
@@ -365,13 +366,13 @@ h1{font-size:clamp(32px,4.2vw,50px)}h2{font-size:clamp(26px,3vw,36px)}h3{font-si
 .bidang{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr))}
 .bidang button{background:#fff;border:1px solid var(--line);border-top:3px solid var(--c);border-radius:10px;padding:20px;text-align:left;display:flex;flex-direction:column;gap:8px;color:var(--ink);min-height:150px}
 .bidang button:hover{box-shadow:0 10px 28px rgb(19 41 75/.08)}
-.bidang b{font-family:'Source Serif 4',Georgia,serif;font-size:20px;font-weight:600;color:#13294B}
+.bidang b{font-family:Inter,system-ui,sans-serif;font-size:20px;font-weight:600;color:#13294B}
 .bidang span{font-size:14px;color:var(--mut)}
 .bidang small{font-size:12.5px;color:#8A6A1F;font-weight:600;margin-top:auto}
 .proc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));border:1px solid var(--line);border-radius:10px;background:#fff}
 .proc div{padding:24px;border-right:1px solid var(--line)}
 .proc div:last-child{border-right:0}
-.proc i{font-style:normal;display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1.5px solid #C9A34E;color:#8A6A1F;font-weight:700;font-family:'Source Serif 4',Georgia,serif;margin-bottom:12px}
+.proc i{font-style:normal;display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1.5px solid #C9A34E;color:#8A6A1F;font-weight:700;font-family:Inter,system-ui,sans-serif;margin-bottom:12px}
 .proc b{display:block;color:#13294B;font-size:16.5px;margin-bottom:6px}
 .proc span{font-size:14px;color:var(--mut)}
 @media(max-width:700px){.proc div{border-right:0;border-bottom:1px solid var(--line)}}
@@ -399,16 +400,148 @@ h1{font-size:clamp(32px,4.2vw,50px)}h2{font-size:clamp(26px,3vw,36px)}h3{font-si
 .empty .ill{margin:0 auto 12px}
 .okbox .ill{background:#fff;color:#3F6B53}
 .cert{font-family:Inter,sans-serif}
-.cert .tt,.cert .nm{font-family:'Source Serif 4',Georgia,serif}
+.cert .tt,.cert .nm{font-family:Inter,system-ui,sans-serif}
 .cert .bd{border-color:#13294B}.cert .bd2{border-color:#C9A34E}
 .cert .nm{border-bottom-color:#C9A34E}
 .cert .top .brand svg{width:4.6cqw;height:4.6cqw}
 .cert .top .brand .bw b{font-size:2.3cqw}
 .cert .top .brand .bw small{font-size:.95cqw;margin-top:.4cqw}
 .cert .seal{box-shadow:0 0 0 .45cqw #FBF9F3,0 0 0 .65cqw #C9A34E}
-.cert .seal svg{width:70%;height:auto}
+.cert .seal span{font-family:Inter,system-ui,sans-serif;font-weight:700;font-size:1.15cqw;letter-spacing:.18em;color:#E3C67C;padding-left:.18em}
 .side2 button.on{box-shadow:inset 3px 0 0 #C9A34E}
 .steps span.on,.lv span.on,.rate label:has(input:checked){background:#13294B;border-color:#13294B}
+</style>
+<style>
+:root{--navy:#1F2328;--head:#1F2328;--red:#C8102E;--red2:#A50D25;--redlt:#FDECEE;--gold:#C8102E;--gtx:#B00E28;--sun:#C8102E;--soft:#F7F7F8;--line:#E5E7EB;--ink:#2B2F36;--mut:#5B6470;--wbg:#FFF5F6;--sage:#B00E28}
+body{background:#EDEEF0;font-family:Inter,system-ui,Arial,sans-serif}
+h1,h2,h3,.cert .tt,.cert .nm{font-family:Inter,system-ui,Arial,sans-serif!important;letter-spacing:-.025em}
+h1,h2{font-weight:700}h3{font-weight:700}
+h2{font-size:clamp(26px,3vw,38px)}
+.demo b{color:#FF7A85}.demo button.on{background:#C8102E;color:#fff;border-color:#C8102E}
+.ubar{display:none}
+.nav{border-bottom:3px solid #C8102E;padding:14px clamp(16px,4vw,56px)}
+.brand{display:inline-flex;align-items:baseline;line-height:1;gap:0}
+.brand .lgw{font-family:Inter,system-ui,sans-serif;font-weight:900;font-size:28px;letter-spacing:-.055em;color:#C8102E}
+.brand .lgs{font-family:Inter,system-ui,sans-serif;font-weight:400;font-size:28px;letter-spacing:-.035em;color:#1F2328;margin-left:.08em}
+.brand.dark .lgw{color:#FF3B4E}.brand.dark .lgs{color:#fff}
+.menu button{color:#2B2F36;font-weight:600;font-size:15px}
+.menu button.cur{box-shadow:inset 0 -2px 0 #C8102E;color:#1F2328}
+.menu button.txt{font-weight:700;color:#1F2328;margin-left:6px}
+.btn{background:#1F2328;border-color:#1F2328;border-radius:6px;font-weight:700}
+.btn:hover{background:#000}
+.btn.red,.btn.gold{background:#C8102E;border-color:#C8102E;color:#fff}
+.btn.red:hover,.btn.gold:hover{background:#A50D25}
+.btn.ghost{border-color:#C9CDD3;color:#1F2328;background:#fff}
+.btn.light{background:#fff;color:#1F2328;border-color:#fff}
+.btn.outline-w{border-color:#fff;color:#fff;background:transparent}
+.menu button.btn{background:#1F2328;border-radius:6px}
+.lnk{background:none;border:0;padding:0;color:#C8102E;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.chip.red{background:#C8102E;color:#fff;border:0}
+.eyb{color:#B00E28}
+.t-head{background:#fff;padding:clamp(40px,6vw,72px) clamp(16px,4vw,56px) clamp(40px,5vw,64px);text-align:center}
+.t-lockup .brand .lgw,.t-lockup .brand .lgs{font-size:clamp(34px,4.4vw,52px)}
+.t-head hr{max-width:1120px;border:0;border-top:1px solid #DADDE2;margin:28px auto 32px}
+.t-state{font-size:clamp(20px,2.3vw,28px);font-weight:300;line-height:1.45;color:#2B2F36;max-width:880px;margin:0 auto}
+.t-collage{display:grid;grid-template-columns:1.25fr .8fr 1.1fr .8fr 1.25fr;gap:18px;align-items:center;max-width:1120px;margin:40px auto 0;text-align:left}
+.tile{border:0;border-radius:4px;padding:18px;display:flex;flex-direction:column;gap:6px;color:#fff;font:inherit;text-align:left;min-height:44px}
+.tile b{font-size:18px;line-height:1.25;font-weight:800;letter-spacing:-.02em}
+.tile span{font-size:12.5px;font-weight:600;opacity:.9}
+.tile i{font-style:normal;font-size:13px;opacity:.85;margin-top:auto}
+.tile.big{height:170px}.tile.mid{height:150px}.tile.small{height:100px}
+.tile.up{transform:translateY(-24px)}.tile.down{transform:translateY(30px)}
+.tile.red{background:#C8102E}.tile.dark{background:#1F2328}.tile.soft{background:#F1F2F4;color:#1F2328}.tile.pink{background:#FDECEE;color:#A50D25}
+.tile.small b{font-size:26px}
+button.tile:hover{filter:brightness(1.06)}
+@media(max-width:900px){.t-collage{grid-template-columns:1fr 1fr}.tile.up,.tile.down{transform:none}.tile.big{grid-column:1/-1}}
+.t-cta{background:#F7F7F8;text-align:center;padding:32px 16px}
+.t-cta p{margin:14px 0 0;font-size:14.5px;color:var(--mut)}
+.t-cta .btn{padding:13px 28px}
+.t-rows{display:grid;gap:clamp(48px,7vw,88px)}
+.t-row{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.t-row.rev{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
+@media(max-width:860px){.t-row,.t-row.rev{grid-template-columns:1fr}.t-row.rev .t-txt{order:2}}
+.t-txt h2{margin:0 0 16px}
+.t-txt p{font-size:16.5px;line-height:1.7;color:#3B414A;margin:0}
+.t-txt b{color:#1F2328}
+.t-vis{border-radius:4px;padding:clamp(20px,3vw,36px);min-height:300px;display:grid;place-items:center}
+.t-vis.soft{background:#F1F2F4}.t-vis.pink{background:#FDECEE}.t-vis.dark{background:#1F2328}
+.t-vis .upnext{width:min(100%,380px)}
+.t-vis .certwrap{width:100%}
+.sched.mini{width:100%}
+.sched.mini .srow{grid-template-columns:58px minmax(0,1fr);padding:14px 16px;gap:14px}
+.sched.mini .f,.sched.mini .jp2,.sched.mini .act{display:none}
+.sched.mini h3{font-size:15.5px}
+.upnext{box-shadow:0 18px 40px rgb(0 0 0/.12)}
+.upnext .uh{background:#FDECEE;color:#A50D25}
+.se2{color:#B00E28}
+.dt2 span{color:#B00E28}
+.t-ch{text-align:center;max-width:760px;margin:0 auto 36px}
+.t-ch h2{margin:0 0 10px}.t-ch p{color:var(--mut);margin:0}
+.feat6{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))}
+.fcard{background:#fff;border:1px solid #F3C7CD;box-shadow:0 0 0 4px #FDF1F2;border-radius:14px;padding:20px}
+.fcard h3{font-size:19px;margin:16px 0 6px}
+.fcard p{font-size:14.5px;color:var(--mut);margin:0}
+.fcard .ticks{margin:14px 0 0;gap:8px}
+.fcard .ticks li{font-size:14.5px}
+.mk{background:#F5F6F8;border-radius:10px;padding:16px;min-height:132px;display:flex;flex-direction:column;gap:8px;justify-content:center}
+.mk.mk-c{flex-direction:row;align-items:center;gap:16px}
+.mk-qr{width:90px;height:90px;background:#fff;border-radius:8px;padding:6px;flex:none}
+.mk-qr svg{width:100%;height:100%;display:block}
+.mk b{color:#1F2328}
+.mk-big{font-size:24px;font-weight:800;letter-spacing:-.02em;display:block}
+.mk-row{display:flex;gap:10px;align-items:center;justify-content:space-between;background:#fff;border-radius:8px;padding:8px 10px;font-size:13px}
+.mk-row b{font-size:12.5px;color:#B00E28;flex:none}
+.mk-row span{flex:1}
+.mk i{font-style:normal;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;align-self:flex-start}
+.mk-row i{align-self:center}
+.mk i.ok{background:#E6F4EA;color:#1E6B3A}.mk i.w{background:#FDECEE;color:#A50D25}
+.mk-bars{display:flex;gap:8px;align-items:flex-end;height:48px}
+.mk-bars i{flex:1;background:#C8102E;border-radius:3px 3px 0 0;padding:0}
+.ticks svg circle{fill:#FDECEE}.ticks svg path{stroke:#C8102E}
+.t-apply{background:#C8102E;color:#fff;text-align:center;padding:clamp(48px,7vw,88px) clamp(16px,4vw,56px)}
+.t-apply h2{color:#fff;margin:0 0 44px}
+.t-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:22px;margin-bottom:36px;text-align:center}
+.t-step{background:#fff;color:#2B2F36;border-radius:4px;padding:40px 20px 24px;position:relative}
+.t-step i{position:absolute;top:-20px;left:50%;transform:translateX(-50%);width:40px;height:40px;border-radius:50%;background:#FDECEE;color:#C8102E;font-style:normal;font-weight:800;display:grid;place-items:center;font-size:17px}
+.t-step b{display:block;color:#1F2328;margin-bottom:6px}
+.t-step p{font-size:14.5px;color:var(--mut);margin:0}
+.t-apply .btn.outline-w{padding:12px 28px}
+.t-dark{background:linear-gradient(120deg,#3A1016 0%,#1F2328 45%,#1F2328 100%);border-radius:18px;padding:16px 16px clamp(28px,4vw,44px)}
+.t-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:14px}
+.t-stats div{background:#fff;border-radius:12px;padding:18px 20px}
+.t-stats b{display:block;font-size:28px;font-weight:800;color:#C8102E;letter-spacing:-.02em}
+.t-stats span{font-size:14px;font-weight:600;color:#2B2F36}
+.t-ent{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding:32px clamp(12px,4vw,48px) 0}
+.t-ent h2{color:#fff;margin:10px 0 0;max-width:22ch}
+.sched{border-radius:10px}
+.faq{max-width:none}
+.faq details{border:0;border-bottom:1px solid #E1E3E7;border-radius:0;background:transparent;padding:0 4px;margin:0}
+.faq details[open]{background:#FFF5F6;border:1px solid #F3C7CD;border-radius:10px;padding:0 16px;margin:6px 0}
+.faq summary{font-weight:500;color:#2B2F36}
+.faq summary::after{color:#C8102E}
+.t-band{background:#C8102E;color:#fff;margin:0 clamp(16px,4vw,56px) 0;border-radius:14px 14px 0 0;padding:28px clamp(20px,4vw,40px);display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;position:relative;overflow:hidden;border-bottom:8px solid #F5B400}
+.t-band h2{color:#fff;margin:0 0 6px;font-size:clamp(20px,2.2vw,26px)}
+.t-band p{margin:0;font-size:14.5px;color:#FFE1E4}
+.ft{background:#111418;border-top:0}
+.ft .tag{color:#FF7A85;font-family:Inter,sans-serif;font-style:normal;font-weight:600;font-size:15px}
+.fab{position:fixed;right:22px;bottom:22px;z-index:30;display:flex;align-items:center;gap:8px;background:#1FA855;color:#fff;border:0;border-radius:999px;padding:10px 16px 10px 12px;font-weight:700;box-shadow:0 8px 24px rgb(0 0 0/.2);min-height:44px}
+.fab svg{width:24px;height:24px}
+.prog-bar i{background:#C8102E}
+.trust svg{color:#C8102E}
+.proc i{border-color:#C8102E;color:#C8102E;font-family:Inter,sans-serif}
+.bidang button{border-top-color:#C8102E}
+.cert .bd{border-color:#1F2328}.cert .bd2{border-color:#C8102E}.cert .nm{border-bottom-color:#C8102E}
+.cert .top .brand .lgw{font-size:3.2cqw}
+.cert .top .brand .lgs{font-size:3.2cqw}
+.cert .seal{background:#C8102E;box-shadow:0 0 0 .45cqw #FBF9F3,0 0 0 .65cqw #C8102E}
+.cert .seal span{color:#fff;font-family:Inter,sans-serif!important;font-weight:900;letter-spacing:-.03em;font-size:1.5cqw;padding:0}
+.ill{background:#FDECEE;color:#C8102E}
+.side2 button.on{box-shadow:inset 3px 0 0 #C8102E}
+.steps span.on,.lv span.on,.rate label:has(input:checked){background:#1F2328;border-color:#1F2328}
+.cta{background:#1F2328}
+.inst{background:#FFF5F6;border-color:#F3C7CD}
+.wbox{border-left-color:#C8102E;background:#FFF5F6}
+.evc .top{background:#F7F7F8}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <script>
@@ -416,7 +549,7 @@ h1{font-size:clamp(32px,4.2vw,50px)}h2{font-size:clamp(26px,3vw,36px)}h3{font-si
 const logoSvg = (a='#172C3B', b='#D2B47C', e='#F4F1E8') => `<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M15 9 C7 8 2 13 3 20 C4 27 9 31 16 28 Z" fill="${a}"/><path d="M33 9 C41 8 46 13 45 20 C44 27 39 31 32 28 Z" fill="${a}"/><path d="M14 12.5 C9 12.5 6.5 16 7.2 20 C8 24 11 25.5 14.5 24.2 Z" fill="${b}"/><path d="M34 12.5 C39 12.5 41.5 16 40.8 20 C40 24 37 25.5 33.5 24.2 Z" fill="${b}"/><ellipse cx="24" cy="18" rx="11.5" ry="11.5" fill="${a}"/><path d="M24 26 C24 31.5 17.5 31.5 17.5 36.5 C17.5 41.5 25 42.5 28.5 38.5" fill="none" stroke="${a}" stroke-width="5.6" stroke-linecap="round"/><circle cx="19.8" cy="17" r="1.5" fill="${e}"/><circle cx="28.2" cy="17" r="1.5" fill="${e}"/></svg>`;
 const LOGO = logoSvg();
 const EMBLEM = (bg='#13294B', fg='#C9A34E') => `<svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="10" fill="${bg}"/><g transform="translate(5.97 4.9) scale(0.82)"><path d="M29.49 24.15 A9.5 9.5 0 1 0 22.00 39.50 L31 39.50 L31 35.00 L22.00 35.00 A5 5 0 1 1 25.94 26.92 Z" fill="none" stroke="${fg}" stroke-width="2.5" stroke-linejoin="round"/><path d="M6.94 26.80 A15.4 15.4 0 0 1 22.00 14.60 L22.00 18.20 A11.8 11.8 0 0 0 10.46 27.55 Z" fill="none" stroke="${fg}" stroke-width="2.5" stroke-linejoin="round"/><path d="M22.00 7.00 A23 23 0 0 1 45.00 30.00 L39.40 30.00 A17.4 17.4 0 0 0 22.00 12.60 Z" fill="none" stroke="${fg}" stroke-width="2.5" stroke-linejoin="round"/><path d="M22.00 9.80 A20.2 20.2 0 0 1 42.20 30.00" fill="none" stroke="${fg}" stroke-width="2.5"/></g></svg>`;
-const brand = (dark, sub) => `<span class="brand${dark?' dark':''}">${dark?EMBLEM('#FFFFFF','#13294B'):EMBLEM()}<span class="bw"><b>CIPTASA</b><small>${sub||'Pelatihan &amp; Seminar Nasional'}</small></span></span>`;
+const brand = (dark, sub) => `<span class="brand${dark?' dark':''}"><span class="lgw">CIPTASA</span>${sub?`<span class="lgs">${sub}</span>`:''}</span>`;
 const ILL = {
   wave:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>`,
   point:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>`,
@@ -432,7 +565,7 @@ function saka(pose){
 }
 const TICK = `<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#F3EBD6"/><path d="m6 10.3 2.6 2.6L14.2 7.4" fill="none" stroke="#8A6A1F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const TEMA = {edu:['Edu','Pendidikan','#1F4E79','#F4F6F9','Pembelajaran, kurikulum, dan asesmen'],mind:['Mind','Psikologi','#6B3E5E','#F4F6F9','Kesejahteraan guru dan peserta didik'],lead:['Lead','Kepemimpinan','#8A6A1F','#F4F6F9','Manajemen dan kepemimpinan sekolah'],biz:['Biz','Manajemen','#2F5D3A','#F4F6F9','Administrasi dan tata kelola lembaga'],tech:['Tech','Teknologi','#2E4A7A','#F4F6F9','AI, literasi digital, dan media ajar']};
-const SERI = {kelas:['Kelas Ciptasa','Kelas 1 sesi, gratis untuk umum'],akademi:['Akademi Ciptasa','Workshop 2 hari + tugas mandiri'],bincang:['Bincang Ciptasa','Talkshow bersama praktisi']};
+const SERI = {kelas:['Kelas Ciptasa','Kelas 1 sesi, gratis untuk umum'],akademi:['Akademi Ciptasa','Workshop 2 hari + tugas mandiri'],bincang:['Ciptasa Talks','Talkshow bersama praktisi']};
 const PK = {reg:{n:'Reguler',p:0},vip:{n:'VIP',p:20000},fis:{n:'VIP + Fisik',p:60000}};
 const PLAN = [{n:'Plus Bulanan',p:35000,d:'1 bulan'},{n:'Plus Semester',p:179000,d:'6 bulan'},{n:'Plus Tahun Ajaran',p:299000,d:'12 bulan'}];
 const rp = n => n ? 'Rp' + n.toLocaleString('id-ID') : 'Gratis';
@@ -481,11 +614,12 @@ const qr = (t, cls='qr') => { try { const q = qrcode(0,'M'); q.addData(t); q.mak
 const price = pk => S.member ? (pk==='fis'?40000:0) : PK[pk].p;
 
 function hdr(sub, cur){
-  const nav = sub ? [['home','Ciptasa'],['agenda','Jadwal'],['cek','Verifikasi sertifikat']] : [['agenda','Jadwal pelatihan'],['member','Keanggotaan'],['artikel','Artikel'],['cek','Verifikasi sertifikat'],['org','Untuk lembaga']];
-  return `<div class="ubar"><span>${ICON.law} Diselenggarakan oleh badan hukum terdaftar</span><span>Layanan peserta: Senin–Jumat, 08.00–16.00 WIB</span></div><header class="nav"><button class="logo" data-go="${sub?'edu':'home'}" aria-label="${sub?'Ciptasa '+TEMA[S.tema][0]:'Ciptasa, beranda'}">${brand(false, sub ? 'Bidang '+TEMA[S.tema][1] : '')}</button>
-  <nav class="menu">${nav.map(([g,l]) => `<button data-go="${g}" class="${cur===g?'cur':''}">${l}</button>`).join('')}<button class="btn" data-go="${S.user?'dompet':'masuk'}">${S.user?'Akun saya':'Masuk'}</button></nav></header>`;
+  const nav = sub ? [['home','Ciptasa'],['agenda','Jadwal'],['cek','Verifikasi sertifikat']] : [['agenda','Jadwal'],['member','Keanggotaan'],['org','Untuk lembaga'],['artikel','Artikel'],['cek','Verifikasi sertifikat']];
+  return `<header class="nav"><button class="logo" data-go="${sub?'edu':'home'}" aria-label="${sub?'Ciptasa '+TEMA[S.tema][0]:'Ciptasa, beranda'}">${brand(false, sub ? TEMA[S.tema][0] : '')}</button>
+  <nav class="menu">${nav.map(([g,l]) => `<button data-go="${g}" class="${cur===g?'cur':''}">${l}</button>`).join('')}<button class="txt" data-go="${S.user?'dompet':'masuk'}">${S.user?'Akun saya':'Daftar atau Masuk'}</button></nav></header>`;
 }
-const foot = () => `<footer class="ft"><div class="cols"><div><button class="logo" data-go="home" aria-label="Ciptasa, beranda">${brand(true)}</button><p style="margin-top:16px" class="tag">Belajar. Berkarya. Bertumbuh.</p><p>Seminar, webinar, dan workshop nasional bersertifikat untuk pendidik dan profesional.</p></div><div><b>Program</b><p>Kelas Ciptasa</p><p>Akademi Ciptasa</p><p>Bincang Ciptasa</p><p>Ciptasa Plus</p></div><div><b>Layanan</b><p><button data-go="cek">Verifikasi sertifikat</button></p><p><button data-go="legal">Legalitas sertifikat</button></p><p><button data-go="org">Pelatihan untuk lembaga</button></p><p><button data-go="artikel">Artikel</button></p></div><div><b>Penyelenggara</b><p>PT [nama badan hukum]</p><p>Terdaftar di Kemenkumham (AHU)</p><p>Malang, Jawa Timur</p></div></div><div class="cp"><span>© 2027 Ciptasa. Seluruh hak dilindungi.</span><span>ciptasa.id</span></div></footer>`;
+const foot = () => `<section class="t-band"><div><h2>Mulai kembangkan kompetensi Anda</h2><p>Ikuti pelatihan bersertifikat bersama narasumber kompeten, dari mana saja di Indonesia.</p></div><div class="row"><button class="btn light" data-go="agenda">Lihat jadwal</button><button class="btn outline-w" data-go="org">Hubungi admin</button></div></section>
+<footer class="ft"><div class="cols"><div><button class="logo" data-go="home" aria-label="Ciptasa, beranda">${brand(true)}</button><p style="margin-top:14px" class="tag">Belajar. Berkarya. Bertumbuh.</p><p>Pelatihan dan seminar nasional bersertifikat untuk pendidik dan profesional.</p></div><div><b>Program</b><p>Kelas Ciptasa</p><p>Akademi Ciptasa</p><p>Ciptasa Talks</p><p>Ciptasa Plus</p></div><div><b>Layanan</b><p><button data-go="cek">Verifikasi sertifikat</button></p><p><button data-go="legal">Legalitas sertifikat</button></p><p><button data-go="org">Pelatihan untuk lembaga</button></p><p><button data-go="artikel">Artikel</button></p></div><div><b>Penyelenggara</b><p>PT [nama badan hukum]</p><p>Terdaftar di Kemenkumham (AHU)</p><p>Malang, Jawa Timur</p></div></div><div class="cp"><span>© 2027 Ciptasa. Seluruh hak dilindungi.</span><span>ciptasa.id</span></div></footer><button class="fab" data-go="org" aria-label="Tanya admin melalui WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.3Z"/></svg><span>Tanya admin</span></button>`;
 
 
 function agRow(e){
@@ -501,28 +635,57 @@ const FAQ = [
   ['Apakah sertifikat Ciptasa diakui?','Sertifikat diterbitkan oleh badan hukum penyelenggara, bernomor unik, dan dapat diverifikasi publik melalui QR. Pengakuan JP untuk keperluan administrasi mengikuti kebijakan instansi masing-masing.'],
   ['Apa beda paket Reguler dan VIP?','Reguler gratis dengan sertifikat kehadiran tanpa nama, terbit maksimal 7 hari kerja. VIP mencantumkan nama, nomor, dan bobot JP, terbit maksimal 1 jam setelah acara, serta mendapat materi, rekaman, dan surat undangan.'],
   ['Bagaimana cara mengisi presensi?','Kode presensi diumumkan narasumber di tengah acara. Masukkan kode tersebut di halaman presensi, lalu isi kuesioner singkat.'],
-  ['Apakah sekolah atau instansi bisa mengadakan pelatihan khusus?','Bisa. Ciptasa melayani pelatihan in-house untuk sekolah, kampus, dan instansi, lengkap dengan sertifikat dan laporan kehadiran.']
+  ['Apakah sekolah atau instansi bisa mengadakan pelatihan khusus?','Bisa. Ciptasa melayani pelatihan in-house untuk sekolah, kampus, dan instansi, lengkap dengan sertifikat dan laporan kehadiran.'],
+  ['Bagaimana jika sertifikat belum terbit?','Pastikan presensi sudah diisi. Sertifikat VIP terbit maksimal 1 jam setelah acara, Reguler maksimal 7 hari kerja. Jika belum muncul, hubungi admin melalui WhatsApp.']
 ];
-V.home = () => {
+const FEAT = [
+  ['Jadwal &amp; pendaftaran','Pilih pelatihan dan paket dalam beberapa langkah, cukup dengan akun Google atau WhatsApp.',['Jadwal per bidang','Kuota peserta','Pengingat acara'],'cal'],
+  ['Pembayaran QRIS','Bayar paket VIP dengan aplikasi bank atau e-wallet apa pun. Paket Reguler tanpa biaya.',['Semua bank &amp; e-wallet','Konfirmasi otomatis','Bukti bayar digital'],'pay'],
+  ['Presensi &amp; kuesioner','Kehadiran tercatat jujur dengan kode yang diumumkan di tengah acara.',['Kode presensi','Kuesioner singkat','Rekap kehadiran'],'pres'],
+  ['Sertifikat digital','Sertifikat bernomor dengan QR dan tanda tangan elektronik, langsung di akun peserta.',['Nomor unik','QR verifikasi','Bobot JP'],'cert'],
+  ['Rapor JP &amp; dokumen','Semua jam pelajaran direkap otomatis untuk laporan pengembangan diri.',['Rapor JP tahunan','Surat undangan','Daftar hadir'],'jp'],
+  ['Pelatihan lembaga','Program in-house untuk sekolah, kampus, dan instansi, lengkap dengan laporan.',['Materi sesuai kebutuhan','Sertifikat peserta','Laporan kegiatan'],'org']
+];
+function mock(k){
   const e = S.events[0];
+  return {
+    cal:`<div class="mk"><div class="mk-row"><b>${e.d} ${e.m}</b><span>${evName(e)}</span><i class="ok">Dibuka</i></div><div class="mk-row"><b>12 FEB</b><span>Akademi Ciptasa #1</span><i class="ok">Dibuka</i></div><div class="mk-row"><b>27 FEB</b><span>Ciptasa Talks #1</span><i class="w">Segera ditutup</i></div></div>`,
+    pay:`<div class="mk mk-c">${qr('DEMO-QRIS-CIPTASA','mk-qr')}<div><span class="mut small">Total</span><b class="mk-big">Rp20.000</b><i class="ok">Lunas ✓</i></div></div>`,
+    pres:`<div class="mk"><span class="mut small">Kode presensi</span><b class="mk-big">CPT-7314</b><div class="mk-row"><span>Kuesioner</span><span>★★★★★</span></div></div>`,
+    cert:`<div class="mk"><span class="mut small">Sertifikat terbit</span><b>Siti Rahmawati, S.Pd.</b><div class="mk-row"><span>CPT/EDU/2027/01/0129</span><i class="ok">Asli</i></div></div>`,
+    jp:`<div class="mk"><span class="mut small">Rapor JP 2027</span><b class="mk-big">38 JP</b><div class="mk-bars"><i style="height:30%"></i><i style="height:55%"></i><i style="height:40%"></i><i style="height:90%"></i><i style="height:65%"></i></div></div>`,
+    org:`<div class="mk"><span class="mut small">Pelatihan in-house</span><b>SMPN 1 Malang</b><div class="mk-row"><span>48 peserta</span><i class="ok">Laporan siap</i></div></div>`
+  }[k];
+}
+V.home = () => {
+  const [e1,e2,e3,e4] = S.events;
   const sample = {pk:'vip', nm:'Siti Rahmawati, S.Pd.', no:'CPT/EDU/2027/01/0129', code:'K7Q2MX'};
-  return hdr(false,'') + `<section class="hero2"><div class="in"><div><span class="eyb">Pelatihan &amp; seminar nasional bersertifikat</span><h1>Pengembangan kompetensi berkelanjutan untuk pendidik dan profesional.</h1><p class="tagl">Belajar. Berkarya. Bertumbuh.</p><p class="lead">Seminar, webinar, dan workshop dengan jam pelajaran (JP) terukur, narasumber kompeten, dan sertifikat yang dapat diverifikasi.</p><div class="row" style="margin-top:26px"><button class="btn gold" data-go="agenda">Lihat jadwal pelatihan</button><button class="btn outline-w" data-go="cek">Verifikasi sertifikat</button></div>
-<div class="facts"><div><b>Ber-JP</b><span>Bobot jam pelajaran tercantum</span></div><div><b>≤ 1 jam</b><span>Sertifikat VIP terbit setelah acara</span></div><div><b>QR publik</b><span>Keaslian dapat dicek siapa saja</span></div></div></div>
-<aside class="upnext" aria-label="Pelatihan terdekat"><div class="uh"><span>Pelatihan terdekat</span><span>${e.stat}</span></div><div class="ub"><span class="se2">${evName(e)} · Bidang ${TEMA[e.tema][1]}</span><h3>${esc(e.judul)}</h3><dl class="kv"><dt>Tanggal</dt><dd>${e.tgl}</dd><dt>Waktu</dt><dd>${e.jam}</dd><dt>Pelaksanaan</dt><dd>${e.fmt} · ${e.media}</dd><dt>Narasumber</dt><dd>${esc(e.ns)}</dd><dt>Bobot</dt><dd>${e.jp} JP</dd></dl><div class="quota"><div class="row sp small"><span class="mut">Kuota terisi</span><b>${e.n} / 300</b></div><div class="prog-bar"><i style="width:${Math.round(e.n/300*100)}%"></i></div></div><button class="btn" style="width:100%" data-go="acara" data-ev="${e.id}">Daftar sekarang</button></div></aside></div></section>
-<section class="trust">${[[ICON.law,'Badan hukum terdaftar','Penyelenggara berbentuk PT, terdaftar di AHU'],[ICON.cert,'Sertifikat bernomor','Nomor registrasi unik dan tanda tangan elektronik'],[ICON.check,'Verifikasi terbuka','Keaslian dapat dicek di ciptasa.id/cek'],[ICON.time,'Dokumen administrasi','Surat undangan, daftar hadir, dan Rapor JP']].map(([i,a,b]) => `<div>${i}<p style="margin:0"><b>${a}</b><span>${b}</span></p></div>`).join('')}</section>
-<section class="wrap"><div class="sec-h"><div><span class="eyb">Jadwal</span><h2>Jadwal pelatihan terdekat</h2><p>Data contoh untuk demo. Jadwal resmi diumumkan setiap bulan.</p></div><button class="btn ghost" data-go="agenda">Semua jadwal</button></div><div class="in sched">${S.events.map(schedRow).join('')}</div></section>
-<section class="wrap soft"><div class="sec-h"><div><span class="eyb">Bidang pelatihan</span><h2>Lima bidang pengembangan kompetensi</h2></div><p>Setiap bidang memiliki halaman informasi sendiri, misalnya edu.ciptasa.id.</p></div><div class="in bidang">${Object.entries(TEMA).map(([k,[a,b,c,pp,d]]) => `<button data-tema="${k}" style="--c:${c}"><b>${b}</b><span>${d}</span><small>${S.events.filter(x=>x.tema===k).length ? S.events.filter(x=>x.tema===k).length+' jadwal' : 'Segera dibuka'} · ${k}.ciptasa.id</small></button>`).join('')}</div></section>
-<section class="wrap"><div class="sec-h"><div><span class="eyb">Prosedur</span><h2>Prosedur keikutsertaan</h2></div></div><div class="in proc">${[['Registrasi','Pilih pelatihan dan paket, lalu masuk dengan akun Google atau nomor WhatsApp.'],['Konfirmasi','Lakukan pembayaran melalui QRIS untuk paket VIP. Paket Reguler tidak dipungut biaya.'],['Pelaksanaan','Ikuti sesi sesuai jadwal dan isi presensi dengan kode yang diumumkan narasumber.'],['Sertifikat','Sertifikat terbit di akun peserta dan tercatat dalam Rapor JP.']].map(([a,b],i) => `<div><i>${i+1}</i><b>${a}</b><span>${b}</span></div>`).join('')}</div></section>
-<section class="wrap soft"><div class="in certsec"><div><span class="eyb">Sertifikat</span><h2>Sertifikat yang dapat dipertanggungjawabkan</h2><ul class="ticks">${['Nomor registrasi unik untuk setiap peserta VIP','QR verifikasi yang mengarah ke ciptasa.id/cek','Tanda tangan elektronik penyelenggara dan narasumber','Bobot jam pelajaran (JP) sesuai durasi kegiatan','Tersimpan di akun dan direkap dalam Rapor JP'].map(t => `<li>${TICK}<span>${t}</span></li>`).join('')}</ul><div class="row"><button class="btn" data-go="cek">Verifikasi sertifikat</button><button class="btn ghost" data-go="legal">Informasi legalitas</button></div></div><div>${certHTML(sample, e)}<p class="small mut" style="margin-top:10px">Contoh tampilan sertifikat VIP.</p></div></div></section>
-<section class="wrap"><div class="in"><div class="cta"><div><span class="eyb" style="color:#E3C67C">Keanggotaan</span><h2>Ciptasa Plus</h2><p>Untuk pendidik yang mengikuti pelatihan secara rutin: seluruh sertifikat VIP ber-JP, rekaman, materi, dan dokumen administrasi, mulai Rp35.000 per bulan.</p></div><div class="row"><button class="btn gold" data-go="member">Lihat paket keanggotaan</button></div></div></div></section>
-<section class="wrap" style="padding-top:0"><div class="in inst"><div><span class="eyb">Untuk lembaga</span><h2>Pelatihan in-house untuk sekolah, kampus, dan instansi</h2><p class="mut" style="margin:0">Program disusun sesuai kebutuhan lembaga, lengkap dengan sertifikat peserta, daftar hadir, dan laporan kegiatan.</p></div><button class="btn" data-go="org">Ajukan kerja sama</button></div></section>
-<section class="wrap soft"><div class="sec-h"><div><span class="eyb">Bantuan</span><h2>Pertanyaan yang sering diajukan</h2></div></div><div class="in faq">${FAQ.map(([q,a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div></section>` + foot();
+  return hdr(false,'') + `<section class="t-head"><div class="t-lockup">${brand(false,'Pelatihan Nasional')}</div><hr><p class="t-state">Ciptasa menyelenggarakan pelatihan dan seminar nasional bersertifikat untuk guru, dosen, ASN, dan umum — dengan jam pelajaran terukur, narasumber kompeten, dan sertifikat yang dapat diverifikasi siapa saja.</p>
+<div class="t-collage">
+<button class="tile red big" data-go="acara" data-ev="${e1.id}"><span>${e1.d} ${e1.m} · ${evName(e1)}</span><b>${esc(e1.judul)}</b><i>${e1.jp} JP · ${e1.fmt}</i></button>
+<div class="tile dark small up"><b>${e2.jp} JP</b><span>Akademi 2 hari + tugas mandiri</span></div>
+<button class="tile soft mid" data-go="cek"><span>Verifikasi publik</span><b>Sertifikat ber-QR</b><i>ciptasa.id/cek</i></button>
+<div class="tile pink small down"><b>≤ 1 jam</b><span>Sertifikat VIP terbit</span></div>
+<button class="tile dark big" data-go="acara" data-ev="${e2.id}"><span>${e2.d} ${e2.m} · ${evName(e2)}</span><b>${esc(e2.judul)}</b><i>${e2.jp} JP · ${e2.fmt}</i></button>
+</div></section>
+<section class="t-cta"><button class="btn red" data-go="agenda">Lihat jadwal pelatihan</button><p>Atau <button class="lnk" data-go="cek">verifikasi keaslian sertifikat</button> yang sudah Anda miliki.</p></section>
+<section class="wrap"><div class="in t-rows">
+<div class="t-row"><div class="t-vis soft"><div class="upnext"><div class="uh"><span>Pelatihan terdekat</span><span>${e1.stat}</span></div><div class="ub"><span class="se2">${evName(e1)} · Bidang ${TEMA[e1.tema][1]}</span><h3>${esc(e1.judul)}</h3><dl class="kv"><dt>Tanggal</dt><dd>${e1.tgl}</dd><dt>Narasumber</dt><dd>${esc(e1.ns)}</dd><dt>Bobot</dt><dd>${e1.jp} JP</dd></dl><button class="btn red" style="width:100%;margin-top:16px" data-go="acara" data-ev="${e1.id}">Daftar sekarang</button></div></div></div><div class="t-txt"><h2>Mengapa Ciptasa hadir</h2><p>Pendidik selalu belajar, tapi bukti belajarnya sering tercecer: link di grup, sertifikat tanpa nomor, JP yang sulit direkap. <b>Ciptasa menghadirkan pelatihan yang tertata dari pendaftaran sampai sertifikat</b>, sehingga setiap jam belajar tercatat dan dapat dipertanggungjawabkan.</p></div></div>
+<div class="t-row rev"><div class="t-txt"><h2>Bagaimana program berjalan</h2><p>Ciptasa memiliki tiga format: <b>Kelas Ciptasa</b> (satu sesi, gratis untuk umum), <b>Akademi Ciptasa</b> (workshop dua hari dengan tugas mandiri), dan <b>Ciptasa Talks</b> (bincang bersama praktisi). Semua dapat diikuti secara online dari seluruh Indonesia, dan sebagian secara hybrid.</p></div><div class="t-vis pink"><div class="sched mini">${S.events.slice(0,3).map(schedRow).join('')}</div></div></div>
+<div class="t-row"><div class="t-vis dark">${certHTML(sample, e1)}</div><div class="t-txt"><h2>Bagaimana sertifikat diterbitkan</h2><p><b>Sertifikat VIP terbit otomatis maksimal 1 jam setelah acara</b> bagi peserta yang hadir dan mengisi presensi. Sertifikat Reguler terbit maksimal 7 hari kerja. Setiap sertifikat bernomor, ber-QR, dan dapat dicek keasliannya di ciptasa.id/cek.</p><div class="row" style="margin-top:20px"><button class="btn ghost" data-go="legal">Informasi legalitas</button></div></div></div>
+</div></section>
+<section class="wrap soft"><div class="t-ch"><h2>Fitur lengkap untuk perjalanan belajar Anda</h2><p>Dari mendaftar sampai sertifikat dan Rapor JP, semuanya di satu platform.</p></div><div class="in feat6">${FEAT.map(([t,d,l,k]) => `<div class="fcard">${mock(k)}<h3>${t}</h3><p>${d}</p><ul class="ticks">${l.map(x => `<li>${TICK}<span>${x}</span></li>`).join('')}</ul></div>`).join('')}</div></section>
+<section class="t-apply"><h2>Cara mendaftar</h2><div class="in t-steps">${[['Pilih pelatihan','Buka jadwal, pilih pelatihan dan paket Reguler atau VIP.'],['Daftar &amp; bayar','Masuk dengan Google atau WhatsApp, lalu bayar QRIS untuk paket VIP.'],['Ikuti &amp; presensi','Gabung grup WhatsApp, hadir sesuai jadwal, dan isi kode presensi.'],['Unduh sertifikat','Sertifikat terbit di akun Anda dan tercatat dalam Rapor JP.']].map(([a,b],i) => `<div class="t-step"><i>${i+1}</i><b>${a}</b><p>${b}</p></div>`).join('')}</div><button class="btn outline-w" data-go="agenda">Daftar sekarang</button></section>
+<section class="wrap"><div class="in t-dark"><div class="t-stats">${[['≤ 1 jam','Sertifikat VIP terbit'],['7 hari kerja','Sertifikat Reguler terbit'],['5 bidang','Pelatihan pendidik'],['100%','Sertifikat dapat diverifikasi']].map(([a,b]) => `<div><b>${a}</b><span>${b}</span></div>`).join('')}</div><div class="t-ent"><div><span class="chip red">Ciptasa Plus</span><h2>Satu langganan untuk semua sertifikat VIP</h2></div><button class="btn light" data-go="member">Lihat keanggotaan</button></div></div></section>
+<section class="wrap" style="padding-top:0"><div class="sec-h"><div><h2>Jadwal pelatihan terdekat</h2><p>Data contoh untuk demo. Jadwal resmi diumumkan setiap bulan.</p></div><button class="btn ghost" data-go="agenda">Semua jadwal</button></div><div class="in sched">${S.events.map(schedRow).join('')}</div></section>
+<section class="wrap soft"><div class="in"><h2>Pertanyaan seputar Ciptasa</h2><div class="faq" style="margin-top:20px">${FAQ.map(([q,a],i) => `<details ${i===0?'open':''}><summary>${q}</summary><p>${a}</p></details>`).join('')}</div></div></section>` + foot();
 };
 
 V.edu = () => {
   const list = S.events.filter(e => e.tema === S.tema);
-  return hdr(true,'') + `<section class="hero2"><div class="in one"><div><span class="eyb">Ciptasa ${TEMA[S.tema][0]} · Bidang ${TEMA[S.tema][1]}</span><h1>Pelatihan bidang ${TEMA[S.tema][1].toLowerCase()} untuk pendidik di seluruh Indonesia.</h1><p class="lead">${TEMA[S.tema][4]}. Ikuti gratis dengan sertifikat kehadiran, atau pilih paket VIP dengan sertifikat bernama, bernomor, dan ber-JP yang terbit maksimal 1 jam setelah acara.</p><div class="row" style="margin-top:26px"><button class="btn gold" data-go="acara" data-ev="${list[0]?.id||'pm'}">Daftar pelatihan terdekat</button><button class="btn outline-w" data-go="home">Tentang Ciptasa</button></div></div></div></section>
-  <section class="wrap"><div class="sec-h"><div><span class="eyb">Jadwal</span><h2>Jadwal bidang ${TEMA[S.tema][1].toLowerCase()}</h2></div><p>Pendaftaran, akun, dan sertifikat diproses di <b>ciptasa.id</b>.</p></div><div class="in">${list.length ? `<div class="sched">${list.map(schedRow).join('')}</div>` : evGrid(list)}</div></section>` + foot();
+  return hdr(true,'') + `<section class="t-head"><div class="t-lockup">${brand(false, TEMA[S.tema][0])}</div><hr><p class="t-state">Pelatihan bidang ${TEMA[S.tema][1].toLowerCase()} untuk pendidik di seluruh Indonesia: ${TEMA[S.tema][4].toLowerCase()}. Ikuti gratis dengan sertifikat kehadiran, atau pilih VIP dengan sertifikat bernama, bernomor, dan ber-JP.</p></section>
+<section class="t-cta"><button class="btn red" data-go="acara" data-ev="${list[0]?.id||'pm'}">Daftar pelatihan terdekat</button><p>Pendaftaran, akun, dan sertifikat diproses di <b>ciptasa.id</b>.</p></section>
+<section class="wrap"><div class="sec-h"><div><h2>Jadwal bidang ${TEMA[S.tema][1].toLowerCase()}</h2></div></div><div class="in">${list.length ? `<div class="sched">${list.map(schedRow).join('')}</div>` : evGrid(list)}</div></section>` + foot();
 };
 
 
@@ -549,12 +712,12 @@ V.acara = () => {
   <div class="card" style="margin-top:20px"><h3>Legalitas sertifikat</h3><p class="small mut">Sertifikat diterbitkan secara mandiri oleh badan hukum pengelola Ciptasa dan dapat diverifikasi publik. Pengakuan JP mengikuti kebijakan instansi masing-masing.</p><button class="btn ghost" data-go="legal">Baca selengkapnya</button></div></aside></div></div></section>` + foot();
 };
 
-V.org = () => hdr(false,'org') + `<section class="hero2"><div class="in one"><div><span class="eyb">Untuk lembaga</span><h1>Pelatihan in-house dan kemitraan penyelenggaraan.</h1><p class="lead">Sekolah, kampus, instansi, dan komunitas dapat bekerja sama dengan Ciptasa untuk menyelenggarakan pelatihan. Setiap kegiatan diverifikasi tim Ciptasa, dan sertifikat diterbitkan melalui sistem Ciptasa.</p></div></div></section>
-<section class="wrap"><div class="in two"><div><span class="eyb">Alur kerja sama</span><h2>Dari pengajuan sampai laporan</h2><div class="proc" style="margin-top:24px">${[['Pengajuan','Lembaga mengisi detail kegiatan, peserta, dan jadwal.'],['Verifikasi','Tim Ciptasa meninjau materi dan narasumber.'],['Pelaksanaan','Kegiatan berjalan dengan presensi dan kuesioner.'],['Laporan','Sertifikat peserta dan laporan kegiatan diserahkan.']].map(([a,b],i) => `<div><i>${i+1}</i><b>${a}</b><span>${b}</span></div>`).join('')}</div><div class="wbox small" style="margin-top:20px">Portal pengajuan mandiri untuk lembaga direncanakan pada <b>tahap 2</b>. Saat ini pengajuan dilayani melalui formulir minat.</div></div>
-<div class="card">${S.orgSent?`<div class="okbox"><div><b>Terima kasih.</b> Pengajuan minat tercatat (demo). Tim Ciptasa akan menghubungi melalui WhatsApp.</div></div>`:`<form data-form="org"><h3>Formulir minat kerja sama</h3><label for="oi">Nama lembaga</label><input type="text" id="oi" placeholder="Contoh: SMPN 1 Malang"><label for="ok">Kontak WhatsApp</label><input type="tel" id="ok" placeholder="08xx"><label for="oj">Jenis kegiatan</label><select id="oj"><option>Pelatihan in-house guru</option><option>Seminar / webinar</option><option>Workshop</option><option>Konferensi</option></select>${S.err?`<div class="err">${esc(S.err)}</div>`:''}<button class="btn" style="margin-top:18px">Kirim formulir</button></form>`}</div></div></section>` + foot();
+V.org = () => hdr(false,'org') + `<section class="t-head"><div class="t-lockup">${brand(false,'Lembaga')}</div><hr><p class="t-state">Sekolah, kampus, instansi, dan komunitas dapat bekerja sama dengan Ciptasa untuk menyelenggarakan pelatihan in-house. Setiap kegiatan diverifikasi tim Ciptasa, dan sertifikat diterbitkan melalui sistem Ciptasa.</p></section>
+<section class="wrap"><div class="in two"><div><h2>Dari pengajuan sampai laporan</h2><div class="proc" style="margin-top:24px">${[['Pengajuan','Lembaga mengisi detail kegiatan, peserta, dan jadwal.'],['Verifikasi','Tim Ciptasa meninjau materi dan narasumber.'],['Pelaksanaan','Kegiatan berjalan dengan presensi dan kuesioner.'],['Laporan','Sertifikat peserta dan laporan kegiatan diserahkan.']].map(([a,b],i) => `<div><i>${i+1}</i><b>${a}</b><span>${b}</span></div>`).join('')}</div><div class="wbox small" style="margin-top:20px">Portal pengajuan mandiri untuk lembaga direncanakan pada <b>tahap 2</b>. Saat ini pengajuan dilayani melalui formulir minat.</div></div>
+<div class="card">${S.orgSent?`<div class="okbox"><div><b>Terima kasih.</b> Pengajuan minat tercatat (demo). Tim Ciptasa akan menghubungi melalui WhatsApp.</div></div>`:`<form data-form="org"><h3>Formulir minat kerja sama</h3><label for="oi">Nama lembaga</label><input type="text" id="oi" placeholder="Contoh: SMPN 1 Malang"><label for="ok">Kontak WhatsApp</label><input type="tel" id="ok" placeholder="08xx"><label for="oj">Jenis kegiatan</label><select id="oj"><option>Pelatihan in-house guru</option><option>Seminar / webinar</option><option>Workshop</option><option>Konferensi</option></select>${S.err?`<div class="err">${esc(S.err)}</div>`:''}<button class="btn red" style="margin-top:18px">Kirim formulir</button></form>`}</div></div></section>` + foot();
 
 V.member = () => hdr(false,'member') + `<section class="wrap"><div class="in"><div class="crumb"><button data-go="home">Beranda</button> / Keanggotaan</div><span class="eyb">Keanggotaan</span><h1>Ciptasa Plus</h1><p class="mut" style="max-width:62ch">Untuk pendidik yang rutin mengembangkan diri. Satu langganan untuk semua sertifikat VIP ber-JP, rekaman, materi, dan dokumen administrasi.</p>
-<div class="grid" style="margin-top:28px"><div class="card plan"><b style="color:var(--head)">Gratis</b><span class="pr">Rp0</span><ul><li>Ikut semua Kelas &amp; Bincang</li><li>Sertifikat kehadiran (tanpa nama)</li><li>Dompet Sertifikat</li></ul><button class="btn ghost" data-go="masuk">Buat akun</button></div>${PLAN.map((p,i) => `<div class="card plan ${i===2?'best':''}">${i===2?'<span class="chip g" style="align-self:flex-start">Paling hemat</span>':''}<b style="color:var(--head)">${p.n}</b><span class="pr">${rp(p.p)}</span><span class="small mut">${p.d}</span><ul><li>Sertifikat VIP ber-JP di semua pelatihan</li><li>Akademi Ciptasa (32 JP) tanpa biaya tambahan</li><li>Rekaman, materi, undangan &amp; daftar hadir</li><li>Rapor JP resmi</li>${i===2?'<li>1 Rapor JP cetak per tahun, dikirim</li>':''}</ul><button class="btn ${i===2?'':'ghost'}" data-act="join" data-plan="${p.n}">${S.member===p.n?'Paket aktif':'Pilih paket'}</button></div>`).join('')}</div>
+<div class="grid" style="margin-top:28px"><div class="card plan"><b style="color:var(--head)">Gratis</b><span class="pr">Rp0</span><ul><li>Ikut semua Kelas &amp; Talks</li><li>Sertifikat kehadiran (tanpa nama)</li><li>Dompet Sertifikat</li></ul><button class="btn ghost" data-go="masuk">Buat akun</button></div>${PLAN.map((p,i) => `<div class="card plan ${i===2?'best':''}">${i===2?'<span class="chip g" style="align-self:flex-start">Paling hemat</span>':''}<b style="color:var(--head)">${p.n}</b><span class="pr">${rp(p.p)}</span><span class="small mut">${p.d}</span><ul><li>Sertifikat VIP ber-JP di semua pelatihan</li><li>Akademi Ciptasa (32 JP) tanpa biaya tambahan</li><li>Rekaman, materi, undangan &amp; daftar hadir</li><li>Rapor JP resmi</li>${i===2?'<li>1 Rapor JP cetak per tahun, dikirim</li>':''}</ul><button class="btn ${i===2?'':'ghost'}" data-act="join" data-plan="${p.n}">${S.member===p.n?'Paket aktif':'Pilih paket'}</button></div>`).join('')}</div>
 <p class="small mut" style="margin-top:14px">Harga usulan untuk demo. Pembanding pasar: membership GuruInovatif.id mulai Rp50 ribu per bulan.</p>
 ${S.member?`<div class="okbox" style="margin-top:14px"><div><b>Membership aktif: ${S.member}.</b> Daftar pelatihan mana pun — paket VIP otomatis Rp0. Di sistem asli, aktivasi terjadi setelah pembayaran.</div></div>`:''}</div></section>` + foot();
 
@@ -564,7 +727,7 @@ V.legal = () => hdr(false,'') + `<section class="wrap"><div class="in" style="ma
 <p>Jumlah JP dihitung dari durasi sesi sinkron dan tugas mandiri yang benar-benar diikuti. Penerimaan sertifikat dan JP untuk keperluan administrasi (misalnya pengembangan keprofesian atau jabatan fungsional) <b>mengikuti kebijakan instansi masing-masing</b>.</p>
 <div class="wbox small">Contoh teks — redaksi final disusun bersama tim hukum Ciptasa.</div></div></section>` + foot();
 
-V.artikel = () => `<header class="nav"><button class="logo" data-go="artikel" aria-label="Ciptasa Artikel">${brand(false,'Artikel &amp; rekap kegiatan')}</button><nav class="menu"><button class="cur">Terbaru</button><button>Tips guru</button><button>Rekap acara</button><button class="btn" data-go="agenda">Ikut pelatihan</button></nav></header>
+V.artikel = () => `<header class="nav"><button class="logo" data-go="artikel" aria-label="Ciptasa Artikel">${brand(false,'Artikel')}</button><nav class="menu"><button class="cur">Terbaru</button><button>Tips guru</button><button>Rekap acara</button><button class="btn" data-go="agenda">Ikut pelatihan</button></nav></header>
 <section class="wrap"><div class="in two"><article><span class="chip">Rekap acara · ${evName(ev('pm'))}</span><h1 style="margin-top:16px">${esc(ARTS[0].t)}</h1><p class="small mut">Tim redaksi Ciptasa · ditulis dari laporan acara</p><p>Pembelajaran mendalam di kelas awal dimulai dari pertanyaan sederhana: apa yang benar-benar ingin dipahami anak? Dalam ${evName(ev('pm'))}, Bu Ana membagikan lima langkah yang bisa langsung dicoba di kelas TK dan SD kelas awal.</p><p class="mut">Isi artikel contoh. Di sistem asli, draf disusun AI dari form “Lapor acara”, lalu disunting tim sebelum terbit.</p>
 <div class="wbox"><b>Ingin ikut sesi berikutnya?</b><br>${esc(ev('ai').judul)} — ${ev('ai').tgl}.<div class="row" style="margin-top:12px"><button class="btn" data-go="acara" data-ev="ai">Daftar di ciptasa.id</button></div></div></article>
 <aside><div class="card"><h3>Artikel lain</h3>${ARTS.slice(1).map(a => `<p style="margin:0 0 14px"><span class="small" style="color:var(--gtx);font-weight:600">${a.cat}</span><br>${esc(a.t)}</p>`).join('')}</div></aside></div></section>` + foot();
@@ -654,7 +817,7 @@ function certHTML(r, e){
   return `<div class="certwrap"><div class="cert" role="img" aria-label="Sertifikat ${vip?'atas nama '+esc(r.nm):'kehadiran umum'} untuk kegiatan ${esc(e.judul)}"><div class="bd"></div><div class="bd2"></div><div class="inn"><div class="top">${brand(false)}<small>BELAJAR. BERKARYA. BERTUMBUH.</small></div>
 <p class="tt">${vip?'SERTIFIKAT':'SERTIFIKAT KEHADIRAN'}</p>${vip?`<div class="no">Nomor: ${r.no}</div>`:''}<div class="to">diberikan kepada</div><div class="nm ${vip?'':'gen'}">${vip?esc(r.nm):'Peserta'}</div>
 <div class="tx">atas partisipasinya sebagai <b>Peserta</b> dalam <b>${evName(e)}</b> bertema <b>“${esc(e.judul)}”</b> yang diselenggarakan melalui ${e.media} pada ${e.tgl}${vip?`, dengan bobot <b>${e.jp} JP</b>`:''}.</div>
-<div class="sg"><div>${qr('https://ciptasa.id/ttd/'+r.code+'-P')}<p>Ditandatangani elektronik<b>Ketua Penyelenggara</b>Ciptasa</p></div><div class="seal">${EMBLEM()}</div><div>${qr('https://ciptasa.id/ttd/'+r.code+'-N')}<p>Ditandatangani elektronik<b>${esc(e.ns)}</b>Narasumber</p></div></div>
+<div class="sg"><div>${qr('https://ciptasa.id/ttd/'+r.code+'-P')}<p>Ditandatangani elektronik<b>Ketua Penyelenggara</b>Ciptasa</p></div><div class="seal"><span>CIPTASA</span></div><div>${qr('https://ciptasa.id/ttd/'+r.code+'-N')}<p>Ditandatangani elektronik<b>${esc(e.ns)}</b>Narasumber</p></div></div>
 <div class="vf">Verifikasi: pindai QR atau buka <b>${link}</b></div></div></div></div>`;
 }
 V.sertifikat = () => {
@@ -705,7 +868,7 @@ V.admin = () => {
     artikel: () => `<span class="eyb">Pemasaran</span><h2>Artikel · alur GDCC → Blogger</h2><div class="flow"><span>Lapor acara / kreator guru</span><i>→</i><span>Draf AI</span><i>→</i><span>Sunting tim</span><i>→</i><span>artikel.ciptasa.id</span><i>→</i><span>CTA ke event berikutnya</span></div>
 <div class="scroll card" style="padding:0"><table><thead><tr><th>Judul</th><th>Gaya</th><th>Sumber</th><th>Status</th><th>Aksi</th></tr></thead><tbody>${S.arts.map((a,i) => `<tr><td>${esc(a.t)}</td><td>${a.tipe}</td><td>${esc(a.src)}</td><td><span class="chip ${a.s==='Terbit'?'ok':a.s==='Disunting'?'w':''}">${a.s}</span></td><td>${a.s==='Terbit'?`<button class="btn ghost" data-go="artikel">Lihat</button>`:`<button class="btn" data-pub="${i}">${a.s==='Draf AI'?'Tandai disunting':'Terbitkan ke Blogger'}</button>`}</td></tr>`).join('')}</tbody></table></div><p class="small mut" style="margin-top:12px">Data contoh.</p>`
   };
-  return `<header class="nav"><button class="logo" data-go="home" aria-label="Ciptasa, beranda">${brand(false,'Administrasi pusat')}</button><span class="chip n">Admin · demo</span></header><div class="dash"><nav class="side2">${ADM.map(([g,items]) => `<small>${g}</small>${Object.entries(items).map(([k,v]) => `<button class="${S.adm===k?'on':''}" data-adm="${k}">${v}</button>`).join('')}`).join('')}</nav><div class="wrap">${body[S.adm]()}</div></div>`;
+  return `<header class="nav"><button class="logo" data-go="home" aria-label="Ciptasa, beranda">${brand(false,'Admin')}</button><span class="chip n">Admin · demo</span></header><div class="dash"><nav class="side2">${ADM.map(([g,items]) => `<small>${g}</small>${Object.entries(items).map(([k,v]) => `<button class="${S.adm===k?'on':''}" data-adm="${k}">${v}</button>`).join('')}`).join('')}</nav><div class="wrap">${body[S.adm]()}</div></div>`;
 };
 
 function render(){
